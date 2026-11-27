@@ -6,7 +6,7 @@ import React, { useEffect, useRef, useState } from 'react';
  * `turn` (-1, 0, 1) makes the model turn to face the direction it's flying.
  * Falls back to the flat image until the model is ready (or if WebGL is unavailable).
  */
-const MODELS = { hex: '/characters/hex-3d.glb' };
+const MODELS = { hex: '/characters/hex-3d.glb', buzz: '/characters/buzz-3d.glb' };
 
 const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, className = '' }) => {
   const mount = useRef(null);

@@ -42,6 +42,9 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
 
         const pivot = new THREE.Group(); pivot.position.y = 1.3; scene.add(pivot);
         let mixer = { update() {}, stopAllAction() {} };
+        const bones = {}, rest = {};
+        const tmpE = new THREE.Euler(), tmpQ = new THREE.Quaternion();
+        const pose = (name, x = 0, y = 0, z = 0) => { const b = bones[name]; if (!b) return; tmpE.set(x, y, z); b.quaternion.copy(rest[name]).multiply(tmpQ.setFromEuler(tmpE)); };
         if (MODELS[who]) {
           // Real 3D model (Tripo, from the original artwork)
           const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
@@ -70,6 +73,7 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
           model.scale.setScalar(k);
           model.position.set(-(box.min.x + box.max.x) / 2 * k, -box.min.y * k - 1.3, -(box.min.z + box.max.z) / 2 * k);
           pivot.add(model);
+          model.traverse((o) => { if (o.isBone) { const k2 = o.name.replace(/^mixamorig:?/, ''); bones[k2] = o; rest[k2] = o.quaternion.clone(); } });
           if (gltf.animations.length) { const m = new THREE.AnimationMixer(model); gltf.animations.forEach((c) => m.clipAction(c).play()); mixer = m; }
         } else {
           // Original artwork as a thick 3D cut-out
@@ -105,7 +109,7 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
         };
         window.addEventListener('pointermove', onMove, { passive: true });
         // idle tricks the character does on its own
-        const IDLE = ['hop', 'roll', 'nod', 'wave', 'peek', 'shake', 'loop'];
+        const IDLE = ['hop', 'roll', 'nod', 'wave', 'peek', 'shake', 'loop', 'dance', 'kick'];
         let idle = { name: null, t0: 0 }, nextIdle = 6 + Math.random() * 6;
         const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
         const bell = (x) => Math.sin(Math.min(Math.max(x, 0), 1) * Math.PI);
@@ -120,7 +124,7 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
           }
           const flying = turnRef.current !== 0;
           // base pose: face flight direction, otherwise look at the cursor
-          const yawT = flying ? turnRef.current * (is3D ? 1.1 : 0.55) : look.x * (is3D ? 0.9 : 0.45) + Math.sin(t * 0.6) * 0.15;
+          const yawT = flying ? turnRef.current * (is3D ? 1.1 : 0.55) : look.x * (bones.Head ? 0.45 : is3D ? 0.9 : 0.45) + Math.sin(t * 0.6) * 0.15;
           const pitchT = flying ? 0.28 : look.y * 0.25;
           yaw += (yawT - yaw) * Math.min(1, dt * 4);
           pitch += (pitchT - pitch) * Math.min(1, dt * 4);
@@ -137,6 +141,30 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
           if (n === 'peek')  { px = bell(d(1.3)) * 0.35; rz = -bell(d(1.3)) * 0.3; }
           if (n === 'loop')  { const k = ease(d(1.3)); rx = -k * Math.PI * 2; py = Math.sin(k * Math.PI * 2 - Math.PI / 2) * 0.35 + 0.35; }
           if (n === 'happy') { py = Math.abs(Math.sin(at * 9)) * 0.25 * (1 - Math.min(d(1.2), 1)); rz = Math.sin(at * 9) * 0.1; }
+          if (n === 'dance') { py = Math.abs(Math.sin(at * 8)) * 0.12; rz = Math.sin(at * 8) * 0.08; }
+          if (n === 'kick')  { py = bell(d(0.8)) * 0.1; }
+          // ── skeletal motions (rigged models) ──
+          if (bones.Head) {
+            const k = (x) => Math.min(Math.max(x, 0), 1);
+            let hx = -look.y * 0.25 * (flying ? 0.3 : 1), hy = flying ? 0 : look.x * 0.35;
+            let sx = Math.sin(t * 1.3) * 0.04, sz = 0, la = Math.sin(t * 1.8) * 0.04, ra = 0, ll = 0, rl = 0;
+            if (flying) { ll = -0.25 + Math.sin(t * 9) * 0.12; rl = -0.25 - Math.sin(t * 9) * 0.12; sz = 0.12; }
+            if (n === 'nod')   hx += Math.sin(d(1.0) * Math.PI * 4) * 0.35 * (1 - k(d(1)));
+            if (n === 'shake') hy += Math.sin(d(1.0) * Math.PI * 6) * 0.5 * (1 - k(d(1)));
+            if (n === 'wave' || n === 'happy') { la = 0.3 + Math.sin(at * 14) * 0.18 * (1 - k(d(1.3))); sx += Math.sin(at * 7) * 0.1; }
+            if (n === 'hop')   { ll = rl = -0.55 * bell(d(0.6)); }
+            if (n === 'kick')  { rl = -0.8 * bell(d(0.8)); hy -= 0.2 * bell(d(0.8)); }
+            if (n === 'dance') { ll = -0.35 * Math.max(0, Math.sin(at * 8)); rl = -0.35 * Math.max(0, -Math.sin(at * 8)); sx += Math.sin(at * 8) * 0.15; hy += Math.sin(at * 4) * 0.25; la = 0.2 + Math.sin(at * 8) * 0.1; }
+            if (n === 'peek')  { sx += 0.3 * bell(d(1.3)); hy += 0.4 * bell(d(1.3)); }
+            if (n === 'grab')  { ll = Math.sin(at * 18) * 0.55 - 0.25; rl = -Math.sin(at * 18) * 0.55 - 0.25; ra = Math.sin(at * 16) * 0.4; hy += Math.sin(at * 10) * 0.3; la = 0.25 + Math.sin(at * 16) * 0.15; }
+            if (n === 'spin' || n === 'flip' || n === 'loop' || n === 'roll') { ll = rl = -0.5; la = 0.3; }
+            pose('Head', hx, hy, 0);
+            pose('Spine1', sx, 0, sz);
+            pose('LeftArm', Math.min(la, 0.45), 0, 0);
+            pose('RightArm', 0, 0, ra);
+            pose('LeftUpLeg', ll, 0, 0);
+            pose('RightUpLeg', rl, 0, 0);
+          }
           // hover breathing
           const breathe = 1 + Math.sin(t * 2.4) * 0.015;
           pivot.rotation.set(pitch + rx, yaw + ry, -turnRef.current * 0.18 + rz);

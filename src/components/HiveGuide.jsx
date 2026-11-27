@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, ArrowLeft, Map } from 'lucide-react';
+import Bee3D from '@/components/Bee3D';
 
 export const CHARACTERS = {
   hex: {
@@ -203,31 +204,25 @@ const HiveGuide = () => {
           >
             {/* banking/turning toward the direction of flight */}
             <motion.div
-              animate={{ rotateY: dir * 28, rotateZ: dir * 9, rotateX: dir ? 8 : 0 }}
+              animate={{ rotateZ: dir * 7 }}
               transition={{ type: 'spring', stiffness: 60, damping: 12 }}
               style={{ transformStyle: 'preserve-3d' }}
             >
               {/* idle hover + gentle 3D sway */}
               <motion.div
-                animate={{ y: [0, -10, 0, -6, 0], rotateY: [0, 14, 0, -14, 0], rotateX: [0, 6, 0, -4, 0] }}
+                animate={{ y: [0, -10, 0, -6, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
                 whileHover={{ scale: 1.1, rotateY: -18 }}
                 style={{ transformStyle: 'preserve-3d' }}
               >
-                <img
-                  src={ch.img}
-                  alt=""
-                  draggable="false"
-                  className="h-[96px] w-auto md:h-[120px] select-none"
-                  style={{ filter: 'drop-shadow(0 2px 0 rgba(255,255,255,.35)) drop-shadow(0 14px 14px rgba(0,0,0,.35)) drop-shadow(0 0 18px rgba(6,182,212,.25))' }}
+                <Bee3D
+                  who={who}
+                  turn={dir}
+                  size={typeof window !== 'undefined' && window.innerWidth < 768 ? 96 : 124}
+                  fallback={<img src={ch.img} alt="" draggable="false" className="absolute inset-0 h-full w-full object-contain select-none" />}
+                  className="drop-shadow-[0_14px_14px_rgba(0,0,0,0.3)]"
                 />
-                {/* wing shimmer for a sense of fast flapping */}
-                <motion.span
-                  aria-hidden
-                  animate={{ opacity: [0.0, 0.45, 0.0], scaleX: [0.9, 1.08, 0.9] }}
-                  transition={{ duration: 0.18, repeat: Infinity }}
-                  className="pointer-events-none absolute left-[8%] right-[8%] top-[22%] h-[30%] rounded-full bg-[radial-gradient(closest-side,rgba(165,243,252,.55),transparent)] mix-blend-screen"
-                />
+
               </motion.div>
             </motion.div>
             {!open && <span className="absolute top-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#06B6D4] animate-pulse" />}

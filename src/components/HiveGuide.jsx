@@ -129,7 +129,7 @@ const HiveGuide = () => {
     const w = window.innerWidth, h = window.innerHeight;
     const size = w < 768 ? 96 : 120;
     const maxX = w - size - 40, maxY = h - size - 220;
-    return { x: -Math.round(Math.random() * maxX), y: -Math.round(Math.random() * Math.max(maxY, 0)) };
+    return { x: Math.round(Math.random() * maxX), y: Math.round(Math.random() * Math.max(maxY, 0)) };
   };
   useEffect(() => {
     if (open || reduce.current) { setPos((p) => (p.home ? p : { x: 0, y: 0, home: true })); return; }
@@ -189,7 +189,7 @@ const HiveGuide = () => {
   if (['/login', '/signup', '/dashboard'].includes(path)) return null;
 
   return (
-    <div className="fixed bottom-[104px] right-3 md:right-5 z-[1200] flex items-end gap-1 pointer-events-none" aria-live="polite">
+    <div className="fixed top-[84px] left-3 md:left-5 z-[1200] flex flex-row-reverse items-start gap-1 pointer-events-none" aria-live="polite">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -198,7 +198,7 @@ const HiveGuide = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.22 }}
-            className="pointer-events-auto mb-20 w-[min(300px,calc(100vw-130px))] rounded-2xl border border-[#FFD700]/30 bg-[#121519]/95 backdrop-blur p-4 text-white shadow-2xl"
+            className="pointer-events-auto mt-6 w-[min(300px,calc(100vw-130px))] rounded-2xl border border-[#FFD700]/30 bg-[#121519]/95 backdrop-blur p-4 text-white shadow-2xl"
             role="dialog"
             aria-label={`${ch.name}, your guide`}
           >
@@ -237,7 +237,7 @@ const HiveGuide = () => {
         dragMomentum
         dragElastic={0.15}
         dragTransition={{ power: 0.25, timeConstant: 220 }}
-        dragConstraints={{ left: -(vw - 150), right: 0, top: -(vh - 240), bottom: 90 }}
+        dragConstraints={{ left: -10, right: vw - 150, top: -60, bottom: vh - 260 }}
         onDragStart={onDragStart}
         onDrag={onDrag}
         onDragEnd={onDragEnd}

@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
  * Large interactive 3D host (Tripo model) for the Book Demo page.
  * Drag to spin her around, she follows the cursor, and greets you on click.
  */
-const Host3D = ({ src = '/characters/host-3d.glb', height = 420, onGreet }) => {
+const Host3D = ({ src = '/characters/host/host.gltf', height = 420, onGreet }) => {
   const mount = useRef(null);
   const [state, setState] = useState('loading'); // loading | ready | failed
 
@@ -18,7 +18,7 @@ const Host3D = ({ src = '/characters/host-3d.glb', height = 420, onGreet }) => {
         const el = mount.current; if (!el || disposed) return;
         const w = el.clientWidth, h = height;
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setSize(w, h);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -69,13 +69,19 @@ const Host3D = ({ src = '/characters/host-3d.glb', height = 420, onGreet }) => {
           pivot.rotation.set(0, yaw + dragYaw, tilt);
           pivot.position.y = hop + Math.sin(t * 1.6) * 0.015;
           glow.material.opacity = 0.14 + Math.sin(t * 2) * 0.04;
-          renderer.render(scene, camera); raf = requestAnimationFrame(loop);
+          renderer.render(scene, camera); if (visible && !document.hidden) raf = requestAnimationFrame(loop);
         };
+        // only render while visible: saves CPU/GPU and battery
+        let visible = true;
+        const io = new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was && !document.hidden) { clock.getDelta(); loop(); } });
+        io.observe(renderer.domElement);
+        const onVis = () => { if (!document.hidden && visible) { clock.getDelta(); cancelAnimationFrame(raf); loop(); } };
+        document.addEventListener('visibilitychange', onVis);
         loop();
         const onResize = () => { const nw = el.clientWidth; renderer.setSize(nw, h); camera.aspect = nw / h; camera.updateProjectionMatrix(); };
         window.addEventListener('resize', onResize);
         cleanup = () => {
-          cancelAnimationFrame(raf); window.removeEventListener('resize', onResize);
+          cancelAnimationFrame(raf); io.disconnect(); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('resize', onResize);
           window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up);
           renderer.dispose(); scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); canvas.remove();
         };

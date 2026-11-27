@@ -6,7 +6,7 @@ import React, { useEffect, useRef, useState } from 'react';
  * `turn` (-1, 0, 1) makes the model turn to face the direction it's flying.
  * Falls back to the flat image until the model is ready (or if WebGL is unavailable).
  */
-const MODELS = { hex: '/characters/hex-3d.glb', buzz: '/characters/buzz-3d.glb' };
+const MODELS = { hex: '/characters/hex/hex.gltf', buzz: '/characters/buzz/buzz.gltf' };
 
 const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, className = '' }) => {
   const mount = useRef(null);
@@ -21,11 +21,15 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
     let cleanup = () => {};
     (async () => {
       try {
+        // wait until the page has finished loading and the browser is idle, so the 3D never slows the first paint
+        if (document.readyState !== 'complete') await new Promise((r) => window.addEventListener('load', r, { once: true }));
+        await new Promise((r) => (window.requestIdleCallback ? window.requestIdleCallback(r, { timeout: 2500 }) : setTimeout(r, 1200)));
+        if (disposed) return;
         const THREE = await import('three');
         if (disposed || !mount.current) return;
         const w = size, h = Math.round(size * 1.25);
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setSize(w, h);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -50,7 +54,7 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
           const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
           const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
           const loader = new GLTFLoader();
-                    const gltf = await loader.loadAsync(`${MODELS[who]}?v=3`);
+                    const gltf = await loader.loadAsync(`${MODELS[who]}`);
           if (disposed) { renderer.dispose(); return; }
           const model = gltf.scene;
           // soft studio reflections so painted colours read correctly (no washed-out metal)
@@ -171,12 +175,18 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
           pivot.position.set(px, 1.3 + py + Math.sin(t * 3.2) * 0.03, 0);
           pivot.scale.set(breathe / Math.sqrt(sq), breathe * sq, breathe / Math.sqrt(sq));
           renderer.render(scene, camera);
-          raf = requestAnimationFrame(loop);
+          if (visible && !document.hidden) raf = requestAnimationFrame(loop);
         };
+        // only render while visible: saves CPU/GPU and battery
+        let visible = true;
+        const io = new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was && !document.hidden) { clock.getDelta(); loop(); } });
+        io.observe(renderer.domElement);
+        const onVis = () => { if (!document.hidden && visible) { clock.getDelta(); cancelAnimationFrame(raf); loop(); } };
+        document.addEventListener('visibilitychange', onVis);
         loop();
         cleanup = () => {
           window.removeEventListener('pointermove', onMove);
-          cancelAnimationFrame(raf);
+          cancelAnimationFrame(raf); io.disconnect(); document.removeEventListener('visibilitychange', onVis);
           mixer.stopAllAction();
           renderer.dispose();
           scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => m.dispose()); });

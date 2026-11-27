@@ -1,0 +1,1641 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "VEC4",
+      "componentType": 5121,
+      "count": 20703,
+      "bufferView": 0,
+      "byteOffset": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 20703,
+      "max": [
+        19354,
+        28863,
+        32767
+      ],
+      "min": [
+        -19354,
+        -28863,
+        -32767
+      ],
+      "normalized": true,
+      "bufferView": 0,
+      "byteOffset": 4
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 20703,
+      "normalized": true,
+      "bufferView": 0,
+      "byteOffset": 12
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 20703,
+      "normalized": true,
+      "bufferView": 0,
+      "byteOffset": 20
+    },
+    {
+      "type": "VEC4",
+      "componentType": 5121,
+      "count": 20703,
+      "normalized": true,
+      "bufferView": 0,
+      "byteOffset": 24
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 29547,
+      "bufferView": 1,
+      "byteOffset": 0
+    },
+    {
+      "type": "MAT4",
+      "componentType": 5126,
+      "count": 65,
+      "bufferView": 2,
+      "byteOffset": 0
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 579684,
+      "byteStride": 28,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 579684,
+      "byteLength": 59096,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 638780,
+      "byteLength": 4160
+    }
+  ],
+  "samplers": [
+    {
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 0,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "bee_character_3d_model_basecolor.jpg",
+      "mimeType": "image/jpeg",
+      "uri": "baseColor.jpg"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "hex.bin",
+      "byteLength": 642940
+    }
+  ],
+  "materials": [
+    {
+      "name": "tripo_5deeaa93_497d_49f4_973d_3a69650fb285",
+      "pbrMetallicRoughness": {
+        "roughnessFactor": 0.8999999761581421,
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        }
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "tripo_5deeaa93_497d_49f4_973d_3a69650fb285",
+      "primitives": [
+        {
+          "attributes": {
+            "JOINTS_0": 0,
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TEXCOORD_0": 3,
+            "WEIGHTS_0": 4
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 5
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1
+      ]
+    },
+    {
+      "name": "node_0",
+      "rotation": [
+        -1.1698099641035571e-22,
+        -0.7071067348236196,
+        3.090861704604279e-8,
+        0.7071068275494717
+      ],
+      "children": [
+        2
+      ]
+    },
+    {
+      "name": "RootNode",
+      "children": [
+        3,
+        69
+      ]
+    },
+    {
+      "name": "Armature",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": true,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -0.031000003218650818,
+        8.679908347630771e-9,
+        0.13099995255470276
+      ],
+      "rotation": [
+        -0.707106796640857,
+        0,
+        0,
+        0.7071067657322379
+      ],
+      "children": [
+        4
+      ]
+    },
+    {
+      "name": "mixamorig:Hips",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        0.08370862901210785,
+        0.10562174022197723,
+        0.4314298629760742
+      ],
+      "rotation": [
+        0.707106796640857,
+        0,
+        0,
+        0.7071067657322379
+      ],
+      "children": [
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "name": "mixamorig:LeftUpLeg",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        0.0039043426513671875,
+        -0.04685211926698685,
+        -0.07808684557676315
+      ],
+      "rotation": [
+        0.9804571632041784,
+        -0.13013206269840957,
+        -0.13013321024911037,
+        -0.06953233000810595
+      ],
+      "children": [
+        6
+      ]
+    },
+    {
+      "name": "mixamorig:LeftLeg",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        1.1175870895385742e-8,
+        0.11429787427186966,
+        2.3283064365386963e-8
+      ],
+      "rotation": [
+        -0.04370501371309884,
+        0.05541210847125296,
+        -0.0513842671267556,
+        0.9961822258474489
+      ],
+      "children": [
+        7
+      ]
+    },
+    {
+      "name": "mixamorig:LeftFoot",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -5.587935447692871e-9,
+        0.09892719984054565,
+        1.4901161193847656e-8
+      ],
+      "rotation": [
+        0.42187554646265907,
+        0.30043361869657087,
+        -0.3840098534643654,
+        0.7643932901125958
+      ],
+      "children": [
+        8
+      ]
+    },
+    {
+      "name": "mixamorig:LeftToeBase",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -1.4901161193847656e-8,
+        0.10548964142799377,
+        5.587935447692871e-9
+      ],
+      "rotation": [
+        0.2266259528755156,
+        0.10982356579142007,
+        -0.02572702125165579,
+        0.9674283343955427
+      ],
+      "children": [
+        9
+      ]
+    },
+    {
+      "name": "mixamorig:LeftToe_End",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -1.3663445486145065e-8,
+        0.06346669048070908,
+        -1.905153368397805e-8
+      ]
+    },
+    {
+      "name": "mixamorig:RightUpLeg",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -0.027330398559570312,
+        -0.12103462219238281,
+        0.08589554578065872
+      ],
+      "rotation": [
+        0.9661695815345072,
+        -0.15869642781402715,
+        -0.15869644293887727,
+        0.12707172158472357
+      ],
+      "children": [
+        11
+      ]
+    },
+    {
+      "name": "mixamorig:RightLeg",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        1.0244548320770264e-8,
+        0.13194137811660767,
+        -9.778887033462524e-9
+      ],
+      "rotation": [
+        -0.03288384136805491,
+        0.08127343466071835,
+        -0.05283298206373513,
+        0.9947471828516407
+      ],
+      "children": [
+        12
+      ]
+    },
+    {
+      "name": "mixamorig:RightFoot",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -6.51925802230835e-9,
+        0.10490989685058594,
+        -5.3551048040390015e-9
+      ],
+      "rotation": [
+        0.2590239024719891,
+        0.6550226877102846,
+        -0.5096555867497286,
+        0.4940678936924217
+      ],
+      "children": [
+        13
+      ]
+    },
+    {
+      "name": "mixamorig:RightToeBase",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -1.6763806343078613e-8,
+        0.11496259272098541,
+        7.450580596923828e-9
+      ],
+      "rotation": [
+        0.1823907795644297,
+        0.27951712250348754,
+        -0.0541720820485816,
+        0.9410999774815337
+      ],
+      "children": [
+        14
+      ]
+    },
+    {
+      "name": "mixamorig:RightToe_End",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        3.2326564536333535e-8,
+        0.07160866260528564,
+        -3.4273135440798796e-8
+      ]
+    },
+    {
+      "name": "mixamorig:Spine",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        0.019521713256835938,
+        -4.61687310604475e-9,
+        3.4933442805140658e-9
+      ],
+      "rotation": [
+        -0.12218329239157877,
+        0,
+        0,
+        0.992507553150279
+      ],
+      "children": [
+        16
+      ]
+    },
+    {
+      "name": "mixamorig:Spine1",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        0,
+        0.0160980261862278,
+        -2.3283064365386963e-10
+      ],
+      "rotation": [
+        0.12218330673951558,
+        0,
+        0,
+        0.9925075513839667
+      ],
+      "children": [
+        17
+      ]
+    },
+    {
+      "name": "mixamorig:Spine2",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        0,
+        0.062469471246004105,
+        -5.699407168435755e-9
+      ],
+      "rotation": [
+        -0.040743394249754705,
+        0.28826891320167236,
+        0.28826889755318774,
+        0.9122182044540014
+      ],
+      "children": [
+        18,
+        42,
+        45
+      ]
+    },
+    {
+      "name": "mixamorig:LeftShoulder",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        0.010032767429947853,
+        0.1042219027876854,
+        -0.023696403950452805
+      ],
+      "rotation": [
+        -0.740224242956373,
+        0.11019774676199007,
+        -0.36920501307034925,
+        0.5510101542891199
+      ],
+      "children": [
+        19
+      ]
+    },
+    {
+      "name": "mixamorig:LeftArm",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        4.6566128730773926e-9,
+        0.1368749588727951,
+        1.658918336033821e-8
+      ],
+      "rotation": [
+        -0.02009218863205799,
+        0.11076856386820655,
+        -0.5262533786091674,
+        0.8428428150418392
+      ],
+      "children": [
+        20
+      ]
+    },
+    {
+      "name": "mixamorig:LeftForeArm",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -7.450580596923828e-9,
+        0.12955129146575928,
+        3.725290298461914e-8
+      ],
+      "rotation": [
+        0.5322621026218883,
+        0.3099801223334494,
+        0.025279582347001683,
+        0.787381940478567
+      ],
+      "children": [
+        21
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHand",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -5.960464477539063e-8,
+        0.12404674291610718,
+        2.7939677238464355e-8
+      ],
+      "rotation": [
+        -0.1145517779292112,
+        -0.09074749218674974,
+        -0.04724606434544858,
+        0.9881349058709041
+      ],
+      "children": [
+        22,
+        26,
+        30,
+        34,
+        38
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandIndex1",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -0.011788710951805115,
+        0.0856630802154541,
+        0.018110305070877075
+      ],
+      "rotation": [
+        0.21272214008301746,
+        -0.06714525023932874,
+        -0.5130177205337005,
+        0.8288869788512334
+      ],
+      "children": [
+        23
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandIndex2",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -2.9802322387695312e-8,
+        0.018173016607761383,
+        3.725290298461914e-8
+      ],
+      "rotation": [
+        0.3802343332159292,
+        0.8474859697234781,
+        -0.09303052150637088,
+        0.3585173737384497
+      ],
+      "children": [
+        24
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandIndex3",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -1.8331832052354002e-8,
+        0.019360968843102455,
+        -2.9580860427813604e-8
+      ],
+      "children": [
+        25
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandIndex4",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        3.5135300890942744e-8,
+        0.01885070465505123,
+        -3.267761883307685e-8
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandMiddle1",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -0.0006340146064758301,
+        0.08725554496049881,
+        -0.0002888813614845276
+      ],
+      "rotation": [
+        0.446778420890394,
+        0.501162811489064,
+        0.5595805455121475,
+        -0.4858955683298128
+      ],
+      "children": [
+        27
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandMiddle2",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -2.9802322387695312e-8,
+        0.021541312336921692,
+        1.4901161193847656e-8
+      ],
+      "rotation": [
+        0.16413231875466225,
+        0.9627194129177434,
+        -0.21413846030040365,
+        0.01940705389255662
+      ],
+      "children": [
+        28
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandMiddle3",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -3.725290298461914e-8,
+        0.02002037689089775,
+        -1.1175870895385742e-8
+      ],
+      "rotation": [
+        0.000002002343876357502,
+        -0.000010666437899974898,
+        5.839392258275104e-7,
+        0.9999999999409384
+      ],
+      "children": [
+        29
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandMiddle4",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -1.0058283805847168e-7,
+        0.020040076225996017,
+        2.60770320892334e-8
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandPinky1",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        0.019391119480133057,
+        0.07482519000768661,
+        -0.02989036589860916
+      ],
+      "rotation": [
+        -0.05619491024476657,
+        -0.3099008370188201,
+        -0.699692704146761,
+        0.6412750830637877
+      ],
+      "children": [
+        31
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandPinky2",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -4.5094338929629885e-8,
+        0.017942389473319054,
+        -1.799602955543378e-8
+      ],
+      "rotation": [
+        0.15938025333611827,
+        0.8789344629999802,
+        -0.12950761273616235,
+        0.4304647738231029
+      ],
+      "children": [
+        32
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandPinky3",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -3.166496753692627e-8,
+        0.015479279682040215,
+        -2.0489096641540527e-8
+      ],
+      "children": [
+        33
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandPinky4",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -5.122274160385132e-8,
+        0.015667235478758812,
+        -1.862645149230957e-9
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandRing1",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        0.009842470288276672,
+        0.08384095877408981,
+        -0.014925479888916016
+      ],
+      "rotation": [
+        0.6998453559955845,
+        0.41314839809107035,
+        -0.0714712171553156,
+        0.5782877672033245
+      ],
+      "children": [
+        35
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandRing2",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        4.0978193283081055e-8,
+        0.022982915863394737,
+        -2.9802322387695312e-8
+      ],
+      "rotation": [
+        0.23802614821735682,
+        -0.3448854112131438,
+        -0.13008496873804729,
+        0.8985964089479901
+      ],
+      "children": [
+        36
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandRing3",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -4.284083843231201e-8,
+        0.01837410405278206,
+        1.1175870895385742e-8
+      ],
+      "children": [
+        37
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandRing4",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -1.862645149230957e-9,
+        0.016470013186335564,
+        0
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandThumb1",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -0.0027346834540367126,
+        0.004386059939861298,
+        0.01797599345445633
+      ],
+      "rotation": [
+        0.3402898274353141,
+        0.3262338003071813,
+        0.2847800128216324,
+        0.8346704057563722
+      ],
+      "children": [
+        39
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandThumb2",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        1.4901161193847656e-8,
+        0.054352499544620514,
+        -1.210719347000122e-8
+      ],
+      "rotation": [
+        0.027379908928563006,
+        0.012447004036082654,
+        0.008995809950040689,
+        0.999507122576569
+      ],
+      "children": [
+        40
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandThumb3",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -3.725290298461914e-9,
+        0.026783347129821777,
+        -1.1175870895385742e-8
+      ],
+      "children": [
+        41
+      ]
+    },
+    {
+      "name": "mixamorig:LeftHandThumb4",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -7.450580596923828e-9,
+        0.02021932788193226,
+        4.842877388000488e-8
+      ]
+    },
+    {
+      "name": "mixamorig:Neck",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        0.000929100438952446,
+        0.13586533069610596,
+        -0.0003102431073784828
+      ],
+      "rotation": [
+        -0.1432066011601224,
+        -0.5209304350386704,
+        -0.6643798508121763,
+        0.5164520388042051
+      ],
+      "children": [
+        43
+      ]
+    },
+    {
+      "name": "mixamorig:Head",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        0,
+        0.04451635479927063,
+        1.862645149230957e-9
+      ],
+      "children": [
+        44
+      ]
+    },
+    {
+      "name": "mixamorig:HeadTop_End",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        2.9802322387695312e-8,
+        0.10613056272268295,
+        -3.725290298461914e-9
+      ]
+    },
+    {
+      "name": "mixamorig:RightShoulder",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -0.010495517402887344,
+        0.10423576831817627,
+        0.019136833027005196
+      ],
+      "rotation": [
+        0.5688986432337872,
+        0.14557035411511288,
+        0.5355453333211698,
+        0.606922414076114
+      ],
+      "children": [
+        46
+      ]
+    },
+    {
+      "name": "mixamorig:RightArm",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        6.938353180885315e-8,
+        0.13990414142608643,
+        -1.4901161193847656e-8
+      ],
+      "rotation": [
+        0.12712429991136365,
+        -0.7674753123258081,
+        0.3029667020827923,
+        0.5504836338903794
+      ],
+      "children": [
+        47
+      ]
+    },
+    {
+      "name": "mixamorig:RightForeArm",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -1.862645149230957e-8,
+        0.10060784965753555,
+        3.5390257835388184e-8
+      ],
+      "rotation": [
+        0.6367038020832378,
+        0.4556642737901107,
+        -0.33813900257827506,
+        0.5221497436847552
+      ],
+      "children": [
+        48
+      ]
+    },
+    {
+      "name": "mixamorig:RightHand",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        1.862645149230957e-8,
+        0.15528452396392822,
+        1.4901161193847656e-8
+      ],
+      "rotation": [
+        0.21660964273830974,
+        -0.05390267211777331,
+        0.446589316724199,
+        0.8664483520147935
+      ],
+      "children": [
+        49,
+        53,
+        57,
+        61,
+        65
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandIndex1",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        0.0008814171305857599,
+        0.030312195420265198,
+        -0.005754957906901836
+      ],
+      "rotation": [
+        0.003231118972157443,
+        -0.07126172318596759,
+        0.627983095524137,
+        0.7749506814377155
+      ],
+      "children": [
+        50
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandIndex2",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -2.9802322387695312e-8,
+        0.015697747468948364,
+        7.2177499532699585e-9
+      ],
+      "rotation": [
+        0.00870547086636694,
+        -0.04202419151867675,
+        0.3176236062466092,
+        0.9472451777892331
+      ],
+      "children": [
+        51
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandIndex3",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        2.60770320892334e-8,
+        0.01065919641405344,
+        -2.444721758365631e-8
+      ],
+      "children": [
+        52
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandIndex4",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -2.421438694000244e-8,
+        0.01036824844777584,
+        -3.189779818058014e-8
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandMiddle1",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -0.00009750318713486195,
+        0.029681548476219177,
+        0.0037645786069333553
+      ],
+      "rotation": [
+        0.04488649273927636,
+        -0.03418528763463998,
+        0.29549972538005814,
+        0.953675249321201
+      ],
+      "children": [
+        54
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandMiddle2",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        0,
+        0.01678052544593811,
+        2.0256265997886658e-8
+      ],
+      "rotation": [
+        0.027203933860665375,
+        -0.026124535652456198,
+        0.2613327444044367,
+        0.9645116128559436
+      ],
+      "children": [
+        55
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandMiddle3",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        8.381903171539307e-9,
+        0.01134104561060667,
+        2.5320332497358322e-8
+      ],
+      "children": [
+        56
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandMiddle4",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -8.381903171539307e-9,
+        0.011327982880175114,
+        4.4354237616062164e-8
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandPinky1",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -0.00161359750200063,
+        0.026806237176060677,
+        0.02090781182050705
+      ],
+      "rotation": [
+        -0.013180664721780198,
+        -0.07757015333138276,
+        0.685792144196144,
+        0.7235318073776379
+      ],
+      "children": [
+        58
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandPinky2",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -3.213062882423401e-8,
+        0.015008978545665741,
+        -4.1443854570388794e-8
+      ],
+      "rotation": [
+        0.007660573522161937,
+        -0.007721266468444565,
+        0.000961269789588076,
+        0.9999403850319414
+      ],
+      "children": [
+        59
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandPinky3",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        2.7939677238464355e-9,
+        0.008488633669912815,
+        1.4901161193847656e-8
+      ],
+      "children": [
+        60
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandPinky4",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        2.3283064365386963e-9,
+        0.008552470244467258,
+        -9.080395102500916e-9
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandRing1",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -0.001089498633518815,
+        0.028678836300969124,
+        0.01268973108381033
+      ],
+      "rotation": [
+        0.014092648367635954,
+        -0.07833224828139966,
+        0.6888876609060859,
+        0.720485424753202
+      ],
+      "children": [
+        62
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandRing2",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        3.841705620288849e-9,
+        0.015938743948936462,
+        1.1641532182693481e-9
+      ],
+      "rotation": [
+        -0.005673173177848109,
+        0.005700081714889395,
+        -0.0005644966159695731,
+        0.999967502231001
+      ],
+      "children": [
+        63
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandRing3",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        6.51925802230835e-9,
+        0.009474370628595352,
+        1.4668330550193787e-8
+      ],
+      "children": [
+        64
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandRing4",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        1.1990778148174286e-8,
+        0.008651752024888992,
+        3.9814040064811707e-8
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandThumb1",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -0.005489488132297993,
+        0.00018897978588938713,
+        -0.011169807985424995
+      ],
+      "rotation": [
+        -0.40229625089403487,
+        -0.019938915279555817,
+        0.22920523873778736,
+        0.8861292938970418
+      ],
+      "children": [
+        66
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandThumb2",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        5.587935447692871e-9,
+        0.02329200506210327,
+        -3.725290298461914e-9
+      ],
+      "rotation": [
+        0.23058359610591483,
+        -0.12151199682759517,
+        0.09008561304199313,
+        0.9612235025395062
+      ],
+      "children": [
+        67
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandThumb3",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        9.313225746154785e-10,
+        0.015041716396808624,
+        3.725290298461914e-9
+      ],
+      "children": [
+        68
+      ]
+    },
+    {
+      "name": "mixamorig:RightHandThumb4",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        7.450580596923828e-9,
+        0.01133750006556511,
+        9.313225746154785e-9
+      ]
+    },
+    {
+      "name": "tripo_5deeaa93_497d_49f4_973d_3a69650fb285",
+      "extras": {
+        "UserProperties": "",
+        "IsNull": false,
+        "DefaultAttributeIndex": 0,
+        "InheritType": 1
+      },
+      "translation": [
+        -1.6763806343078613e-8,
+        0.499755859375,
+        -4.470348358154297e-8
+      ],
+      "rotation": [
+        -0.7071067966408565,
+        0,
+        0,
+        0.7071067657322383
+      ],
+      "scale": [
+        0.99951171875,
+        0.999511718750001,
+        0.999511718750001
+      ],
+      "mesh": 0,
+      "skin": 0
+    }
+  ],
+  "skins": [
+    {
+      "name": "skin",
+      "inverseBindMatrices": 6,
+      "joints": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "KHR_materials_volume",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "KHR_mesh_quantization"
+  ]
+}

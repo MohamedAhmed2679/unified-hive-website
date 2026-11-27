@@ -6,7 +6,8 @@ import React, { useEffect, useRef, useState } from 'react';
  * `turn` (-1, 0, 1) makes the model turn to face the direction it's flying.
  * Falls back to the flat image until the model is ready (or if WebGL is unavailable).
  */
-/* eslint-disable no-unused-vars */
+const MODELS = { hex: '/characters/hex-3d.glb' };
+
 const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, className = '' }) => {
   const mount = useRef(null);
   const turnRef = useRef(turn);
@@ -39,28 +40,40 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
         const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-3, 5, 4); scene.add(key);
         const rim = new THREE.DirectionalLight(0x66e6ff, 1.6); rim.position.set(2, 3, -4); scene.add(rim);
 
-        // Use the ORIGINAL artwork as a thick 3D "cut-out" so the character looks identical to the brand art
-        const tex = await new THREE.TextureLoader().loadAsync(`/characters/${who}.webp`);
-        if (disposed) { renderer.dispose(); return; }
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-        const aspect = tex.image.width / tex.image.height;
-        const H = 2.6, W = H * aspect;
-        const geo = new THREE.PlaneGeometry(W, H);
-        const model = new THREE.Group();
-        // front face: exact colours of the artwork
-        const front = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.5, side: THREE.FrontSide }));
-        front.position.z = 0.045; model.add(front);
-        // back face: same art (mirrored), slightly darker
-        const back = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.5, side: THREE.BackSide, color: 0xb8c2cc }));
-        back.position.z = -0.045; model.add(back);
-        // edge: stacked silhouettes give the cut-out real thickness when it turns
-        for (let i = 0; i < 9; i++) {
-          const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, color: 0x0c1a2e }));
-          m.position.z = -0.04 + i * 0.01; model.add(m);
+        const pivot = new THREE.Group(); pivot.position.y = 1.3; scene.add(pivot);
+        let mixer = { update() {}, stopAllAction() {} };
+        if (MODELS[who]) {
+          // Real 3D model (Tripo, from the original artwork)
+          const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+          const gltf = await new GLTFLoader().loadAsync(MODELS[who]);
+          if (disposed) { renderer.dispose(); return; }
+          const model = gltf.scene;
+          const box = new THREE.Box3().setFromObject(model);
+          const k = 2.6 / (box.max.y - box.min.y);
+          model.scale.setScalar(k);
+          model.position.set(-(box.min.x + box.max.x) / 2 * k, -box.min.y * k - 1.3, -(box.min.z + box.max.z) / 2 * k);
+          pivot.add(model);
+          if (gltf.animations.length) { const m = new THREE.AnimationMixer(model); gltf.animations.forEach((c) => m.clipAction(c).play()); mixer = m; }
+        } else {
+          // Original artwork as a thick 3D cut-out
+          const tex = await new THREE.TextureLoader().loadAsync(`/characters/${who}.webp`);
+          if (disposed) { renderer.dispose(); return; }
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+          const H = 2.6, W = H * (tex.image.width / tex.image.height);
+          const geo = new THREE.PlaneGeometry(W, H);
+          const model = new THREE.Group();
+          const front = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.5 }));
+          front.position.z = 0.045; model.add(front);
+          const back = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.5, side: THREE.BackSide, color: 0xb8c2cc }));
+          back.position.z = -0.045; model.add(back);
+          for (let i = 0; i < 9; i++) {
+            const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, color: 0x0c1a2e }));
+            m.position.z = -0.04 + i * 0.01; model.add(m);
+          }
+          model.position.y = H / 2 - 1.3; pivot.add(model);
         }
-        const pivot = new THREE.Group(); pivot.position.y = 1.3; model.position.y = H / 2 - 1.3; pivot.add(model); scene.add(pivot);
-        const mixer = { update() {}, stopAllAction() {} };
+
         setReady(true);
 
         const clock = new THREE.Clock();
@@ -68,8 +81,9 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
         const loop = () => {
           const dt = clock.getDelta(), t = clock.elapsedTime;
           const a = act.current, at = (performance.now() - a.t0) / 1000;
+          mixer.update(dt);
           
-          const target = turnRef.current * 0.55 + Math.sin(t * 0.7) * 0.3; // face flight direction + idle look-around
+          const target = turnRef.current * (MODELS[who] ? 1.0 : 0.55) + Math.sin(t * 0.7) * (MODELS[who] ? 0.5 : 0.3); // face flight direction + idle look-around
           yaw += (target - yaw) * Math.min(1, dt * 3);
           const ease = (x) => 1 - Math.pow(1 - Math.min(x, 1), 3);
           let spinY = 0, flipX = 0, wobble = 0, hop = 0;

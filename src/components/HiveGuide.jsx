@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, ArrowLeft, Map } from 'lucide-react';
@@ -101,6 +101,38 @@ const HiveGuide = () => {
     return () => window.removeEventListener('uh:start-tour', h);
   });
 
+  /* ── Roaming: the character flies around the whole screen ── */
+  const [pos, setPos] = useState({ x: 0, y: 0, home: true });
+  const [dir, setDir] = useState(-1); // -1 flying left, 1 flying right
+  const reduce = useRef(false);
+  useEffect(() => {
+    try { reduce.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { /* ignore */ }
+  }, []);
+  // Offsets are relative to the home spot (bottom-right), so negative x = left, negative y = up
+  const pickSpot = () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    const size = w < 768 ? 96 : 120;
+    const maxX = w - size - 40, maxY = h - size - 220;
+    return { x: -Math.round(Math.random() * maxX), y: -Math.round(Math.random() * Math.max(maxY, 0)) };
+  };
+  useEffect(() => {
+    if (open || reduce.current) { setPos((p) => (p.home ? p : { x: 0, y: 0, home: true })); return; }
+    let t;
+    const fly = () => {
+      setPos((p) => {
+        // alternate: roam somewhere, then sometimes come home to rest
+        const next = !p.home && Math.random() < 0.35 ? { x: 0, y: 0, home: true } : { ...pickSpot(), home: false };
+        setDir(next.x < p.x ? -1 : 1);
+        return next;
+      });
+      t = setTimeout(fly, 5200 + Math.random() * 3500);
+    };
+    t = setTimeout(fly, 3000);
+    return () => clearTimeout(t);
+  }, [open]);
+  // depth: higher on screen = further away = smaller
+  const depth = typeof window !== 'undefined' ? Math.max(0.72, 1 + pos.y / (window.innerHeight * 1.6)) : 1;
+
   const body = useMemo(() => {
     if (tourStep) return { title: tourStep.title, text: tourStep.text };
     if (intro) return { title: "Hi, I'm Hex", text: "Welcome to Unified Hive. Build, Automate, Secure, Manage: all in one hive. Want a one-minute tour of the site?" };
@@ -149,33 +181,65 @@ const HiveGuide = () => {
         )}
       </AnimatePresence>
 
-      {/* Full-body character that flies in and keeps hovering */}
-      <AnimatePresence mode="wait">
-        <motion.button
-          key={who}
-          onClick={() => { setMuted(false); store.set('uh_guide_muted', '0'); setOpen((o) => !o); }}
-          initial={{ x: 160, y: -60, rotate: 18, opacity: 0 }}
-          animate={{ x: 0, y: 0, rotate: 0, opacity: 1 }}
-          exit={{ x: 160, y: -80, rotate: 20, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 70, damping: 14 }}
-          className="pointer-events-auto relative shrink-0 cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] rounded-2xl"
-          aria-label={open ? `Hide ${ch.name}` : `Talk to ${ch.name}, your guide`}
-        >
-          <motion.div
-            animate={{ y: [0, -10, 0, -6, 0], rotate: [0, -3, 0, 3, 0], x: [0, -4, 0, 4, 0] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-            whileHover={{ scale: 1.08, rotate: -4 }}
+      {/* Full-body character: roams the page with a 3D tilt, rests at home when talking */}
+      <motion.div
+        className="pointer-events-auto relative shrink-0"
+        style={{ perspective: 600 }}
+        animate={{ x: pos.x, y: pos.y, scale: depth }}
+        transition={{ type: 'spring', stiffness: 22, damping: 11, mass: 1.4 }}
+        onAnimationComplete={() => setDir(0)}
+      >
+        <AnimatePresence mode="wait">
+          <motion.button
+            key={who}
+            onClick={() => { setMuted(false); store.set('uh_guide_muted', '0'); setOpen((o) => !o); }}
+            initial={{ x: 160, y: -60, rotateY: -60, opacity: 0 }}
+            animate={{ x: 0, y: 0, rotateY: 0, opacity: 1 }}
+            exit={{ x: 160, y: -80, rotateY: 60, opacity: 0 }}
+            transition={{ type: 'spring', stiffness: 70, damping: 14 }}
+            className="relative cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] rounded-2xl"
+            style={{ transformStyle: 'preserve-3d' }}
+            aria-label={open ? `Hide ${ch.name}` : `Talk to ${ch.name}, your guide`}
           >
-            <img src={ch.img} alt="" className="h-[96px] w-auto md:h-[120px] drop-shadow-[0_10px_18px_rgba(0,0,0,0.35)] select-none" draggable="false" />
-          </motion.div>
-          <motion.span
-            animate={{ scaleX: [1, 0.8, 1, 0.85, 1], opacity: [0.35, 0.2, 0.35, 0.22, 0.35] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -bottom-2 left-1/2 h-2 w-14 -translate-x-1/2 rounded-full bg-black/40 blur-[3px]"
-          />
-          {!open && <span className="absolute top-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#06B6D4] animate-pulse" />}
-        </motion.button>
-      </AnimatePresence>
+            {/* banking/turning toward the direction of flight */}
+            <motion.div
+              animate={{ rotateY: dir * 28, rotateZ: dir * 9, rotateX: dir ? 8 : 0 }}
+              transition={{ type: 'spring', stiffness: 60, damping: 12 }}
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              {/* idle hover + gentle 3D sway */}
+              <motion.div
+                animate={{ y: [0, -10, 0, -6, 0], rotateY: [0, 14, 0, -14, 0], rotateX: [0, 6, 0, -4, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                whileHover={{ scale: 1.1, rotateY: -18 }}
+                style={{ transformStyle: 'preserve-3d' }}
+              >
+                <img
+                  src={ch.img}
+                  alt=""
+                  draggable="false"
+                  className="h-[96px] w-auto md:h-[120px] select-none"
+                  style={{ filter: 'drop-shadow(0 2px 0 rgba(255,255,255,.35)) drop-shadow(0 14px 14px rgba(0,0,0,.35)) drop-shadow(0 0 18px rgba(6,182,212,.25))' }}
+                />
+                {/* wing shimmer for a sense of fast flapping */}
+                <motion.span
+                  aria-hidden
+                  animate={{ opacity: [0.0, 0.45, 0.0], scaleX: [0.9, 1.08, 0.9] }}
+                  transition={{ duration: 0.18, repeat: Infinity }}
+                  className="pointer-events-none absolute left-[8%] right-[8%] top-[22%] h-[30%] rounded-full bg-[radial-gradient(closest-side,rgba(165,243,252,.55),transparent)] mix-blend-screen"
+                />
+              </motion.div>
+            </motion.div>
+            {!open && <span className="absolute top-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#06B6D4] animate-pulse" />}
+          </motion.button>
+        </AnimatePresence>
+        {/* ground shadow shrinks as the character goes "further" away */}
+        <motion.span
+          animate={{ scaleX: [1, 0.8, 1, 0.85, 1], opacity: pos.home ? [0.35, 0.2, 0.35, 0.22, 0.35] : 0 }}
+          transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -bottom-2 left-1/2 h-2 w-14 -translate-x-1/2 rounded-full bg-black/40 blur-[3px]"
+        />
+      </motion.div>
     </div>
   );
 };

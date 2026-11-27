@@ -1,3 +1,5 @@
+import Host3D from '@/components/Host3D';
+const GREETINGS = ['Welcome! Let\'s map your Microsoft 365 roadmap.', 'Hi there! Ready to secure your hive?', 'Great to meet you. Let\'s make IT just work.', 'Build. Automate. Secure. Manage. All in one hive.'];
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { CheckCircle, Calendar, ExternalLink } from 'lucide-react';
@@ -7,6 +9,7 @@ import { motion } from 'framer-motion';
 const BookDemoPage = () => {
  const bookingUrl ="https://outlook.office.com/book/UnifiedHive4@Unifiedhive.com/?ismsaljsauthenabled"; 
 
+ const [greet, setGreet] = React.useState(0);
  return (
  <>
  <Helmet>
@@ -15,6 +18,19 @@ const BookDemoPage = () => {
  </Helmet>
 
  <div className="pt-24 pb-16 min-h-screen bg-white dark:bg-[#121519]">
+ {/* 3D host welcome */}
+ <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+ <div className="relative overflow-hidden rounded-3xl bg-[#0C0E11] text-white grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-center">
+ <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(60% 80% at 25% 60%, rgba(255,215,0,0.18), transparent 70%), radial-gradient(40% 60% at 90% 10%, rgba(6,182,212,0.18), transparent 70%)' }} />
+ <div className="relative min-w-0"><Host3D height={420} onGreet={() => setGreet((g) => (g + 1) % GREETINGS.length)} /></div>
+ <div className="relative p-8 md:pr-12 min-w-0">
+ <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#06B6D4]">Your consultation</p>
+ <h2 className="mt-3 text-3xl md:text-4xl font-bold font-heading leading-tight">{GREETINGS[greet]}</h2>
+ <p className="mt-4 text-white/70">Pick a time below. In 30 minutes we review your Microsoft 365 setup, security posture and costs, and you leave with clear next steps. Free, no obligation.</p>
+ <p className="mt-6 text-xs text-white/40">Drag her to turn her around · click to say hello</p>
+ </div>
+ </div>
+ </section>
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
  <div className="grid lg:grid-cols-2 gap-12 items-start">
  

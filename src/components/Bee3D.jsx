@@ -94,26 +94,60 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
         setReady(true);
 
         const clock = new THREE.Clock();
-        let yaw = 0, raf;
+        let yaw = 0, pitch = 0, raf;
+        const is3D = !!MODELS[who];
+        // follow the visitor's cursor with the head/body
+        const look = { x: 0, y: 0 };
+        const onMove = (e) => {
+          const r = mount.current?.getBoundingClientRect(); if (!r) return;
+          look.x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 500));
+          look.y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 400));
+        };
+        window.addEventListener('pointermove', onMove, { passive: true });
+        // idle tricks the character does on its own
+        const IDLE = ['hop', 'roll', 'nod', 'wave', 'peek', 'shake', 'loop'];
+        let idle = { name: null, t0: 0 }, nextIdle = 6 + Math.random() * 6;
+        const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+        const bell = (x) => Math.sin(Math.min(Math.max(x, 0), 1) * Math.PI);
         const loop = () => {
           const dt = clock.getDelta(), t = clock.elapsedTime;
-          const a = act.current, at = (performance.now() - a.t0) / 1000;
           mixer.update(dt);
-          
-          const target = turnRef.current * (MODELS[who] ? 1.0 : 0.55) + Math.sin(t * 0.7) * (MODELS[who] ? 0.5 : 0.3); // face flight direction + idle look-around
-          yaw += (target - yaw) * Math.min(1, dt * 3);
-          const ease = (x) => 1 - Math.pow(1 - Math.min(x, 1), 3);
-          let spinY = 0, flipX = 0, wobble = 0, hop = 0;
-          if (a.name === 'grab') { wobble = Math.sin(at * 22) * 0.28; hop = Math.abs(Math.sin(at * 11)) * 0.08; }
-          if (a.name === 'spin') { spinY = ease(at / 0.9) * Math.PI * 2; hop = Math.sin(Math.min(at / 0.9, 1) * Math.PI) * 0.35; }
-          if (a.name === 'flip') { flipX = ease(at / 1.0) * Math.PI * 2; hop = Math.sin(Math.min(at, 1) * Math.PI) * 0.5; }
-          pivot.rotation.set(-flipX, yaw + spinY, -turnRef.current * 0.12 + wobble);
-          pivot.position.y = 1.3 + hop;
+          let a = act.current, at = (performance.now() - a.t0) / 1000;
+          if (!a.name) {
+            if (!idle.name && t > nextIdle) { idle = { name: IDLE[Math.floor(Math.random() * IDLE.length)], t0: t }; }
+            if (idle.name && t - idle.t0 > 1.4) { idle = { name: null, t0: 0 }; nextIdle = t + 8 + Math.random() * 8; }
+            a = idle; at = t - idle.t0;
+          }
+          const flying = turnRef.current !== 0;
+          // base pose: face flight direction, otherwise look at the cursor
+          const yawT = flying ? turnRef.current * (is3D ? 1.1 : 0.55) : look.x * (is3D ? 0.9 : 0.45) + Math.sin(t * 0.6) * 0.15;
+          const pitchT = flying ? 0.28 : look.y * 0.25;
+          yaw += (yawT - yaw) * Math.min(1, dt * 4);
+          pitch += (pitchT - pitch) * Math.min(1, dt * 4);
+          let rx = 0, ry = 0, rz = 0, py = 0, px = 0, sq = 1;
+          const n = a.name, d = (s) => at / s;
+          if (n === 'grab')  { rz = Math.sin(at * 22) * 0.3; py = Math.abs(Math.sin(at * 11)) * 0.1; }
+          if (n === 'spin')  { ry = ease(d(0.9)) * Math.PI * 2; py = bell(d(0.9)) * 0.35; }
+          if (n === 'flip')  { rx = -ease(d(1.0)) * Math.PI * 2; py = bell(d(1.0)) * 0.55; }
+          if (n === 'hop')   { py = bell(d(0.6)) * 0.45; sq = 1 - bell(d(0.15)) * 0.12 + bell(d(0.6)) * 0.05; }
+          if (n === 'roll')  { rz = ease(d(1.0)) * Math.PI * 2; py = bell(d(1.0)) * 0.25; }
+          if (n === 'nod')   { rx = Math.sin(d(1.0) * Math.PI * 4) * 0.25 * (1 - Math.min(d(1), 1)); }
+          if (n === 'shake') { ry = Math.sin(d(1.0) * Math.PI * 6) * 0.45 * (1 - Math.min(d(1), 1)); }
+          if (n === 'wave')  { rz = Math.sin(d(1.2) * Math.PI * 5) * 0.22 * (1 - Math.min(d(1.2), 1)); py = bell(d(1.2)) * 0.12; }
+          if (n === 'peek')  { px = bell(d(1.3)) * 0.35; rz = -bell(d(1.3)) * 0.3; }
+          if (n === 'loop')  { const k = ease(d(1.3)); rx = -k * Math.PI * 2; py = Math.sin(k * Math.PI * 2 - Math.PI / 2) * 0.35 + 0.35; }
+          if (n === 'happy') { py = Math.abs(Math.sin(at * 9)) * 0.25 * (1 - Math.min(d(1.2), 1)); rz = Math.sin(at * 9) * 0.1; }
+          // hover breathing
+          const breathe = 1 + Math.sin(t * 2.4) * 0.015;
+          pivot.rotation.set(pitch + rx, yaw + ry, -turnRef.current * 0.18 + rz);
+          pivot.position.set(px, 1.3 + py + Math.sin(t * 3.2) * 0.03, 0);
+          pivot.scale.set(breathe / Math.sqrt(sq), breathe * sq, breathe / Math.sqrt(sq));
           renderer.render(scene, camera);
           raf = requestAnimationFrame(loop);
         };
         loop();
         cleanup = () => {
+          window.removeEventListener('pointermove', onMove);
           cancelAnimationFrame(raf);
           mixer.stopAllAction();
           renderer.dispose();

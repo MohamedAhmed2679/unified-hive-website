@@ -86,7 +86,7 @@ const HiveGuide = () => {
 
   const go = (i) => {
     if (i < 0 || i >= TOUR.length) { endTour(); return; }
-    setStep(i); setOpen(true);
+    setStep(i); setOpen(true); setTimeout(() => { setAction('wave'); setTimeout(() => setAction(null), 1200); }, 300);
     if (TOUR[i].path !== path) navigate(TOUR[i].path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -164,6 +164,9 @@ const HiveGuide = () => {
     }, fast ? 1100 : 900);
     setTimeout(() => { dragged.current = false; }, 50);
   };
+  const emote = (name, line, ms = 1300) => { setAction(name); if (line) say(line); clearTimeout(emote.t); emote.t = setTimeout(() => setAction(null), ms); };
+  const HELLO = ['Hi there!', 'Need a hand?', 'Click me for a tour!', 'Psst, try dragging me.', 'Bzz bzz!'];
+  const onHoverStart = () => { if (!dragged.current && !action) emote(Math.random() < 0.5 ? 'hop' : 'wave', pick(HELLO), 900); };
   const onDouble = () => { setAction('flip'); say(pick(LAND)); setTimeout(() => setAction(null), 1100); };
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1200, vh = typeof window !== 'undefined' ? window.innerHeight : 800;
   // depth: higher on screen = further away = smaller
@@ -247,7 +250,8 @@ const HiveGuide = () => {
         <AnimatePresence mode="wait">
           <motion.button
             key={who}
-            onClick={() => { if (dragged.current) return; setMuted(false); store.set('uh_guide_muted', '0'); setOpen((o) => !o); }}
+            onClick={() => { if (dragged.current) return; setMuted(false); store.set('uh_guide_muted', '0'); setOpen((o) => !o); emote(['happy', 'nod', 'spin'][Math.floor(Math.random() * 3)], null, 1200); }}
+            onHoverStart={onHoverStart}
             initial={{ x: 160, y: -60, rotateY: -60, opacity: 0 }}
             animate={{ x: 0, y: 0, rotateY: 0, opacity: 1 }}
             exit={{ x: 160, y: -80, rotateY: 60, opacity: 0 }}

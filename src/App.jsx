@@ -7,6 +7,7 @@ import CookieNotice from '@/components/CookieNotice';
 import TawkToChat from '@/components/TawkToChat';
 import AIChatWidget from '@/components/AIChatWidget';
 import MagicShareMenu from '@/components/MagicShareMenu';
+import HiveGuide from '@/components/HiveGuide';
 import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/contexts/SupabaseAuthContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
@@ -45,6 +46,7 @@ function App() {
               <TawkToChat />
               <AIChatWidget />
               <MagicShareMenu />
+              <HiveGuide />
               <Toaster />
             </div>
           </AnalyticsWrapper>

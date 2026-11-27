@@ -8,6 +8,7 @@ import {
  CheckCircle, ArrowRight, TrendingUp
 } from 'lucide-react';
 import { UHAnalytics } from '@/lib/analytics';
+import MeetTheHive from '@/components/MeetTheHive';
 
 const AboutPage = () => {
  const differentiators = [
@@ -286,6 +287,8 @@ const AboutPage = () => {
  </div>
  </div>
  </section>
+
+ <MeetTheHive />
 
  {/* Culture Section */}
  <section className="bg-[#0C0E11] text-white py-20">

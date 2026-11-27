@@ -16,6 +16,7 @@ import Testimonials from '@/components/Testimonials';
 import ProductShowcase from '@/components/ProductShowcase';
 import TextRotate from '@/components/TextRotate';
 import MagneticButton from '@/components/MagneticButton';
+import MeetTheHive from '@/components/MeetTheHive';
 
 /* ── Animated Counter ── */
 const AnimatedCounter = ({ value, suffix = '', prefix = '' }) => {
@@ -269,6 +270,7 @@ const HomePage = () => {
 
       {/* ──── Trust Signals ──── */}
       <TrustSignals />
+      <MeetTheHive />
 
       {/* ──── Value Props ──── */}
       <section className="relative py-20 md:py-28">

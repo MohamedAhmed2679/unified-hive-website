@@ -29,7 +29,7 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
         renderer.setSize(w, h);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.15;
+        renderer.toneMappingExposure = 1.0;
         mount.current.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
@@ -45,9 +45,26 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
         if (MODELS[who]) {
           // Real 3D model (Tripo, from the original artwork)
           const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
-          const gltf = await new GLTFLoader().loadAsync(MODELS[who]);
+          const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
+          const loader = new GLTFLoader();
+                    const gltf = await loader.loadAsync(`${MODELS[who]}?v=3`);
           if (disposed) { renderer.dispose(); return; }
           const model = gltf.scene;
+          // soft studio reflections so painted colours read correctly (no washed-out metal)
+          const pmrem = new THREE.PMREMGenerator(renderer);
+          scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+          let textured = true;
+          model.traverse((o) => {
+            if (!o.isMesh) return;
+            [].concat(o.material).forEach((m) => {
+              if (!m.map || !m.map.image) textured = false;
+              if (m.map) m.map.colorSpace = THREE.SRGBColorSpace;
+              m.metalness = Math.min(m.metalness ?? 0, 0.35);
+              m.envMapIntensity = 0.8;
+              m.needsUpdate = true;
+            });
+          });
+          if (!textured) throw new Error('texture missing');
           const box = new THREE.Box3().setFromObject(model);
           const k = 2.6 / (box.max.y - box.min.y);
           model.scale.setScalar(k);

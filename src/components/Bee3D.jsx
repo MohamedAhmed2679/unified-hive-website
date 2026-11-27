@@ -6,11 +6,13 @@ import React, { useEffect, useRef, useState } from 'react';
  * `turn` (-1, 0, 1) makes the model turn to face the direction it's flying.
  * Falls back to the flat image until the model is ready (or if WebGL is unavailable).
  */
-const Bee3D = ({ who = 'hex', turn = 0, size = 120, fallback, className = '' }) => {
+const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, className = '' }) => {
   const mount = useRef(null);
   const turnRef = useRef(turn);
   const [ready, setReady] = useState(false);
   turnRef.current = turn;
+  const act = useRef({ name: null, t0: 0 });
+  if (act.current.name !== action) act.current = { name: action, t0: performance.now() };
 
   useEffect(() => {
     let disposed = false;
@@ -40,7 +42,7 @@ const Bee3D = ({ who = 'hex', turn = 0, size = 120, fallback, className = '' }) 
         const gltf = await new GLTFLoader().loadAsync(`/characters/${who}.glb`);
         if (disposed) { renderer.dispose(); return; }
         const model = gltf.scene;
-        scene.add(model);
+        const pivot = new THREE.Group(); pivot.position.y = 1.3; model.position.y = -1.3; pivot.add(model); scene.add(pivot);
         const mixer = new THREE.AnimationMixer(model);
         gltf.animations.forEach((clip) => mixer.clipAction(clip).play());
         setReady(true);
@@ -49,11 +51,17 @@ const Bee3D = ({ who = 'hex', turn = 0, size = 120, fallback, className = '' }) 
         let yaw = 0, raf;
         const loop = () => {
           const dt = clock.getDelta(), t = clock.elapsedTime;
-          mixer.update(dt * 1.6); // faster wing beat
+          const a = act.current, at = (performance.now() - a.t0) / 1000;
+          mixer.update(dt * (a.name === 'grab' ? 4 : 1.6)); // panicked flapping when grabbed
           const target = turnRef.current * 0.9 + Math.sin(t * 0.7) * 0.35; // face flight direction + idle look-around
           yaw += (target - yaw) * Math.min(1, dt * 3);
-          model.rotation.y = yaw;
-          model.rotation.z = -turnRef.current * 0.12;
+          const ease = (x) => 1 - Math.pow(1 - Math.min(x, 1), 3);
+          let spinY = 0, flipX = 0, wobble = 0, hop = 0;
+          if (a.name === 'grab') { wobble = Math.sin(at * 22) * 0.28; hop = Math.abs(Math.sin(at * 11)) * 0.08; }
+          if (a.name === 'spin') { spinY = ease(at / 0.9) * Math.PI * 2; hop = Math.sin(Math.min(at / 0.9, 1) * Math.PI) * 0.35; }
+          if (a.name === 'flip') { flipX = ease(at / 1.0) * Math.PI * 2; hop = Math.sin(Math.min(at, 1) * Math.PI) * 0.5; }
+          pivot.rotation.set(-flipX, yaw + spinY, -turnRef.current * 0.12 + wobble);
+          pivot.position.y = 1.3 + hop;
           renderer.render(scene, camera);
           raf = requestAnimationFrame(loop);
         };

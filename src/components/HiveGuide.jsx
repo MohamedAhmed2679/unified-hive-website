@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
 import { X, ArrowRight, ArrowLeft, Map } from 'lucide-react';
 import Bee3D from '@/components/Bee3D';
 
@@ -105,6 +105,20 @@ const HiveGuide = () => {
   /* ── Roaming: the character flies around the whole screen ── */
   const [pos, setPos] = useState({ x: 0, y: 0, home: true });
   const [dir, setDir] = useState(-1); // -1 flying left, 1 flying right
+  const mx = useMotionValue(0), my = useMotionValue(0);
+  const pausedUntil = useRef(0);
+  const flight = useRef([]);
+  const dragged = useRef(false);
+  const [action, setAction] = useState(null); // 'grab' | 'spin' | 'flip' | null
+  const [quip, setQuip] = useState(null);
+  const say = (text, ms = 1800) => { setQuip(text); clearTimeout(say.t); say.t = setTimeout(() => setQuip(null), ms); };
+  useEffect(() => {
+    const sp = { type: 'spring', stiffness: 22, damping: 11, mass: 1.4 };
+    const a = animate(mx, pos.x, sp), b = animate(my, pos.y, sp);
+    flight.current = [a, b];
+    const t = setTimeout(() => setDir(0), 2200);
+    return () => { a.stop(); b.stop(); clearTimeout(t); };
+  }, [pos.x, pos.y]);
   const reduce = useRef(false);
   useEffect(() => {
     try { reduce.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { /* ignore */ }
@@ -120,6 +134,7 @@ const HiveGuide = () => {
     if (open || reduce.current) { setPos((p) => (p.home ? p : { x: 0, y: 0, home: true })); return; }
     let t;
     const fly = () => {
+      if (Date.now() < pausedUntil.current || action === 'grab') { t = setTimeout(fly, 1500); return; }
       setPos((p) => {
         // alternate: roam somewhere, then sometimes come home to rest
         const next = !p.home && Math.random() < 0.35 ? { x: 0, y: 0, home: true } : { ...pickSpot(), home: false };
@@ -130,7 +145,27 @@ const HiveGuide = () => {
     };
     t = setTimeout(fly, 3000);
     return () => clearTimeout(t);
-  }, [open]);
+  }, [open, action]);
+
+  /* ── Drag & play ── */
+  const GRAB = ['Hey! Put me down!', 'Whoa, easy!', 'Bzzzt! Where are we going?', 'I can fly, you know.'];
+  const LAND = ['Wheee!', 'Again! Again!', 'Zero Trust, zero drama.', 'Nice throw!', 'Secured. Automated. Handled.'];
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const onDragStart = () => { flight.current.forEach((c) => c.stop()); document.body.style.userSelect = 'none'; dragged.current = true; setOpen(false); setAction('grab'); say(pick(GRAB), 2500); };
+  const onDrag = (_, info) => { if (Math.abs(info.velocity.x) > 40) setDir(info.velocity.x < 0 ? -1 : 1); };
+  const onDragEnd = (_, info) => {
+    document.body.style.userSelect = '';
+    const fast = Math.hypot(info.velocity.x, info.velocity.y) > 900;
+    setAction(fast ? 'flip' : 'spin'); say(fast ? 'Wheee!' : pick(LAND));
+    pausedUntil.current = Date.now() + 9000;
+    setTimeout(() => {
+      setPos({ x: mx.get(), y: my.get(), home: Math.abs(mx.get()) < 20 && Math.abs(my.get()) < 20 });
+      setAction(null); setDir(0);
+    }, fast ? 1100 : 900);
+    setTimeout(() => { dragged.current = false; }, 50);
+  };
+  const onDouble = () => { setAction('flip'); say(pick(LAND)); setTimeout(() => setAction(null), 1100); };
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 1200, vh = typeof window !== 'undefined' ? window.innerHeight : 800;
   // depth: higher on screen = further away = smaller
   const depth = typeof window !== 'undefined' ? Math.max(0.72, 1 + pos.y / (window.innerHeight * 1.6)) : 1;
 
@@ -185,22 +220,42 @@ const HiveGuide = () => {
       {/* Full-body character: roams the page with a 3D tilt, rests at home when talking */}
       <motion.div
         className="pointer-events-auto relative shrink-0"
-        style={{ perspective: 600 }}
-        animate={{ x: pos.x, y: pos.y, scale: depth }}
-        transition={{ type: 'spring', stiffness: 22, damping: 11, mass: 1.4 }}
-        onAnimationComplete={() => setDir(0)}
+        style={{ perspective: 600, x: mx, y: my, touchAction: 'none' }}
+        animate={{ scale: action === 'grab' ? 1.12 : depth }}
+        drag
+        dragMomentum
+        dragElastic={0.15}
+        dragTransition={{ power: 0.25, timeConstant: 220 }}
+        dragConstraints={{ left: -(vw - 150), right: 0, top: -(vh - 240), bottom: 90 }}
+        onDragStart={onDragStart}
+        onDrag={onDrag}
+        onDragEnd={onDragEnd}
+        onDoubleClick={onDouble}
+        whileDrag={{ cursor: 'grabbing' }}
       >
+        <AnimatePresence>
+          {quip && (
+            <motion.span
+              key={quip}
+              initial={{ opacity: 0, y: 6, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6 }}
+              className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#FFD700] px-3 py-1 text-xs font-bold text-[#0C0E11] shadow-lg"
+            >{quip}</motion.span>
+          )}
+        </AnimatePresence>
         <AnimatePresence mode="wait">
           <motion.button
             key={who}
-            onClick={() => { setMuted(false); store.set('uh_guide_muted', '0'); setOpen((o) => !o); }}
+            onClick={() => { if (dragged.current) return; setMuted(false); store.set('uh_guide_muted', '0'); setOpen((o) => !o); }}
             initial={{ x: 160, y: -60, rotateY: -60, opacity: 0 }}
             animate={{ x: 0, y: 0, rotateY: 0, opacity: 1 }}
             exit={{ x: 160, y: -80, rotateY: 60, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 70, damping: 14 }}
-            className="relative cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] rounded-2xl"
+            className="relative cursor-grab bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] rounded-2xl"
             style={{ transformStyle: 'preserve-3d' }}
-            aria-label={open ? `Hide ${ch.name}` : `Talk to ${ch.name}, your guide`}
+            aria-label={open ? `Hide ${ch.name}` : `Talk to ${ch.name}, your guide (you can drag me)`}
+            title="Click to talk, drag to play, double-click for a trick"
           >
             {/* banking/turning toward the direction of flight */}
             <motion.div
@@ -218,6 +273,7 @@ const HiveGuide = () => {
                 <Bee3D
                   who={who}
                   turn={dir}
+                  action={action}
                   size={typeof window !== 'undefined' && window.innerWidth < 768 ? 96 : 124}
                   fallback={<img src={ch.img} alt="" draggable="false" className="absolute inset-0 h-full w-full object-contain select-none" />}
                   className="drop-shadow-[0_14px_14px_rgba(0,0,0,0.3)]"

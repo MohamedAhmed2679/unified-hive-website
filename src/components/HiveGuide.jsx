@@ -108,6 +108,7 @@ const HiveGuide = () => {
   const mx = useMotionValue(0), my = useMotionValue(0);
   const pausedUntil = useRef(0);
   const flight = useRef([]);
+  const trickRef = useRef(null);
   const dragged = useRef(false);
   const [action, setAction] = useState(null); // 'grab' | 'spin' | 'flip' | null
   const [quip, setQuip] = useState(null);
@@ -137,13 +138,18 @@ const HiveGuide = () => {
       if (Date.now() < pausedUntil.current || action === 'grab') { t = setTimeout(fly, 1500); return; }
       setPos((p) => {
         // alternate: roam somewhere, then sometimes come home to rest
-        const next = !p.home && Math.random() < 0.35 ? { x: 0, y: 0, home: true } : { ...pickSpot(), home: false };
+        // pick a new random spot far enough from the current one; only rarely rest at home
+        let spot = pickSpot(), tries = 0;
+        while (Math.hypot(spot.x - p.x, spot.y - p.y) < 260 && tries++ < 8) spot = pickSpot();
+        const next = !p.home && Math.random() < 0.1 ? { x: 0, y: 0, home: true } : { ...spot, home: false };
+        // do a random trick after landing
+        setTimeout(() => { if (!dragged.current && trickRef.current) trickRef.current(); }, 2300 + Math.random() * 800);
         setDir(next.x < p.x ? -1 : 1);
         return next;
       });
-      t = setTimeout(fly, 5200 + Math.random() * 3500);
+      t = setTimeout(fly, 3800 + Math.random() * 2600);
     };
-    t = setTimeout(fly, 3000);
+    t = setTimeout(fly, 2000);
     return () => clearTimeout(t);
   }, [open, action]);
 
@@ -166,6 +172,8 @@ const HiveGuide = () => {
   };
   const emote = (name, line, ms = 1300) => { setAction(name); if (line) say(line); clearTimeout(emote.t); emote.t = setTimeout(() => setAction(null), ms); };
   const HELLO = ['Hi there!', 'Need a hand?', 'Click me for a tour!', 'Psst, try dragging me.', 'Bzz bzz!'];
+  const TRICKS = ['hop', 'wave', 'roll', 'nod', 'peek', 'shake', 'dance', 'kick', 'loop', 'spin', 'happy'];
+  trickRef.current = () => { if (open || action) return; emote(pick(TRICKS), null, 1400); };
   const onHoverStart = () => { if (!dragged.current && !action) emote(Math.random() < 0.5 ? 'hop' : 'wave', pick(HELLO), 900); };
   const onDouble = () => { setAction('flip'); say(pick(LAND)); setTimeout(() => setAction(null), 1100); };
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1200, vh = typeof window !== 'undefined' ? window.innerHeight : 800;

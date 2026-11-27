@@ -110,7 +110,7 @@ const HiveGuide = () => {
   if (['/login', '/signup', '/dashboard'].includes(path)) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-[1200] flex items-end gap-2 pointer-events-none" aria-live="polite">
+    <div className="fixed bottom-[104px] right-3 md:right-5 z-[1200] flex items-end gap-1 pointer-events-none" aria-live="polite">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -119,7 +119,7 @@ const HiveGuide = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.22 }}
-            className="pointer-events-auto mb-16 w-[min(300px,calc(100vw-120px))] rounded-2xl border border-[#FFD700]/30 bg-[#121519]/95 backdrop-blur p-4 text-white shadow-2xl"
+            className="pointer-events-auto mb-20 w-[min(300px,calc(100vw-130px))] rounded-2xl border border-[#FFD700]/30 bg-[#121519]/95 backdrop-blur p-4 text-white shadow-2xl"
             role="dialog"
             aria-label={`${ch.name}, your guide`}
           >
@@ -149,15 +149,33 @@ const HiveGuide = () => {
         )}
       </AnimatePresence>
 
-      <motion.button
-        onClick={() => { setMuted(false); store.set('uh_guide_muted', '0'); setOpen((o) => !o); }}
-        whileHover={{ y: -3 }}
-        className="pointer-events-auto relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#FFD700]/60 bg-[#121519] shadow-2xl shadow-black/40 md:h-[72px] md:w-[72px]"
-        aria-label={open ? `Hide ${ch.name}` : `Talk to ${ch.name}, your guide`}
-      >
-        <img src={ch.sm} alt="" className="absolute inset-0 h-full w-full rounded-full object-cover" />
-        {!open && <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-[#121519] bg-[#06B6D4]" />}
-      </motion.button>
+      {/* Full-body character that flies in and keeps hovering */}
+      <AnimatePresence mode="wait">
+        <motion.button
+          key={who}
+          onClick={() => { setMuted(false); store.set('uh_guide_muted', '0'); setOpen((o) => !o); }}
+          initial={{ x: 160, y: -60, rotate: 18, opacity: 0 }}
+          animate={{ x: 0, y: 0, rotate: 0, opacity: 1 }}
+          exit={{ x: 160, y: -80, rotate: 20, opacity: 0 }}
+          transition={{ type: 'spring', stiffness: 70, damping: 14 }}
+          className="pointer-events-auto relative shrink-0 cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] rounded-2xl"
+          aria-label={open ? `Hide ${ch.name}` : `Talk to ${ch.name}, your guide`}
+        >
+          <motion.div
+            animate={{ y: [0, -10, 0, -6, 0], rotate: [0, -3, 0, 3, 0], x: [0, -4, 0, 4, 0] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+            whileHover={{ scale: 1.08, rotate: -4 }}
+          >
+            <img src={ch.img} alt="" className="h-[96px] w-auto md:h-[120px] drop-shadow-[0_10px_18px_rgba(0,0,0,0.35)] select-none" draggable="false" />
+          </motion.div>
+          <motion.span
+            animate={{ scaleX: [1, 0.8, 1, 0.85, 1], opacity: [0.35, 0.2, 0.35, 0.22, 0.35] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute -bottom-2 left-1/2 h-2 w-14 -translate-x-1/2 rounded-full bg-black/40 blur-[3px]"
+          />
+          {!open && <span className="absolute top-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#06B6D4] animate-pulse" />}
+        </motion.button>
+      </AnimatePresence>
     </div>
   );
 };

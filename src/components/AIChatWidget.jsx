@@ -15,7 +15,7 @@ const AIChatWidget = () => {
     const [messages, setMessages] = useState([
         {
             role: 'assistant',
-            content: "Hi, I'm **Unified Hive Bot**, an AI assistant. Ask me about our Microsoft 365, security, automation and help desk services, or describe a technical problem and I'll help you narrow it down. I'll never ask for your password or MFA codes.",
+            content: "Hi, I'm **Buzz**, Unified Hive's AI assistant bee. Ask me about our Microsoft 365, security, automation and help desk services, or describe a technical problem and I'll help you narrow it down. I'll never ask for your password or MFA codes.",
         }
     ]);
     const [inputText, setInputText] = useState('');
@@ -173,9 +173,9 @@ const AIChatWidget = () => {
                 onClick={toggleChat}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
-                aria-label={isOpen ? "Close Chat" : "Open Unified Hive Bot"}
+                aria-label={isOpen ? "Close Chat" : "Chat with Buzz, our AI assistant"}
             >
-                {isOpen ? <X size={24} /> : <span className="relative block w-9 h-9"><img src="https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/65a7b1a51649e52a56ad0d3c553b286e.png" alt="" className="w-9 h-9 object-contain" width="36" height="36" /><span className="absolute -bottom-1 -right-1 grid place-items-center w-4 h-4 rounded-full bg-[#06B6D4] ring-2 ring-[#121519]"><Bot className="w-2.5 h-2.5 text-white" /></span></span>}
+                {isOpen ? <X size={24} /> : <span className="relative block w-11 h-11 -m-1 overflow-hidden rounded-full"><img src="/characters/buzz-sm.webp" alt="" className="w-11 h-11 object-cover" width="44" height="44" /></span>}
             </motion.button>
 
             {/* Chat Window */}
@@ -194,17 +194,15 @@ const AIChatWidget = () => {
                             <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFD700]/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
 
                             <div className="flex items-center gap-3 relative z-10">
-                                <div className="bg-white/10 p-2 rounded-full border border-white/20">
-                                    <Bot size={20} className="text-[#FFD700]" />
-                                </div>
+                                <img src="/characters/buzz-sm.webp" alt="Buzz" className="w-11 h-11 rounded-full border border-white/20 bg-white/10 object-cover" width="44" height="44" />
                                 <div>
-                                    <h3 className="font-bold font-heading text-base">Unified Hive Bot</h3>
+                                    <h3 className="font-bold font-heading text-base">Buzz · Unified Hive AI</h3>
                                     <div className="flex items-center gap-1.5">
                                         <span className="relative flex h-2 w-2">
                                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                                             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                                         </span>
-                                        <span className="text-[10px] text-gray-300 font-medium">Online • GPT-Powered</span>
+                                        <span className="text-[10px] text-gray-300 font-medium">Online • Always on, always working</span>
                                     </div>
                                 </div>
                             </div>
@@ -235,7 +233,7 @@ const AIChatWidget = () => {
                                             ? "bg-white border-gray-100 text-gray-600 dark:text-gray-400"
                                             : "bg-[#001F3F] border-[#001F3F] text-[#FFD700]"
                                     )}>
-                                        {msg.role === 'user' ? <User size={16} /> : <Bot size={16} />}
+                                        {msg.role === "user" ? <User size={16} /> : <img src="/characters/buzz-sm.webp" alt="" className="w-full h-full rounded-full object-cover" />}
                                     </div>
 
                                     <div className={cn(
@@ -258,7 +256,7 @@ const AIChatWidget = () => {
                             {isTyping && (
                                 <div className="flex gap-3 max-w-[85%]">
                                     <div className="w-8 h-8 rounded-full bg-[#001F3F] text-[#FFD700] flex items-center justify-center shrink-0">
-                                        <Bot size={16} />
+                                        <img src="/characters/buzz-sm.webp" alt="" className="w-full h-full rounded-full object-cover" />
                                     </div>
                                     <div className="bg-white dark:bg-[#121519] border border-gray-100 dark:border-white/[0.08] p-4 rounded-2xl rounded-tl-none shadow-sm flex items-center gap-1.5">
                                         <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce [animation-delay:-0.3s]"></span>

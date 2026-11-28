@@ -147,9 +147,9 @@ const HiveGuide = () => {
         setDir(next.x < p.x ? -1 : 1);
         return next;
       });
-      t = setTimeout(fly, 3800 + Math.random() * 2600);
+      t = setTimeout(fly, 60000);
     };
-    t = setTimeout(fly, 2000);
+    t = setTimeout(fly, 60000);
     return () => clearTimeout(t);
   }, [open, action]);
 

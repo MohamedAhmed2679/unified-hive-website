@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CookieNotice from '@/components/CookieNotice';
-import TawkToChat from '@/components/TawkToChat';
+import HexChat from '@/components/HexChat';
 import AIChatWidget from '@/components/AIChatWidget';
 import MagicShareMenu from '@/components/MagicShareMenu';
 import HiveGuide from '@/components/HiveGuide';
@@ -43,7 +43,7 @@ function App() {
               <div className="cookie-banner">
                 <CookieNotice />
               </div>
-              <TawkToChat />
+              <HexChat />
               <AIChatWidget />
               <MagicShareMenu />
               <HiveGuide />

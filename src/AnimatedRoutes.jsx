@@ -28,6 +28,10 @@ const ProductsPage = lazy(() => import('@/pages/ProductsPage'));
 const SupportPage = lazy(() => import('@/pages/SupportPage'));
 const ApproachPage = lazy(() => import('@/pages/ApproachPage'));
 const GlobalHelpDeskPage = lazy(() => import('@/pages/GlobalHelpDeskPage'));
+const LandingPage = lazy(() => import('@/pages/LandingPage'));
+const ServicesIndexPage = lazy(() => import('@/pages/ServicesIndexPage'));
+const BlogPostPage = lazy(() => import('@/pages/BlogPostPage'));
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 const AnimatedRoutes = () => {
   const location = useLocation();
@@ -45,6 +49,12 @@ const AnimatedRoutes = () => {
           {/* Solution Routes */}
           <Route path="/solutions" element={<PageTransition><SolutionsPage /></PageTransition>} />
           <Route path="/solutions/:slug" element={<PageTransition><SolutionTemplate /></PageTransition>} />
+
+          {/* SEO service and industry pages */}
+          <Route path="/services" element={<PageTransition><ServicesIndexPage /></PageTransition>} />
+          <Route path="/services/:slug" element={<PageTransition><LandingPage section="services" /></PageTransition>} />
+          <Route path="/industries" element={<Navigate to="/services" replace />} />
+          <Route path="/industries/:slug" element={<PageTransition><LandingPage section="industries" /></PageTransition>} />
 
           <Route path="/products" element={<PageTransition><ProductsPage /></PageTransition>} />
           <Route path="/support" element={<PageTransition><SupportPage /></PageTransition>} />
@@ -70,9 +80,12 @@ const AnimatedRoutes = () => {
           <Route path="/signup" element={<PageTransition><SignUpPage /></PageTransition>} />
           <Route path="/dashboard" element={<PageTransition><DashboardPage /></PageTransition>} />
           <Route path="/blog" element={<PageTransition><BlogPage /></PageTransition>} />
+          <Route path="/blog/:slug" element={<PageTransition><BlogPostPage /></PageTransition>} />
+          <Route path="/trust" element={<Navigate to="/trust-center" replace />} />
           <Route path="/privacy" element={<PageTransition><PrivacyPolicyPage /></PageTransition>} />
           <Route path="/terms" element={<PageTransition><TermsOfServicePage /></PageTransition>} />
           <Route path="/cookies" element={<PageTransition><CookiePolicyPage /></PageTransition>} />
+          <Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} />
         </Routes>
       </Suspense>
     </AnimatePresence>

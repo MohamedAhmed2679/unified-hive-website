@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "vite --host :: --port 3000",
-    "build": "node tools/generate-llms.js || true && vite build && node scripts/prerender.mjs",
+    "build": "node tools/generate-llms.js || true && vite build && node scripts/build-seo-pages.mjs && (node scripts/prerender.mjs || echo \"Prerender skipped: the static SEO pages from build-seo-pages are kept\")",
+    "seo:sitemap": "node scripts/build-seo-pages.mjs --sitemap-only",
     "preview": "vite preview --host :: --port 3000",
     "lint": "eslint . --quiet",
     "start": "node server.js"

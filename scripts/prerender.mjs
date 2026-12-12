@@ -135,6 +135,20 @@ async function prerenderRoute(page, route) {
       return match; // Keep all scripts — they're needed for hydration
     });
 
+    // Drop the default tags from index.html wherever the page set its own through react-helmet,
+    // so search engines see one title, one description and one set of preview tags.
+    const DEFAULT_TAGS = [
+      ['name', 'description'], ['name', 'keywords'], ['property', 'og:title'], ['property', 'og:description'],
+      ['property', 'og:type'], ['property', 'og:url'], ['name', 'twitter:title'], ['name', 'twitter:description'],
+    ];
+    for (const [attr, key] of DEFAULT_TAGS) {
+      const tagRe = new RegExp(`<meta\\b[^>]*\\b${attr}="${key}"[^>]*>\\s*`, 'gi');
+      const tags = html.match(tagRe) || [];
+      if (tags.some((t) => t.includes('data-react-helmet')) && tags.some((t) => !t.includes('data-react-helmet'))) {
+        html = html.replace(tagRe, (t) => (t.includes('data-react-helmet') ? t : ''));
+      }
+    }
+
     // Determine output path
     const outputDir = route === '/'
       ? DIST_DIR

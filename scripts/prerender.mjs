@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, extname, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import puppeteer from 'puppeteer';
+import { landingPages, blogPosts } from '../src/content/seo/index.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = join(__dirname, '..', 'dist');
@@ -35,6 +36,9 @@ const ROUTES = [
   '/terms',
   '/cookies',
   '/login',
+  '/services',
+  ...landingPages.map((p) => p.path),
+  ...blogPosts.map((p) => p.path),
 ];
 
 // MIME types for the static server

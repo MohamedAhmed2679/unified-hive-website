@@ -56,13 +56,10 @@ const SolutionTemplate = () => {
                         "provider": {
                             "@type": "Organization",
                             "name": "Unified Hive",
-                            "url": "https://unifiedhive.com"
+                            "url": "https://www.unifiedhive.com"
                         },
                         "description": solution.summary,
-                        "areaServed": {
-                            "@type": "Country",
-                            "name": "United States"
-                        }
+"areaServed": "Worldwide"
                     })}
                 </script>
             </Helmet>

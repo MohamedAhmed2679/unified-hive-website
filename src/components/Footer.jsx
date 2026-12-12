@@ -106,6 +106,8 @@ const Footer = () => {
             <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#FFD700] mb-5 block">Quick Links</span>
             <ul className="space-y-3">
               {[
+                { name: "Services", path: "/services" },
+                { name: "Free GoDaddy Migration", path: "/services/godaddy-microsoft-365-migration" },
                 { name: "Solutions", path: "/solutions" },
                 { name: "About", path: "/about" },
                 { name: "Blog", path: "/blog" },

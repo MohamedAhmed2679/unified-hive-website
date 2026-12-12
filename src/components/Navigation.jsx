@@ -50,6 +50,9 @@ const Navigation = () => {
       path: '/solutions',
       children: [
         { name: 'All Solutions', path: '/solutions' },
+        { name: 'All Services', path: '/services' },
+        { name: 'Free GoDaddy Migration', path: '/services/godaddy-microsoft-365-migration' },
+        { name: 'Managed Intune', path: '/services/managed-intune' },
         { name: 'Microsoft 365 Migration', path: '/solutions/microsoft-365-migration' },
         { name: 'Secure 365', path: '/solutions/secure-365' },
         { name: 'Copilot Readiness', path: '/solutions/sharepoint-security' },

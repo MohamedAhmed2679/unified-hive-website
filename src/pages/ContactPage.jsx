@@ -124,9 +124,9 @@ const ContactPage = () => {
     return (
         <>
             <Helmet>
-                <title>Contact Unified Hive | Enterprise IT Consulting in Ferris, TX</title>
-                <meta name="description" content="Reach out to Unified Hive for expert IT consulting. Partner with us for Zero Trust implementations, seamless cloud migrations, and robust DevOps automation. Based in Ferris, TX." />
-                <meta property="og:title" content="Contact Unified Hive | Enterprise IT Consulting in Ferris, TX" />
+                <title>Contact Unified Hive | Microsoft 365 & IT Support Worldwide</title>
+                <meta name="description" content="Reach out to Unified Hive for expert IT consulting. Talk to us about Microsoft 365 migration, Intune, security, automation and help desk support. Remote-first, serving clients worldwide." />
+                <meta property="og:title" content="Contact Unified Hive | Microsoft 365 & IT Support Worldwide" />
                 <meta property="og:description" content="Our experts are ready to audit your security posture and engineer a resilient IT foundation." />
                 <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
             </Helmet>

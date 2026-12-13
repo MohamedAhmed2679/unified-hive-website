@@ -7,15 +7,15 @@ A React + Vite SPA for the Unified Hive platform, with server-side pre-rendering
 | Tool | Version | Purpose |
 |------|---------|---------|
 | React | 18 | UI framework |
-| Vite | 4 | Build tool & dev server |
+| Vite | 7 | Build tool & dev server |
 | Tailwind CSS | 3 | Utility-first CSS |
-| React Router | 6 | Client-side routing |
+| React Router | 7 | Client-side routing |
 | Supabase | 2 | Auth & database |
-| Puppeteer | 24 | Pre-rendering (SSG) |
+| Puppeteer | 26 | Pre-rendering (SSG) |
 
 ## Prerequisites
 
-- **Node.js** `20.x` (see `.nvmrc` — use `nvm use` to switch automatically)
+- **Node.js** `22.12+` (see `.nvmrc` — use `nvm use` to switch automatically)
 - **npm** `10+`
 
 ## Getting Started
@@ -81,7 +81,7 @@ Configure your hosting provider with:
 | **Build command** | `npm run build` |
 | **Output directory** | `dist` |
 | **Install command** | `npm install` |
-| **Node version** | `20` |
+| **Node version** | `22` |
 
 The pre-render step requires Puppeteer, so ensure the CI/hosting environment has Chromium dependencies available (most managed CI environments such as GitHub Actions, Netlify, and Vercel include these by default).
 

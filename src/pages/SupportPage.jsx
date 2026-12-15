@@ -9,7 +9,7 @@ const openBot = () => document.querySelector('button[aria-label="Open Unified Hi
 const channels = [
   { icon: FileText, title: 'Submit a ticket', text: 'Best for most issues. You get a reference number and we reply by email.', action: { label: 'Open the form', href: '#ticket' } },
   { icon: Mail, title: 'Email support', text: 'Send screenshots or details to support@unifiedhive.com.', action: { label: 'Send an email', href: 'mailto:support@unifiedhive.com' } },
-  { icon: Phone, title: 'Call us', text: 'For urgent problems that stop people working.', action: { label: '+1 332 220 0017', href: 'tel:+13322200017' } },
+  { icon: Phone, title: 'Call us', text: 'For urgent problems that stop people working.', action: { label: '+20 101 101 9117', href: 'tel:+201011019117' } },
   { icon: Bot, title: 'Ask Unified Hive Bot', text: 'Instant answers and step-by-step troubleshooting, any time.', action: { label: 'Start a chat', onClick: openBot } },
 ];
 
@@ -31,7 +31,7 @@ const SupportPage = () => {
   <>
     <Helmet>
       <title>Get Support | Unified Hive</title>
-      <meta name="description" content="Get help from Unified Hive support: submit a ticket, email support@unifiedhive.com, call +1 332 220 0017 or ask Unified Hive Bot." />
+      <meta name="description" content="Get help from Unified Hive support: submit a ticket, email support@unifiedhive.com, call +20 101 101 9117 or ask Unified Hive Bot." />
       <link rel="canonical" href="https://www.unifiedhive.com/support" />
     </Helmet>
 
@@ -82,7 +82,7 @@ const SupportPage = () => {
           </div>
           <p className="flex gap-2 p-4 rounded-xl border border-red-500/30 bg-red-500/[0.06] text-sm text-foreground">
             <AlertTriangle className="w-4 h-4 mt-0.5 flex-none text-red-400" aria-hidden="true" />
-            For a security incident or suspected account compromise, submit an Urgent ticket and call +1 332 220 0017.
+            For a security incident or suspected account compromise, submit an Urgent ticket and call +20 101 101 9117.
           </p>
           <p className="flex gap-2 text-sm text-muted-foreground">
             <ShieldCheck className="w-4 h-4 mt-0.5 flex-none text-[#06B6D4]" aria-hidden="true" />

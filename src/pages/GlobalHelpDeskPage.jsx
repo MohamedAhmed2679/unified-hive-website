@@ -95,7 +95,7 @@ const GlobalHelpDeskPage = () => {
       <link rel="canonical" href="https://www.unifiedhive.com/global-help-desk" />
       <script type="application/ld+json">{JSON.stringify({
         '@context': 'https://schema.org', '@type': 'Service', name: 'Global Remote IT Help Desk',
-        provider: { '@type': 'Organization', name: 'Unified Hive', url: 'https://www.unifiedhive.com', telephone: '+1 332 220 0017' },
+        provider: { '@type': 'Organization', name: 'Unified Hive', url: 'https://www.unifiedhive.com', telephone: '+20 101 101 9117' },
         areaServed: 'Worldwide', serviceType: 'IT help desk and managed IT support',
       })}</script>
     </Helmet>

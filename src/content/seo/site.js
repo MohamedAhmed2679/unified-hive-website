@@ -7,8 +7,8 @@ export const SITE = {
   logo: 'https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/65a7b1a51649e52a56ad0d3c553b286e.png',
   ogImage: 'https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/65a7b1a51649e52a56ad0d3c553b286e.png',
   email: 'info@unifiedhive.com',
-  phone: '+1-332-220-0017',
-  phoneDisplay: '+1 332 220 0017',
+  phone: '+201011019117',
+  phoneDisplay: '+20 101 101 9117',
   slogan: 'Build, Automate, Secure, Manage. All in One Hive',
   areaServed: [
     'United States', 'United Kingdom', 'Germany', 'European Union', 'Australia',

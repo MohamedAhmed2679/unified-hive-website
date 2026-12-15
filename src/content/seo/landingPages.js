@@ -2,7 +2,7 @@
 // and pre-built to static HTML by scripts/build-seo-pages.mjs.
 // Text may contain internal links written as [label](/path).
 
-const CTA_LINE = 'Book a free 30-minute call at [unifiedhive.com/book-demo](/book-demo), or call +1 332 220 0017.';
+const CTA_LINE = 'Book a free 30-minute call at [unifiedhive.com/book-demo](/book-demo), or call +20 101 101 9117.';
 
 export const landingPages = [
   {
@@ -126,7 +126,7 @@ export const landingPages = [
     faqs: [
       { q: 'Do you offer support outside US hours?', a: 'Yes. We are a remote-first team and support clients across several time zones, including the UK, Europe, Australia and the Gulf.' },
       { q: 'Can you work alongside our existing IT person?', a: 'Yes. Many clients use us for Microsoft 365 projects and second-line support while their own staff handle on-site needs.' },
-      { q: 'How do our staff contact you?', a: 'Through the ticket form on our support page, by email to support@unifiedhive.com, or by phone on +1 332 220 0017.' },
+      { q: 'How do our staff contact you?', a: 'Through the ticket form on our support page, by email to support@unifiedhive.com, or by phone on +20 101 101 9117.' },
     ],
     related: ['/blog/microsoft-365-security-checklist-small-business', '/blog/outsourced-it-help-desk-vs-in-house', '/blog/microsoft-365-business-premium-vs-standard'],
   },

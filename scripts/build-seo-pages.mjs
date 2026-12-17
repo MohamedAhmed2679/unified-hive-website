@@ -76,7 +76,7 @@ function relatedHtml(paths = []) {
   return `<section><h2>Related reading</h2><ul>${cards.map((c) => `<li><a href="${c.path}">${esc(c.title)}</a> - ${esc(c.summary)}</li>`).join('')}</ul></section>`;
 }
 
-const ctaHtml = `<section><h2>Talk to the Hive</h2><p>Book a free 30-minute call: <a href="/book-demo">book a call</a>, or phone <a href="tel:+201011019117">${SITE.phoneDisplay}</a>.</p></section>`;
+const ctaHtml = `<section><h2>Talk to the Hive</h2><p>Book a free 30-minute call: <a href="/book-demo">book a call</a>, or phone <a href="tel:+19035005770">${SITE.phoneDisplay}</a>.</p></section>`;
 
 const shell = (inner) => `<div class="seo-static max-w-3xl mx-auto px-4 py-24">
 <nav aria-label="Main"><a href="/">Unified Hive</a> | <a href="/services">Services</a> | <a href="/solutions">Solutions</a> | <a href="/blog">Blog</a> | <a href="/contact">Contact</a></nav>

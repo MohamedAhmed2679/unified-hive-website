@@ -108,7 +108,7 @@ const ContactPage = () => {
         "mainEntity": {
             "@type": "Organization",
             "name": "Unified Hive",
-            "telephone": "+201011019117",
+            "telephone": "+19035005770",
             "email": "info@unifiedhive.com",
             "address": {
                 "@type": "PostalAddress",
@@ -154,13 +154,13 @@ const ContactPage = () => {
 
                             <div className="space-y-6 mb-10">
                                 {/* Phone */}
-                                <a href="tel:+201011019117" className="flex items-start space-x-4 group">
+                                <a href="tel:+19035005770" className="flex items-start space-x-4 group">
                                     <div className="bg-[#FFD700]/10 p-3 rounded-lg border border-[#FFD700]/20 group-hover:bg-[#FFD700]/20 transition-colors">
                                         <Phone size={24} className="text-[#FFD700]" />
                                     </div>
                                     <div>
                                         <h3 className="font-semibold text-foreground mb-1 font-heading">Phone</h3>
-                                        <p className="text-muted-foreground group-hover:text-[#FFD700] transition-colors">+20 101 101 9117</p>
+                                        <p className="text-muted-foreground group-hover:text-[#FFD700] transition-colors">+1 903 500 5770</p>
                                         <p className="text-sm text-muted-foreground">Mon-Fri, 9am-6pm EST</p>
                                     </div>
                                 </a>

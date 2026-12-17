@@ -39,7 +39,7 @@ export const CtaBox = () => (
         <Link to="/book-demo">Book a free call <ArrowRight className="ml-2" size={18} /></Link>
       </Button>
       <Button asChild variant="outline" className="bg-transparent border border-white/30 text-white hover:bg-white/10 hover:text-white text-base px-8 py-6 rounded-full">
-        <a href="tel:+201011019117">Call +20 101 101 9117</a>
+        <a href="tel:+19035005770">Call +1 903 500 5770</a>
       </Button>
     </div>
   </section>

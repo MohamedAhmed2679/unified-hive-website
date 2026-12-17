@@ -157,7 +157,7 @@ const HomePage = () => {
             "contactPoint": {
               "@type": "ContactPoint",
               "email": "info@unifiedhive.com",
-              "telephone": "+201011019117",
+              "telephone": "+19035005770",
               "contactType": "customer service"
             },
             "sameAs": [

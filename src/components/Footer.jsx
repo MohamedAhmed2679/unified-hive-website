@@ -129,9 +129,9 @@ const Footer = () => {
             <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#FFD700] mb-5 block">Contact</span>
             <ul className="space-y-4 text-sm">
               <li>
-                <a href="tel:+201011019117" className="flex items-start gap-3 hover:text-[#FFD700] transition-colors">
+                <a href="tel:+19035005770" className="flex items-start gap-3 hover:text-[#FFD700] transition-colors">
                   <Phone size={16} className="mt-0.5 text-[#06B6D4] flex-shrink-0" />
-                  <span className="text-gray-400">+20 101 101 9117</span>
+                  <span className="text-gray-400">+1 903 500 5770</span>
                 </a>
               </li>
               <li>

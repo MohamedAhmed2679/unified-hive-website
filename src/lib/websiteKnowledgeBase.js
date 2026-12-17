@@ -11,7 +11,7 @@ export const websiteContent = {
       "Customer-Centricity: Prioritizing client needs and satisfaction."
     ],
     contact: {
-      phone: "+20 101 101 9117",
+      phone: "+1 903 500 5770",
       email: "Info@unifiedhive.com",
       address: "700 A.D. Mosley Street, Ferris TX 75125, US",
       bookingLink: "https://outlook.office.com/book/UnifiedHive4@Unifiedhive.com/?ismsaljsauthenabled",

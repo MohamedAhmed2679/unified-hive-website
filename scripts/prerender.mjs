@@ -142,6 +142,7 @@ async function prerenderRoute(page, route) {
     const DEFAULT_TAGS = [
       ['name', 'description'], ['name', 'keywords'], ['property', 'og:title'], ['property', 'og:description'],
       ['property', 'og:type'], ['property', 'og:url'], ['name', 'twitter:title'], ['name', 'twitter:description'],
+      ['property', 'og:image'], ['property', 'og:image:width'], ['property', 'og:image:height'], ['name', 'twitter:image'], ['name', 'twitter:card'],
     ];
     for (const [attr, key] of DEFAULT_TAGS) {
       const tagRe = new RegExp(`<meta\\b[^>]*\\b${attr}="${key}"[^>]*>\\s*`, 'gi');

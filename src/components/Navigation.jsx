@@ -66,6 +66,14 @@ const Navigation = () => {
     { name: 'Approach', path: '/approach' },
     { name: 'Trust', path: '/trust-center' },
     {
+      name: 'Insights',
+      path: '/blog',
+      children: [
+        { name: 'Blog & Guides', path: '/blog' },
+        { name: 'Updates', path: '/updates' }
+      ]
+    },
+    {
       name: 'About',
       path: '/about',
       children: [

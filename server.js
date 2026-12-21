@@ -5,6 +5,7 @@ import { join, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import chat from './api/chat.js';
 import ticket from './api/ticket.js';
+import newsletter from './api/newsletter.js';
 
 const DIST = join(fileURLToPath(new URL('.', import.meta.url)), 'dist');
 const PORT = process.env.PORT || 3000;
@@ -39,7 +40,7 @@ async function sendFile(res, file, status = 200) {
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
-    const api = { '/api/chat': chat, '/api/ticket': ticket }[url.pathname];
+    const api = { '/api/chat': chat, '/api/ticket': ticket, '/api/newsletter': newsletter }[url.pathname];
     if (api) {
       if (req.method === 'POST') req.body = await readBody(req);
       return await api(req, wrap(res));

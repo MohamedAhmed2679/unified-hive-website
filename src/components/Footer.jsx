@@ -111,6 +111,7 @@ const Footer = () => {
                 { name: "Solutions", path: "/solutions" },
                 { name: "About", path: "/about" },
                 { name: "Blog", path: "/blog" },
+                { name: "Updates", path: "/updates" },
                 { name: "Contact", path: "/contact" },
                 { name: "Our Products", path: "/products" },
                 { name: "Get Support", path: "/support" },

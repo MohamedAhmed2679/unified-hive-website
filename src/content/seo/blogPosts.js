@@ -4,7 +4,9 @@
 
 const BOOK = 'Want help with this? [Book a free call](/book-demo) with Unified Hive.';
 
-export const blogPosts = [
+import { campaignPosts } from './campaignPosts.js';
+
+const editorialPosts = [
   {
     slug: 'move-microsoft-365-from-godaddy',
     path: '/blog/move-microsoft-365-from-godaddy',
@@ -443,5 +445,8 @@ export const blogPosts = [
     related: ['/industries/healthcare', '/services/microsoft-365-security', '/blog/microsoft-365-security-checklist-small-business'],
   },
 ];
+
+// Editorial posts first, then the Hex & Buzz technical guides.
+export const blogPosts = [...editorialPosts, ...campaignPosts];
 
 export const findPost = (slug) => blogPosts.find((p) => p.slug === slug);

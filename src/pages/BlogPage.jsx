@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Search, Calendar, ArrowRight, Tag } from 'lucide-react';
 import SeoHead from '@/components/seo/SeoHead';
 import AnimatedContent from '@/components/AnimatedContent';
+import NewsletterSignup from '@/components/NewsletterSignup';
 import { blogPosts, landingPages, blogSchema, breadcrumbSchema, formatDate } from '@/content/seo';
 
 export const BLOG_META = {
@@ -12,9 +13,13 @@ export const BLOG_META = {
 
 const BlogPage = () => {
   const [searchTerm, setSearchTerm] = useState('');
+  const [cat, setCat] = useState('All');
+  const [shown, setShown] = useState(12);
+  const cats = ['All', ...Array.from(new Set(blogPosts.map((p) => p.category)))];
   const q = searchTerm.trim().toLowerCase();
   const filteredPosts = blogPosts.filter((post) =>
-    !q || post.title.toLowerCase().includes(q) || post.category.toLowerCase().includes(q) || post.excerpt.toLowerCase().includes(q));
+    (cat === 'All' || post.category === cat) &&
+    (!q || post.title.toLowerCase().includes(q) || post.category.toLowerCase().includes(q) || post.excerpt.toLowerCase().includes(q)));
 
   return (
     <>
@@ -34,7 +39,7 @@ const BlogPage = () => {
             <AnimatedContent type="text" className="text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6 font-heading">Microsoft 365 and IT guides</h1>
               <p className="text-xl text-gray-200 max-w-2xl mx-auto mb-8">
-                Plain-English advice on Microsoft 365, Intune, security and automation for small and growing businesses.
+                Plain-English advice on Microsoft 365, Intune, security and automation for small and growing businesses, including step-by-step guides with Hex and Buzz.
               </p>
               <div className="max-w-xl mx-auto relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -56,9 +61,17 @@ const BlogPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2">
-              <h2 className="text-2xl font-bold text-[#001F3F] dark:text-white font-heading mb-8">Latest articles</h2>
+              <h2 className="text-2xl font-bold text-[#001F3F] dark:text-white font-heading mb-4">Latest articles</h2>
+              <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
+                {cats.map((c) => (
+                  <button key={c} type="button" onClick={() => { setCat(c); setShown(12); }} aria-pressed={cat === c}
+                    className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${cat === c ? 'border-[#FFD700] bg-[#FFD700] text-[#0C0E11]' : 'border-border text-muted-foreground hover:border-[#FFD700]/60 hover:text-foreground'}`}>
+                    {c}
+                  </button>
+                ))}
+              </div>
               <div className="space-y-6">
-                {filteredPosts.length > 0 ? filteredPosts.map((post) => (
+                {filteredPosts.length > 0 ? filteredPosts.slice(0, shown).map((post) => (
                   <article key={post.slug} className="bg-white dark:bg-[#121519] rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100 dark:border-white/[0.06]">
                     <div className="flex items-center gap-2 mb-3 text-xs font-semibold text-[#B8860B] dark:text-[#FFC107] uppercase tracking-wider">
                       <Tag size={14} aria-hidden="true" />{post.category}
@@ -83,9 +96,17 @@ const BlogPage = () => {
                   </div>
                 )}
               </div>
+              {filteredPosts.length > shown && (
+                <div className="mt-8 text-center">
+                  <button type="button" onClick={() => setShown((n) => n + 12)} className="rounded-full border border-[#FFD700]/60 px-6 py-2.5 text-sm font-semibold text-foreground hover:bg-[#FFD700]/10">
+                    Show more ({filteredPosts.length - shown} left)
+                  </button>
+                </div>
+              )}
             </div>
 
             <aside className="lg:col-span-1 space-y-8">
+              <NewsletterSignup source="/blog" />
               <div className="glass-card p-6">
                 <h2 className="text-xl font-bold text-foreground font-heading mb-4">Our services</h2>
                 <ul className="space-y-3">

@@ -32,6 +32,8 @@ const LandingPage = lazy(() => import('@/pages/LandingPage'));
 const ServicesIndexPage = lazy(() => import('@/pages/ServicesIndexPage'));
 const BlogPostPage = lazy(() => import('@/pages/BlogPostPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
+const UpdatesPage = lazy(() => import('@/pages/UpdatesPage'));
+const ShowcasePage = lazy(() => import('@/pages/ShowcasePage'));
 
 const AnimatedRoutes = () => {
   const location = useLocation();
@@ -81,6 +83,8 @@ const AnimatedRoutes = () => {
           <Route path="/dashboard" element={<PageTransition><DashboardPage /></PageTransition>} />
           <Route path="/blog" element={<PageTransition><BlogPage /></PageTransition>} />
           <Route path="/blog/:slug" element={<PageTransition><BlogPostPage /></PageTransition>} />
+          <Route path="/updates" element={<PageTransition><UpdatesPage /></PageTransition>} />
+          <Route path="/showcase" element={<PageTransition><ShowcasePage /></PageTransition>} />
           <Route path="/trust" element={<Navigate to="/trust-center" replace />} />
           <Route path="/privacy" element={<PageTransition><PrivacyPolicyPage /></PageTransition>} />
           <Route path="/terms" element={<PageTransition><TermsOfServicePage /></PageTransition>} />

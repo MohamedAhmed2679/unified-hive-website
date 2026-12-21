@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Calendar, Clock } from 'lucide-react';
 import SeoHead from '@/components/seo/SeoHead';
+import { SITE } from '@/content/seo/site';
 import RichText, { FaqList } from '@/components/seo/RichText';
 import { RelatedLinks, CtaBox } from '@/pages/LandingPage';
 import NotFoundPage from '@/pages/NotFoundPage';
@@ -23,6 +24,7 @@ const BlogPostPage = () => {
         description={post.metaDescription}
         path={post.path}
         type="article"
+        image={SITE.blogImage}
         schemas={[
           articleSchema(post),
           faqSchema(post.faqs),

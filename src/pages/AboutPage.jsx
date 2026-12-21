@@ -95,7 +95,7 @@ const AboutPage = () => {
 "@type":"Organization",
 "name":"Unifiedhive",
 "description":"Empowering organizations to innovate responsibly and deliver measurable business outcomes through expert IT consulting.",
-"logo":"https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/65a7b1a51649e52a56ad0d3c553b286e.png",
+"logo":"https://www.unifiedhive.com/logo-512.png",
 "url":"https://unifiedhive.com",
 "foundingDate":"2018"
  }
@@ -127,7 +127,7 @@ const AboutPage = () => {
  <meta name="description" content="Unified Hive is a remote-first technology partner that helps growing organizations worldwide secure, automate and manage Microsoft 365, with a global help desk for their people."/>
  <meta property="og:title" content="About Unified Hive | Microsoft 365, Security & Managed IT Partner"/>
  <meta property="og:description" content="Learn about Unified Hive's mission and team of IT experts."/>
- <meta property="og:image" content="https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/65a7b1a51649e52a56ad0d3c553b286e.png"/>
+ <meta property="og:image" content="https://www.unifiedhive.com/og/default.jpg"/>
  <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
  <script type="application/ld+json">{JSON.stringify(breadcrumbData)}</script>
  </Helmet>

@@ -137,15 +137,15 @@ const HomePage = () => {
   return (
     <>
       <Helmet>
-        <title>Unified Hive | Secure, Automate & Manage Microsoft 365 for Growing Organizations</title>
-        <meta name="description" content="Unified Hive helps growing businesses migrate to Microsoft 365, strengthen identity and data security, prepare for Microsoft Copilot, automate business processes, and maintain reliable ongoing governance — worldwide, remote-first." />
+        <title>Microsoft 365 Security, Automation & IT Support | Unified Hive</title>
+        <meta name="description" content="Microsoft 365 migration, security, Intune, Copilot readiness, automation and a global help desk for growing businesses. Book a free Microsoft 365 health check." />
         <script type="application/ld+json">
           {JSON.stringify({ 
             "@context": "https://schema.org", 
             "@type": ["Organization", "LocalBusiness", "ITService"], 
             "name": "Unified Hive", 
             "url": "https://unifiedhive.com", 
-            "logo": "https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/65a7b1a51649e52a56ad0d3c553b286e.png",
+            "logo": "https://www.unifiedhive.com/logo-512.png",
             "description": "Unified Hive helps growing organizations secure, automate and manage Microsoft 365: migration, identity and data security, Copilot readiness, business process automation and ongoing governance.",
             "areaServed": "Worldwide",
             "address": {

@@ -30,6 +30,8 @@ const ROUTES = [
   '/products',
   '/outcomes',
   '/blog',
+  '/updates',
+  '/showcase',
   '/trust-center',
   '/pricing-engage',
   '/privacy',

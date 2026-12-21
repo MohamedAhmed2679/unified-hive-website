@@ -27,6 +27,7 @@ const BlogPage = () => {
         title={BLOG_META.title}
         description={BLOG_META.description}
         path="/blog"
+        image="https://www.unifiedhive.com/og/blog.jpg"
         schemas={[
           blogSchema(blogPosts),
           breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }]),

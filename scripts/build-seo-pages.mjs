@@ -36,13 +36,14 @@ const EXISTING = [
   ['/book-demo', 'BookDemoPage', 0.8], ['/approach', 'ApproachPage', 0.6], ['/outcomes', 'OutcomesPage', 0.6],
   ['/products', 'ProductsPage', 0.6], ['/support', 'SupportPage', 0.6], ['/global-help-desk', 'GlobalHelpDeskPage', 0.9],
   ['/trust-center', 'TrustCenterPage', 0.5], ['/pricing-engage', 'PricingEngagePage', 0.6],
+  ['/updates', 'UpdatesPage', 0.6], ['/showcase', 'ShowcasePage', 0.7],
   ['/privacy', 'PrivacyPolicyPage', 0.2], ['/terms', 'TermsOfServicePage', 0.2], ['/cookies', 'CookiePolicyPage', 0.2],
 ];
 
 function helmetMeta(component) {
   const src = readFileSync(join(ROOT, 'src/pages', `${component}.jsx`), 'utf8');
-  const title = src.match(/<title>([^<{]+)<\/title>/);
-  const desc = src.match(/<meta\s+name="description"\s*content="([^"]+)"/);
+  const title = src.match(/<title>([^<{]+)<\/title>/) || src.match(/<SeoHead[^>]*\stitle="([^"]+)"/);
+  const desc = src.match(/<meta\s+name="description"\s*content="([^"]+)"/) || src.match(/<SeoHead[^>]*\sdescription="([^"]+)"/);
   return { title: title && title[1].trim(), description: desc && desc[1].trim() };
 }
 
@@ -98,6 +99,11 @@ function buildPages() {
       path: `/solutions/${s.slug}`,
       title: `${s.title} | Unified Hive Consulting`,
       description: s.summary,
+      body: shell(`<p><a href="/">Home</a> / <a href="/solutions">Solutions</a></p><h1>${esc(s.title)}</h1><p>${esc(s.subtitle || '')}</p><p>${esc(s.summary)}</p>
+${(s.features || []).length ? `<h2>What's included</h2><ul>${s.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+${(s.deliverables || []).length ? `<h2>Key deliverables</h2><ul>${s.deliverables.map((f) => `<li>${esc(typeof f === 'string' ? f : f.title || '')}</li>`).join('')}</ul>` : ''}
+${(s.business_outcomes || []).length ? `<h2>Business outcomes</h2><ul>${s.business_outcomes.map((f) => `<li>${esc(typeof f === 'string' ? f : f.title || f.metric || '')}</li>`).join('')}</ul>` : ''}
+<p><a href="/book-demo">Book a free consultation</a></p>`),
       priority: 0.7,
       changefreq: 'monthly',
       schemas: [{

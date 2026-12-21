@@ -62,7 +62,7 @@ const CaseStudyTemplate = () => {
             "name": "Unifiedhive",
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/65a7b1a51649e52a56ad0d3c553b286e.png"
+                "url": "https://www.unifiedhive.com/logo-512.png"
             }
         }
     };

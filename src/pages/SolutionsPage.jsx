@@ -41,7 +41,7 @@ const SolutionsPage = () => {
                 <meta name="description" content="Explore Unified Hive's comprehensive IT solutions, from Zero Trust Security implementation and expert Microsoft 365 migrations to robust DevOps automation and strategic FinOps cost reduction." />
                 <meta property="og:title" content="Solutions — Intelligent IT & Microsoft 365 | Unified Hive" />
                 <meta property="og:description" content="Discover proven solutions across automation, security, collaboration, and cloud." />
-                <meta property="og:image" content="https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/65a7b1a51649e52a56ad0d3c553b286e.png" />
+                <meta property="og:image" content="https://www.unifiedhive.com/og/default.jpg" />
             </Helmet>
 
             <div className="pt-20">

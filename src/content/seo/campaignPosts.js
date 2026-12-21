@@ -9,7 +9,7 @@ export const campaignPosts = [
   "code": "G-01",
   "title": "MFA for Everyone with Conditional Access",
   "metaTitle": "MFA for Everyone with Conditional Access | Unified Hive",
-  "metaDescription": "Can’t we just trust everyone? Hex says no. One policy, every sign-in verified, 5 steps.",
+  "metaDescription": "One Conditional Access policy, every sign-in verified. All users, all resources, MFA strength, two break-glass exclusions, Report-only for 7 days, then",
   "excerpt": "Buzz wants to trust everyone; Hex builds one Conditional Access policy that verifies every sign-in — two break-glass accounts excluded and a week in Report-only before it goes On.",
   "keywords": [
    "Microsoft365",
@@ -83,8 +83,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/block-legacy-authentication",
-   "/blog/passkeys-for-admins"
+   "/blog/passkeys-for-admins",
+   "/blog/access-review-for-a-sensitive-group"
   ]
  },
  {
@@ -96,7 +98,7 @@ export const campaignPosts = [
   "code": "G-02",
   "title": "Block Legacy Authentication in Microsoft 365",
   "metaTitle": "Block Legacy Authentication in Microsoft 365 | Unified Hive",
-  "metaDescription": "Password spray loves old protocols. Hex shuts the door in 5 steps.",
+  "metaDescription": "Old mail apps can’t do MFA, and password spray loves them. Hex blocks legacy authentication with one Conditional Access policy: break-glass excluded",
   "excerpt": "Buzz wants to keep his 2009 mail app; Hex shuts the old-protocol door with one Conditional Access policy — break-glass excluded, Exchange ActiveSync and Other clients blocked, Report-only and the sign-in logs first, then",
   "keywords": [
    "Microsoft365",
@@ -172,8 +174,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/mfa-for-everyone-with-conditional-access",
-   "/blog/passkeys-for-admins"
+   "/blog/passkeys-for-admins",
+   "/blog/access-review-for-a-sensitive-group"
   ]
  },
  {
@@ -185,7 +189,7 @@ export const campaignPosts = [
   "code": "G-03",
   "title": "Passkeys for Admins in Microsoft Entra ID",
   "metaTitle": "Passkeys for Admins in Microsoft Entra ID | Unified Hive",
-  "metaDescription": "SMS codes can be phished. Hex moves every admin to passkeys in 4 steps.",
+  "metaDescription": "SMS codes can be phished, and admins hold the keys. Hex moves every admin to passkeys: Passkey (FIDO2) on, every admin registered, one Conditional Access",
   "excerpt": "Buzz is about to read an SMS code to a ‘support’ caller; Hex moves every admin to phishing-resistant MFA instead — passkeys on for the admins group, a passkey registered by every admin, CA003 in Report-only, then On.",
   "keywords": [
    "Microsoft365",
@@ -264,8 +268,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/mfa-for-everyone-with-conditional-access",
-   "/blog/block-legacy-authentication"
+   "/blog/block-legacy-authentication",
+   "/blog/access-review-for-a-sensitive-group"
   ]
  },
  {
@@ -276,8 +282,8 @@ export const campaignPosts = [
   "series": "Hex Guides",
   "code": "G-04",
   "title": "Windows Compliance Policy in Microsoft Intune",
-  "metaTitle": "Windows Compliance Policy in Microsoft Intune | Unified Hive",
-  "metaDescription": "No BitLocker, no access. Hex builds the policy in 5 steps.",
+  "metaTitle": "Windows Compliance Policy in Microsoft Intune",
+  "metaDescription": "No BitLocker, no access. Hex builds a Windows compliance policy in Intune (BitLocker, Secure Boot, firewall, Defender, a 3-day grace period), then",
   "excerpt": "Buzz wants his unencrypted laptop waved into the hive; Hex builds a Windows compliance policy in Intune, then makes Conditional Access require it, report-only first.",
   "keywords": [
    "Microsoft365",
@@ -354,8 +360,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/managed-intune",
    "/blog/autopilot-device-preparation",
-   "/blog/software-compliance-policy-shadow-ai"
+   "/blog/software-compliance-policy-shadow-ai",
+   "/blog/remote-help-with-diagnostics"
   ]
  },
  {
@@ -367,7 +375,7 @@ export const campaignPosts = [
   "code": "G-05",
   "title": "Autopilot Device Preparation in Microsoft Intune",
   "metaTitle": "Autopilot Device Preparation in Microsoft Intune",
-  "metaDescription": "No imaging. Hex sets up Autopilot device preparation in 5 steps.",
+  "metaDescription": "Unbox, sign in, work. Hex sets up Windows Autopilot device preparation in Intune: an assigned device group owned by the Intune Provisioning Client, a",
   "excerpt": "Buzz wants to image a new laptop from his 2016 USB stick; Hex sets up Windows Autopilot device preparation in Intune so it configures itself at sign-in.",
   "keywords": [
    "Microsoft365",
@@ -448,8 +456,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/managed-intune",
    "/blog/windows-compliance-policy",
-   "/blog/software-compliance-policy-shadow-ai"
+   "/blog/software-compliance-policy-shadow-ai",
+   "/blog/remote-help-with-diagnostics"
   ]
  },
  {
@@ -460,8 +470,8 @@ export const campaignPosts = [
   "series": "Hex Guides",
   "code": "G-06",
   "title": "Shadow AI on Work Laptops? Intune Software Compliance Policy in 5 Steps",
-  "metaTitle": "Shadow AI on Work Laptops? Intune Software Compliance Policy",
-  "metaDescription": "TotallySafeAgent.exe? Installed means noncompliant. Hex blocks shadow AI in 5 steps.",
+  "metaTitle": "Shadow AI on Work Laptops? Intune Software Compliance",
+  "metaDescription": "Shadow AI on work laptops? Intune’s Software Compliance Policy (public preview) marks a device noncompliant when a restricted app is installed, and",
   "excerpt": "Buzz installs ‘TotallySafeAgent.exe’ and his access pauses; Hex shows why — Intune’s new Software Compliance Policy marks any Windows device with a restricted app installed as noncompliant, and Conditional Access does th",
   "keywords": [
    "Microsoft365",
@@ -544,8 +554,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/managed-intune",
    "/blog/windows-compliance-policy",
-   "/blog/autopilot-device-preparation"
+   "/blog/autopilot-device-preparation",
+   "/blog/remote-help-with-diagnostics"
   ]
  },
  {
@@ -556,8 +568,8 @@ export const campaignPosts = [
   "series": "Hex Guides",
   "code": "G-07",
   "title": "Sensitivity Labels in Microsoft Purview: 4 Labels, Encryption, Auto-labelling",
-  "metaTitle": "Sensitivity Labels in Microsoft Purview: 4 Labels, Encryptio",
-  "metaDescription": "Label everything Public? No. Four labels, encryption, simulation first.",
+  "metaTitle": "Sensitivity Labels in Microsoft Purview: 4 Labels",
+  "metaDescription": "Label everything Public? Hex creates 4 sensitivity labels in Microsoft Purview, encrypts Highly Confidential, publishes with default Internal and runs",
   "excerpt": "Buzz labels every file Public to save time; Hex shows the proper way in Microsoft Purview — four sensitivity labels, encryption on Highly Confidential, a label policy with Internal as the default, and credit-card auto-la",
   "keywords": [
    "Microsoft365",
@@ -633,8 +645,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/dlp-for-copilot-cowork",
-   "/blog/find-oversharing-before-copilot"
+   "/blog/find-oversharing-before-copilot",
+   "/blog/copilot-readiness-sprint-oversharing-to-pilot"
   ]
  },
  {
@@ -645,8 +659,8 @@ export const campaignPosts = [
   "series": "Hex Guides",
   "code": "G-08",
   "title": "DLP for Copilot & Cowork in Microsoft Purview: Keep Highly Confidential Out of Copilot",
-  "metaTitle": "DLP for Copilot & Cowork in Microsoft Purview: Keep Highly C",
-  "metaDescription": "Summarise all salaries? No. DLP for Copilot and Cowork in 4 steps.",
+  "metaTitle": "DLP for Copilot & Cowork in Microsoft Purview: Keep",
+  "metaDescription": "Copilot, summarise all salaries? No. Hex builds a Purview DLP policy on the Copilot, Copilot Chat and Cowork location so Highly Confidential content isn’t",
   "excerpt": "Buzz asks Copilot to summarise all salaries; Hex shows the proper way in Microsoft Purview — a custom DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location, a rule so Copilot doesn’t process High",
   "keywords": [
    "Microsoft365",
@@ -729,8 +743,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/sensitivity-labels",
-   "/blog/find-oversharing-before-copilot"
+   "/blog/find-oversharing-before-copilot",
+   "/blog/copilot-readiness-sprint-oversharing-to-pilot"
   ]
  },
  {
@@ -742,7 +758,7 @@ export const campaignPosts = [
   "code": "G-09",
   "title": "Find Oversharing Before Copilot",
   "metaTitle": "Find Oversharing Before Copilot | Unified Hive",
-  "metaDescription": "Everyone except external users — so, nobody? Hex says no. Find oversharing before Copilot in 4 steps.",
+  "metaDescription": "Copilot respects existing permissions, so find the oversharing first. Hex does it in 58 seconds with SharePoint Advanced Management: site permissions",
   "excerpt": "Buzz reads ‘Everyone except external users’ as nobody; Hex shows it means every internal user — and that Copilot can find whatever they can open — then reports, restricts and reviews the oversharing in four steps.",
   "keywords": [
    "Microsoft365",
@@ -819,8 +835,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/sensitivity-labels",
-   "/blog/dlp-for-copilot-cowork"
+   "/blog/dlp-for-copilot-cowork",
+   "/blog/copilot-readiness-sprint-oversharing-to-pilot"
   ]
  },
  {
@@ -831,8 +849,8 @@ export const campaignPosts = [
   "series": "Hex Guides",
   "code": "G-10",
   "title": "Secure Score in 60 Seconds — 4 Steps to Read and Raise It",
-  "metaTitle": "Secure Score in 60 Seconds — 4 Steps to Read and Raise It",
-  "metaDescription": "Can we buy Secure Score points? Hex says no. Read and raise it in 4 steps.",
+  "metaTitle": "Secure Score in 60 Seconds | Unified Hive",
+  "metaDescription": "Can you buy Secure Score points? No. It measures configuration. Hex reads Microsoft Secure Score in 58 seconds: open it, read the breakdown, work the",
   "excerpt": "Buzz tries to buy Secure Score points; Hex explains that the score measures configuration, then opens it, reads the breakdown, works the ranked recommended actions and tracks the trend in four steps.",
   "keywords": [
    "Microsoft365",
@@ -905,8 +923,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/onboard-defender-for-business",
-   "/blog/edge-for-business-downloads-onedrive"
+   "/blog/edge-for-business-downloads-onedrive",
+   "/blog/defender-for-business-soc-in-a-box"
   ]
  },
  {
@@ -918,7 +938,7 @@ export const campaignPosts = [
   "code": "G-11",
   "title": "Onboard Defender for Business",
   "metaTitle": "Onboard Defender for Business | Unified Hive",
-  "metaDescription": "Can’t we just assume Defender’s already on? Hex says no. Five steps to switch on the EDR you own.",
+  "metaDescription": "Business Premium already includes EDR, but devices still need onboarding. Hex switches it on in 60 seconds: Intune connected, devices onboarded, ASR in",
   "excerpt": "Buzz wants to assume Defender is already on; Hex connects Intune, onboards every Windows device, runs attack surface reduction in Audit first and checks the Action center — the EDR the business already pays for, switched",
   "keywords": [
    "Microsoft365",
@@ -998,8 +1018,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/secure-score-in-60-seconds",
-   "/blog/edge-for-business-downloads-onedrive"
+   "/blog/edge-for-business-downloads-onedrive",
+   "/blog/defender-for-business-soc-in-a-box"
   ]
  },
  {
@@ -1011,7 +1033,7 @@ export const campaignPosts = [
   "code": "G-12",
   "title": "Edge for Business downloads → OneDrive",
   "metaTitle": "Edge for Business downloads → OneDrive | Unified Hive",
-  "metaDescription": "Can’t we just save client files to the desktop? Hex says no. Four steps to keep work downloads in OneDrive.",
+  "metaDescription": "Personal laptops, client files: where do work downloads go? Hex sends Edge for Business downloads to OneDrive in 60 seconds with an Intune app protection",
   "excerpt": "Buzz wants to save client files to the desktop; Hex builds a Windows app protection policy for Microsoft Edge that sends work downloads to OneDrive for Business — even on personal laptops — and tests it.",
   "keywords": [
    "Microsoft365",
@@ -1086,8 +1108,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/secure-score-in-60-seconds",
-   "/blog/onboard-defender-for-business"
+   "/blog/onboard-defender-for-business",
+   "/blog/defender-for-business-soc-in-a-box"
   ]
  },
  {
@@ -1099,7 +1123,7 @@ export const campaignPosts = [
   "code": "G-13",
   "title": "Remote Help with Diagnostics",
   "metaTitle": "Remote Help with Diagnostics | Unified Hive",
-  "metaDescription": "Can’t we just blame cosmic rays again? Hex says no. Four steps to Remote Help diagnostics, with consent.",
+  "metaDescription": "‘It’s probably cosmic rays.’ Or check the facts. Hex enables Remote Help, starts a session and reads diagnostic data — only with the user’s consent — in",
   "excerpt": "Buzz blames cosmic rays — again; Hex enables Remote Help, starts an attended session with a security code and, with the user’s consent, reads the diagnostic data report that shows the real cause.",
   "keywords": [
    "Microsoft365",
@@ -1175,8 +1199,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/managed-intune",
    "/blog/windows-compliance-policy",
-   "/blog/autopilot-device-preparation"
+   "/blog/autopilot-device-preparation",
+   "/blog/software-compliance-policy-shadow-ai"
   ]
  },
  {
@@ -1188,7 +1214,7 @@ export const campaignPosts = [
   "code": "G-14",
   "title": "Windows 10 ESU (Business)",
   "metaTitle": "Windows 10 ESU (Business) | Unified Hive",
-  "metaDescription": "Can’t we just buy the $30 consumer ESU? Hex says no. Five steps to business ESU, done properly.",
+  "metaDescription": "Still on Windows 10? The $30 consumer ESU isn’t for work PCs. Business ESU: $61 per device for year 1, doubling yearly, 3 years max — and it’s cumulative.",
   "excerpt": "Buzz wants the $30 consumer ESU for the office; Hex checks each PC, buys business ESU per device, activates it from the command line — and pins an exit plan on every Windows 10 PC.",
   "keywords": [
    "Microsoft365",
@@ -1263,8 +1289,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/managed-intune",
    "/blog/windows-compliance-policy",
-   "/blog/autopilot-device-preparation"
+   "/blog/autopilot-device-preparation",
+   "/blog/software-compliance-policy-shadow-ai"
   ]
  },
  {
@@ -1276,7 +1304,7 @@ export const campaignPosts = [
   "code": "G-15",
   "title": "Intune Update Rings for the 3-Day Patch Standard",
   "metaTitle": "Intune Update Rings for the 3-Day Patch Standard",
-  "metaDescription": "Patch within three days. Hex builds Intune update rings in 5 steps.",
+  "metaDescription": "Patch fast, patch safely. Hex builds three Intune update rings for the three-day standard: quality deferral 0/1/2 days, deadline 1, grace 1, auto reboot",
   "excerpt": "Buzz wants to defer Windows updates for 365 days ‘for stability’; Hex builds three Intune update rings with one-day deadlines so every device is patched in about three days.",
   "keywords": [
    "Microsoft365",
@@ -1355,8 +1383,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/managed-intune",
    "/blog/windows-compliance-policy",
-   "/blog/autopilot-device-preparation"
+   "/blog/autopilot-device-preparation",
+   "/blog/software-compliance-policy-shadow-ai"
   ]
  },
  {
@@ -1368,7 +1398,7 @@ export const campaignPosts = [
   "code": "G-16",
   "title": "Teams Phone Auto Attendant",
   "metaTitle": "Teams Phone Auto Attendant | Unified Hive",
-  "metaDescription": "Can’t we just play jazz until someone answers? Hex says no. One menu that routes every call, 5 steps.",
+  "metaDescription": "One menu that routes every call. Hex builds a Teams Phone auto attendant in 60 seconds: resource account, zero-cost licence, number, hours, menu",
   "excerpt": "Buzz wants to play jazz until someone picks up; Hex builds one Teams Phone auto attendant that routes every call — business hours, after hours and holidays — on a resource account with its own number.",
   "keywords": [
    "TeamsPhone",
@@ -1444,6 +1474,7 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-support",
    "/blog/teams-phone-from-zero"
   ]
  },
@@ -1456,7 +1487,7 @@ export const campaignPosts = [
   "code": "G-17",
   "title": "Approval Flow in Power Automate",
   "metaTitle": "Approval Flow in Power Automate | Unified Hive",
-  "metaDescription": "Can’t we just approve purchases in the group chat? Hex says no. One approval flow, 5 steps.",
+  "metaDescription": "Every request tracked, every answer on record. Hex builds a Power Automate approval flow in 60 seconds: SharePoint trigger, approval, condition, test and",
   "excerpt": "Buzz wants to approve purchases with a thumbs-up in the group chat; Hex builds one Power Automate approval flow that routes every request to the manager, records every answer and has a co-owner.",
   "keywords": [
    "PowerAutomate",
@@ -1532,6 +1563,7 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/power-platform-development",
    "/blog/power-platform-governance-lite",
    "/blog/employee-onboarding-flow-end-to-end"
   ]
@@ -1545,7 +1577,7 @@ export const campaignPosts = [
   "code": "G-18",
   "title": "Access Review for a Sensitive Group in Microsoft Entra",
   "metaTitle": "Access Review for a Sensitive Group in Microsoft Entra",
-  "metaDescription": "Can’t we just leave everyone in Finance forever? Hex says no. Quarterly access reviews, 5 steps.",
+  "metaDescription": "Who still needs access to Finance? Hex sets up a quarterly Microsoft Entra access review in 60 seconds: group owners review, results auto-apply, CSV",
   "excerpt": "Buzz wants to stamp ‘Keep forever’ on the Finance group; Hex sets up a quarterly access review in Microsoft Entra where the group owners decide who stays, the results apply themselves and the auditor gets a CSV.",
   "keywords": [
    "MicrosoftEntra",
@@ -1621,8 +1653,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/mfa-for-everyone-with-conditional-access",
-   "/blog/block-legacy-authentication"
+   "/blog/block-legacy-authentication",
+   "/blog/passkeys-for-admins"
   ]
  },
  {
@@ -1634,7 +1668,7 @@ export const campaignPosts = [
   "code": "G-19",
   "title": "Find Unused Licences in Microsoft 365",
   "metaTitle": "Find Unused Licences in Microsoft 365 | Unified Hive",
-  "metaDescription": "Can’t we just buy fifteen more licences? Hex says no. Find the unused ones first, 5 steps.",
+  "metaDescription": "About to buy more Microsoft 365 licences? Hex finds the unused ones first: a 90-day usage report, leavers converted to shared mailboxes, licences",
   "excerpt": "Buzz wants to buy fifteen more licences; Hex finds fifteen unused ones instead — a 90-day usage report, a leaver’s mailbox converted to shared, licences unassigned and joiners licensed by group, all in the Microsoft 365 ",
   "keywords": [
    "Microsoft365",
@@ -1710,6 +1744,7 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-support",
    "/blog/licence-optimisation-workshop",
    "/blog/managed-governance-monthly-review-live"
   ]
@@ -1723,7 +1758,7 @@ export const campaignPosts = [
   "code": "G-20",
   "title": "Start a Google Workspace Migration Batch",
   "metaTitle": "Start a Google Workspace Migration Batch | Unified Hive",
-  "metaDescription": "Can’t we just forward everyone’s Gmail? Hex says no. Start a proper migration batch in 5 steps.",
+  "metaDescription": "Moving from Google Workspace? Hex starts an automated migration batch in the Exchange admin center: MRM and archive policies off, Gmail migration type",
   "excerpt": "Buzz wants to forward everyone’s Gmail; Hex starts a proper migration batch instead — MRM and archive policies off, Google Workspace (Gmail) migration, automated prerequisites, a migration endpoint and a CSV of pilot use",
   "keywords": [
    "Microsoft365",
@@ -1798,6 +1833,7 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-support",
    "/blog/google-workspace-microsoft-365-full-migration",
    "/blog/exchange-2019-exchange-se-in-place-upgrade-and-when-to-go-cloud"
   ]
@@ -1810,8 +1846,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-01",
   "title": "Secure 365 Baseline: Conditional Access from Zero (6 Policies, Safe Order)",
-  "metaTitle": "Secure 365 Baseline: Conditional Access from Zero (6 Policie",
-  "metaDescription": "Break-glass first. Six Conditional Access policies in Report-only for 7 days, then On, one at a time. ",
+  "metaTitle": "Secure 365 Baseline: Conditional Access from Zero",
+  "metaDescription": "Conditional Access from zero, the safe way: two break-glass accounts first, then six policies in order, each in Report-only for 7 days before it goes On.",
   "excerpt": "Buzz wants one big ‘Secure’ switch; Hex builds two break-glass accounts and six Conditional Access policies in a safe order, proves them in Report-only for a week, then switches them on one at a time.",
   "keywords": [
    "Microsoft365",
@@ -2035,8 +2071,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/mfa-for-everyone-with-conditional-access",
-   "/blog/block-legacy-authentication"
+   "/blog/block-legacy-authentication",
+   "/blog/passkeys-for-admins"
   ]
  },
  {
@@ -2047,8 +2085,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-02",
   "title": "Intune From Zero: Enrol, Comply, Protect (6 Parts, Pilot First)",
-  "metaTitle": "Intune From Zero: Enrol, Comply, Protect (6 Parts, Pilot Fir",
-  "metaDescription": "Every device in? No. Pilot first, compliance with a grace period, then Defender. Compliant device or no access. Schedule a call: unifiedhive.com",
+  "metaTitle": "Intune From Zero: Enrol, Comply, Protect | Unified Hive",
+  "metaDescription": "Intune from zero, the safe way: set the MDM authority, enrol a pilot group, require compliance with a 3-day grace period, add a security baseline and",
   "excerpt": "Buzz wants to let every device in at once; Hex sets the MDM authority, keeps the default restrictions untouched, enrols a three-person pilot, then adds compliance, a security baseline and Defender — and only then widens ",
   "keywords": [
    "MicrosoftIntune",
@@ -2258,8 +2296,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/managed-intune",
    "/blog/windows-compliance-policy",
-   "/blog/autopilot-device-preparation"
+   "/blog/autopilot-device-preparation",
+   "/blog/software-compliance-policy-shadow-ai"
   ]
  },
  {
@@ -2270,8 +2310,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-03",
   "title": "Autopilot Device Preparation End-to-End (6 Parts, No Imaging)",
-  "metaTitle": "Autopilot Device Preparation End-to-End (6 Parts, No Imaging",
-  "metaDescription": "Reimage every laptop by hand? No. One policy, up to 25 apps during setup. Unbox, sign in, work. Schedule a call: unifiedhive.com",
+  "metaTitle": "Autopilot Device Preparation End-to-End | Unified Hive",
+  "metaDescription": "New Windows laptops, no imaging: an assigned device group, one user-driven policy with its apps, an update ring and device association. Unbox, sign in",
   "excerpt": "Buzz wants to reimage every new laptop by hand; Hex builds an assigned device group owned by the Intune Provisioning Client, a user-driven policy with its apps, an update ring and device association — and a first boot pr",
   "keywords": [
    "WindowsAutopilot",
@@ -2480,8 +2520,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/managed-intune",
    "/blog/windows-compliance-policy",
-   "/blog/autopilot-device-preparation"
+   "/blog/autopilot-device-preparation",
+   "/blog/software-compliance-policy-shadow-ai"
   ]
  },
  {
@@ -2493,7 +2535,7 @@ export const campaignPosts = [
   "code": "S-04",
   "title": "Copilot Readiness Sprint: Oversharing to Pilot",
   "metaTitle": "Copilot Readiness Sprint: Oversharing to Pilot",
-  "metaDescription": "Fix oversharing before Copilot finds it. Free checklist at unifiedhive.com. Schedule a call.",
+  "metaDescription": "Copilot respects existing permissions, so fix the oversharing first. Hex & Buzz run the Copilot Readiness Sprint: SharePoint reports, Restricted Content",
   "excerpt": "Buzz wants to buy Copilot for everyone on day one; Hex finds and fences the oversharing, labels and protects the data, then launches a 25-person pilot with a dashboard to prove it.",
   "keywords": [
    "Microsoft365",
@@ -2709,8 +2751,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/sensitivity-labels",
-   "/blog/dlp-for-copilot-cowork"
+   "/blog/dlp-for-copilot-cowork",
+   "/blog/find-oversharing-before-copilot"
   ]
  },
  {
@@ -2722,7 +2766,7 @@ export const campaignPosts = [
   "code": "S-05",
   "title": "Sensitivity Labels & Auto-Labelling at Scale",
   "metaTitle": "Sensitivity Labels & Auto-Labelling at Scale | Unified Hive",
-  "metaDescription": "Stop hand-labelling. Simulate, then automate. Free checklist at unifiedhive.com. ",
+  "metaDescription": "If everything is secret, nothing is. Hex & Buzz build four sensitivity labels, encrypt the top one, publish to a pilot, simulate auto-labelling before",
   "excerpt": "Buzz wants to stamp every file Highly Confidential; Hex builds four clear labels, encrypts only the top one, publishes to a pilot, simulates auto-labelling before turning it on, and sets a default label on a lab library ",
   "keywords": [
    "Microsoft365",
@@ -2917,8 +2961,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/sensitivity-labels",
-   "/blog/dlp-for-copilot-cowork"
+   "/blog/dlp-for-copilot-cowork",
+   "/blog/find-oversharing-before-copilot"
   ]
  },
  {
@@ -2930,7 +2976,7 @@ export const campaignPosts = [
   "code": "S-06",
   "title": "DLP Starter Pack for Email & Teams",
   "metaTitle": "DLP Starter Pack for Email & Teams | Unified Hive",
-  "metaDescription": "Block the leak, not the invoice. Tips first, block after two weeks. Free checklist at unifiedhive.com. ",
+  "metaDescription": "Block the leak, not the invoice. Hex & Buzz build a Purview DLP starter pack for email and Teams: three info types, policy tips first, block after two",
   "excerpt": "Buzz wants to block everything that leaves the building; Hex builds a DLP starter pack for email and Teams: three sensitive information types, one policy piloted in simulation, clear policy tips, blocking after two weeks",
   "keywords": [
    "Microsoft365",
@@ -3120,8 +3166,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/sensitivity-labels",
-   "/blog/dlp-for-copilot-cowork"
+   "/blog/dlp-for-copilot-cowork",
+   "/blog/find-oversharing-before-copilot"
   ]
  },
  {
@@ -3132,8 +3180,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-07",
   "title": "Defender for Business: SOC-in-a-Box — Full Setup in 6 Parts",
-  "metaTitle": "Defender for Business: SOC-in-a-Box — Full Setup in 6 Parts",
-  "metaDescription": "Buzz wanted a security team. Hex found one already in Business Premium.",
+  "metaTitle": "Defender for Business: SOC-in-a-Box | Unified Hive",
+  "metaDescription": "If you have Microsoft 365 Business Premium, you already own Defender for Business. Our new Hex & Buzz Setup switches it on in six tested parts, from",
   "excerpt": "Buzz is about to hire a security team; Hex unpacks the one already inside Business Premium and switches it on in six tested parts.",
   "keywords": [
    "DefenderForBusiness",
@@ -3330,8 +3378,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/secure-score-in-60-seconds",
-   "/blog/onboard-defender-for-business"
+   "/blog/onboard-defender-for-business",
+   "/blog/edge-for-business-downloads-onedrive"
   ]
  },
  {
@@ -3342,8 +3392,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-08",
   "title": "Governing Local AI Agents — Full Setup in 5 Parts",
-  "metaTitle": "Governing Local AI Agents — Full Setup in 5 Parts",
-  "metaDescription": "Buzz wanted to block every AI agent. Hex governs them in five parts instead.",
+  "metaTitle": "Governing Local AI Agents | Unified Hive",
+  "metaDescription": "Your laptops may already run AI agents nobody approved. Our new Hex & Buzz Setup finds them with Defender, contains them with baselines and governs them",
   "excerpt": "Buzz wants to block every AI agent on the fleet; Hex finds them, contains them and governs them in five tested parts, and gives people an approved path.",
   "keywords": [
    "ShadowAI",
@@ -3528,8 +3578,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/managed-intune",
    "/blog/windows-compliance-policy",
-   "/blog/autopilot-device-preparation"
+   "/blog/autopilot-device-preparation",
+   "/blog/software-compliance-policy-shadow-ai"
   ]
  },
  {
@@ -3540,8 +3592,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-09",
   "title": "Google Workspace to Microsoft 365 Migration: Mail, Drive, DNS and Cutover",
-  "metaTitle": "Google Workspace to Microsoft 365 Migration: Mail, Drive, DN",
-  "metaDescription": "Buzz flipped MX while mail was still syncing. Complete every batch, then switch MX · unifiedhive.com",
+  "metaTitle": "Google Workspace to Microsoft 365 Migration: Mail, Drive",
+  "metaDescription": "Leaving Google Workspace? Move mail first, MX last. In S-09, Hex and Buzz run a full migration in a lab tenant: identities, Gmail batches, Drive, DNS",
   "excerpt": "Buzz switches the production MX while the pilot batch is still syncing; Hex restores the old record, lets every batch complete and runs the cutover in ten tested parts, with a rollback plan ready.",
   "keywords": [
    "Microsoft365",
@@ -3809,6 +3861,7 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-support",
    "/blog/start-a-google-workspace-migration-batch",
    "/blog/exchange-2019-exchange-se-in-place-upgrade-and-when-to-go-cloud"
   ]
@@ -3821,8 +3874,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-10",
   "title": "Exchange 2019 → Exchange SE In-Place Upgrade (and When to Go Cloud)",
-  "metaTitle": "Exchange 2019 → Exchange SE In-Place Upgrade (and When to Go",
-  "metaDescription": "Leave Exchange 2019 running? No. Upgrade in place to Exchange SE from CU14/CU15. Schedule a call: unifiedhive.com",
+  "metaTitle": "Exchange 2019 → Exchange SE In-Place Upgrade (and When to",
+  "metaDescription": "Exchange 2019 left support in October 2025. Staying on premises? Exchange SE installs in place from CU14 or CU15. Hex and Buzz cover prerequisites",
   "excerpt": "Buzz wants to leave Exchange 2019 running forever; Hex upgrades it to Exchange SE in place — checked, backed up, verified — and shows the one server you keep if you move to Microsoft 365.",
   "keywords": [
    "ExchangeServer",
@@ -4006,6 +4059,7 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-support",
    "/blog/start-a-google-workspace-migration-batch",
    "/blog/google-workspace-microsoft-365-full-migration"
   ]
@@ -4019,7 +4073,7 @@ export const campaignPosts = [
   "code": "S-11",
   "title": "Teams Phone From Zero: Set Up Business Calling in 9 Parts",
   "metaTitle": "Teams Phone From Zero: Set Up Business Calling in 9 Parts",
-  "metaDescription": "Keep the old PBX forever? No. Teams Phone in nine parts. Schedule a call: unifiedhive.com",
+  "metaDescription": "Still paying for an old PBX? Teams Phone moves calling into Teams. Hex and Buzz cover PSTN choice, numbers, emergency addresses, Shared Calling, queues",
   "excerpt": "Buzz wants to keep the old PBX forever; Hex moves the office to Teams Phone in nine parts and stops Buzz cancelling the old contract before the port completes.",
   "keywords": [
    "TeamsPhone",
@@ -4279,6 +4333,7 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-support",
    "/blog/teams-phone-auto-attendant"
   ]
  },
@@ -4291,7 +4346,7 @@ export const campaignPosts = [
   "code": "S-12",
   "title": "PIM for Small Teams: Eligible, Not Permanent Admin Roles",
   "metaTitle": "PIM for Small Teams: Eligible, Not Permanent Admin Roles",
-  "metaDescription": "Make everyone Global Admin? No. Eligible, not permanent: PIM in six parts. ",
+  "metaDescription": "Too many Global Admins? PIM makes admin roles eligible, not permanent: activated on demand with MFA, a reason and approval. Hex and Buzz cover admin",
   "excerpt": "Buzz wants to make everyone Global Admin; Hex makes admin roles eligible on demand — with approval, quarterly reviews, weekly alerts and two watched break-glass accounts.",
   "keywords": [
    "MicrosoftEntra",
@@ -4490,8 +4545,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/mfa-for-everyone-with-conditional-access",
-   "/blog/block-legacy-authentication"
+   "/blog/block-legacy-authentication",
+   "/blog/passkeys-for-admins"
   ]
  },
  {
@@ -4502,8 +4559,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-13",
   "title": "Guest Access That Expires on Schedule — Entitlement Management Setup",
-  "metaTitle": "Guest Access That Expires on Schedule — Entitlement Manageme",
-  "metaDescription": "Guest access that expires on schedule. Buzz wants Never; Hex sets 30 days with approved extensions. Full setup at unifiedhive.com",
+  "metaTitle": "Guest Access That Expires on Schedule — Entitlement",
+  "metaDescription": "Partner projects end; guest access often lingers. Hex and Buzz set up Microsoft Entra entitlement management: a partner catalogue, an approved access",
   "excerpt": "Buzz would let partners keep access forever; Hex builds a partner catalogue, an approved access package, external-user lifecycle rules, 30-day expiry, a drift check (preview) and quarterly reviews, then proves it with a ",
   "keywords": [
    "MicrosoftEntra",
@@ -4695,8 +4752,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/mfa-for-everyone-with-conditional-access",
-   "/blog/block-legacy-authentication"
+   "/blog/block-legacy-authentication",
+   "/blog/passkeys-for-admins"
   ]
  },
  {
@@ -4707,8 +4766,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-14",
   "title": "Power Platform Governance Lite — Environments, DLP and Managed Environments",
-  "metaTitle": "Power Platform Governance Lite — Environments, DLP and Manag",
-  "metaDescription": "Buzz wants every connector in Business. Hex has a better plan. Power Platform Governance Lite, full setup: unifiedhive.com",
+  "metaTitle": "Power Platform Governance Lite — Environments, DLP and",
+  "metaDescription": "Governance doesn’t have to slow makers down. In 9 min 45 s, Hex and Buzz set up Power Platform Governance Lite: Dev and Prod environments, a baseline data",
   "excerpt": "Buzz wants to tick every connector and call it Business; Hex builds tidy environments, a baseline data policy, solution flows run by a service account and Managed Environments instead, then proves a blocked connector can",
   "keywords": [
    "PowerPlatform",
@@ -4902,6 +4961,7 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/power-platform-development",
    "/blog/approval-flow-in-power-automate",
    "/blog/employee-onboarding-flow-end-to-end"
   ]
@@ -4914,8 +4974,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-15",
   "title": "Employee Onboarding Flow End-to-End — Forms, Graph, Planner, Teams, Autopilot",
-  "metaTitle": "Employee Onboarding Flow End-to-End — Forms, Graph, Planner,",
-  "metaDescription": "Buzz wants every Graph permission. Hex grants two. One form, one flow, a ready first day: unifiedhive.com",
+  "metaTitle": "Employee Onboarding Flow End-to-End — Forms, Graph",
+  "metaDescription": "New starter on Monday? In 10 min, Hex and Buzz build one Power Automate flow that turns an HR form into a Microsoft Entra account, groups, a licence",
   "excerpt": "Buzz wants to tick every Microsoft Graph permission; Hex grants two, then builds one flow that turns an HR form into an account, groups, a licence, Planner tasks, a Teams welcome and an Autopilot-ready laptop, and proves",
   "keywords": [
    "PowerAutomate",
@@ -5137,6 +5197,7 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/power-platform-development",
    "/blog/approval-flow-in-power-automate",
    "/blog/power-platform-governance-lite"
   ]
@@ -5149,8 +5210,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-16",
   "title": "Windows Update Rings, Autopatch & Recovery — Full Setup in 5 Parts",
-  "metaTitle": "Windows Update Rings, Autopatch & Recovery — Full Setup in 5",
-  "metaDescription": "Buzz set the deadline to zero. Hex set it to one. Nobody’s slides got eaten.",
+  "metaTitle": "Windows Update Rings, Autopatch & Recovery | Unified Hive",
+  "metaDescription": "Update rings, deadlines, Autopatch approvals, maintenance windows and a Quick Machine Recovery test, in five parts. Hex sets deadline one, grace one; Buzz",
   "excerpt": "Buzz wants every PC patched by lunch; Hex builds update rings, polite deadlines, Autopatch approvals and a remote recovery test instead.",
   "keywords": [
    "WindowsAutopatch",
@@ -5333,8 +5394,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/managed-intune",
    "/blog/windows-compliance-policy",
-   "/blog/autopilot-device-preparation"
+   "/blog/autopilot-device-preparation",
+   "/blog/software-compliance-policy-shadow-ai"
   ]
  },
  {
@@ -5345,8 +5408,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-17",
   "title": "Endpoint Privilege Management — Remove Local Admin in 5 Parts",
-  "metaTitle": "Endpoint Privilege Management — Remove Local Admin in 5 Part",
-  "metaDescription": "Buzz let everyone elevate everything. Hex elevated one app. Full EPM setup on YouTube · unifiedhive.com",
+  "metaTitle": "Endpoint Privilege Management — Remove Local Admin in 5",
+  "metaDescription": "Remove local admin without stopping work. Hex and Buzz set up Intune Endpoint Privilege Management in five parts: local admin removal, EPM policies",
   "excerpt": "Buzz wants admin on everything; Hex removes local admin, sets EPM to ask for support approval, writes one elevation rule per app and reads the reports.",
   "keywords": [
    "Intune",
@@ -5533,8 +5596,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/managed-intune",
    "/blog/windows-compliance-policy",
-   "/blog/autopilot-device-preparation"
+   "/blog/autopilot-device-preparation",
+   "/blog/software-compliance-policy-shadow-ai"
   ]
  },
  {
@@ -5545,8 +5610,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-18",
   "title": "Microsoft 365 Licence Audit: Find Unused Licences and Reinvest the Savings",
-  "metaTitle": "Microsoft 365 Licence Audit: Find Unused Licences and Reinve",
-  "metaDescription": "Buzz licensed the whole company through one group. Nobody got a licence. Full licence audit on YouTube · unifiedhive.com",
+  "metaTitle": "Microsoft 365 Licence Audit: Find Unused Licences and",
+  "metaDescription": "Most tenants pay for seats nobody opens. In S-18, Hex and Buzz export licence counts, read 90 days of usage, convert leavers, fit plans and license by",
   "excerpt": "Buzz licenses a group of groups and nobody gets a licence; Hex measures ninety days of usage, licenses people-only groups and turns the savings into a reinvestment plan.",
   "keywords": [
    "Microsoft365",
@@ -5761,6 +5826,7 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-support",
    "/blog/find-unused-licences",
    "/blog/managed-governance-monthly-review-live"
   ]
@@ -5773,8 +5839,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-19",
   "title": "Managed IT Services Report: The Monthly Microsoft 365 Governance Review, Live",
-  "metaTitle": "Managed IT Services Report: The Monthly Microsoft 365 Govern",
-  "metaDescription": "Buzz raised the Secure Score in one click. The tenant didn’t change. Report the change, not the score · unifiedhive.com",
+  "metaTitle": "Managed IT Services Report: The Monthly Microsoft 365",
+  "metaDescription": "What should a managed-services report show? One page a month. In S-19, Hex and Buzz run a live-style review of identity, devices, data and licences, then",
   "excerpt": "Buzz marks five Secure Score actions as resolved through a third party and the score jumps while the tenant stays the same; Hex runs four review weeks and reports the change, not the score.",
   "keywords": [
    "Microsoft365",
@@ -5980,6 +6046,7 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-support",
    "/blog/find-unused-licences",
    "/blog/licence-optimisation-workshop"
   ]
@@ -5992,8 +6059,8 @@ export const campaignPosts = [
   "series": "Hex & Buzz Setups",
   "code": "S-20",
   "title": "Microsoft 365 Backup & Recovery Drill — Restore Before the Attack in 5 Parts",
-  "metaTitle": "Microsoft 365 Backup & Recovery Drill — Restore Before the A",
-  "metaDescription": "Buzz restored the newest point. Hex restored the right one. Full Microsoft 365 Backup drill on YouTube · unifiedhive.com",
+  "metaTitle": "Microsoft 365 Backup & Recovery Drill — Restore Before",
+  "metaDescription": "Retention is not backup. In S-20, Hex and Buzz set up Microsoft 365 Backup, survive a lab ransomware scenario and time every restore. Buzz picks the",
   "excerpt": "Buzz restores the newest point and gets the locked files back; Hex restores from before the attack, times every restore and proves the backup works.",
   "keywords": [
    "Microsoft365",
@@ -6176,8 +6243,10 @@ export const campaignPosts = [
    }
   ],
   "related": [
+   "/services/microsoft-365-security",
    "/blog/secure-score-in-60-seconds",
-   "/blog/onboard-defender-for-business"
+   "/blog/onboard-defender-for-business",
+   "/blog/edge-for-business-downloads-onedrive"
   ]
  }
 ];

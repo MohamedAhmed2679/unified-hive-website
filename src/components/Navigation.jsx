@@ -70,7 +70,8 @@ const Navigation = () => {
       path: '/blog',
       children: [
         { name: 'Blog & Guides', path: '/blog' },
-        { name: 'Updates', path: '/updates' }
+        { name: 'Updates', path: '/updates' },
+        { name: 'Product Previews', path: '/showcase' }
       ]
     },
     {

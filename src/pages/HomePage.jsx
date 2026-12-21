@@ -17,6 +17,8 @@ import ProductShowcase from '@/components/ProductShowcase';
 import TextRotate from '@/components/TextRotate';
 import MagneticButton from '@/components/MagneticButton';
 import MeetTheHive from '@/components/MeetTheHive';
+import ShowcaseTeaser from '@/components/ShowcaseTeaser';
+import NewsletterSignup from '@/components/NewsletterSignup';
 
 /* ── Animated Counter ── */
 const AnimatedCounter = ({ value, suffix = '', prefix = '' }) => {
@@ -271,6 +273,8 @@ const HomePage = () => {
       {/* ──── Trust Signals ──── */}
       <TrustSignals />
       <MeetTheHive />
+      <ShowcaseTeaser />
+      <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8"><NewsletterSignup variant="band" source="/" /></div>
 
       {/* ──── Value Props ──── */}
       <section className="relative py-20 md:py-28">

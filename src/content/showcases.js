@@ -17,7 +17,11 @@ export const SHOWCASES = [
     stack: ['Microsoft Entra ID sign-in', 'Offline-first web app', 'Bilingual (AR / EN)'],
     url: 'https://nexus.unifiedhive.com/',
     urlLabel: 'nexus.unifiedhive.com',
-    shots: [],
+    shots: [
+      { src: '/showcase/nexus/overview.webp', caption: 'Overview: reminders, Create with Buzz and the client register (client details blurred)' },
+      { src: '/showcase/nexus/catalog.webp', caption: 'Catalog: 30 products, services and plans, ready to quote' },
+      { src: '/showcase/nexus/arabic.webp', caption: 'Full Arabic, right-to-left interface' },
+    ],
   },
   {
     id: 'helpdesk',
@@ -34,7 +38,13 @@ export const SHOWCASES = [
     ],
     stack: ['SharePoint Framework (SPFx)', 'React + Fluent UI', 'SharePoint Lists', 'Power Automate', 'Microsoft Graph'],
     url: '',
-    urlLabel: 'helpdesk.unifiedhive.com',
-    shots: [],
+    urlLabel: 'Runs in SharePoint · Microsoft 365',
+    shots: [
+      { src: '/showcase/helpdesk/dashboard.webp', caption: 'Agent dashboard: open tickets, SLA breaches and priorities at a glance' },
+      { src: '/showcase/helpdesk/tickets.webp', caption: 'Ticket queue with priority, status and SLA timers (customer details blurred)' },
+      { src: '/showcase/helpdesk/ticket.webp', caption: 'Ticket view: email thread, SLA targets and recent tickets' },
+      { src: '/showcase/helpdesk/analytics.webp', caption: 'Analytics: first-response and resolution SLA, created vs resolved' },
+      { src: '/showcase/helpdesk/sla.webp', caption: 'SLA policies by priority, in business minutes' },
+    ],
   },
 ];

@@ -60,7 +60,7 @@ const Showcase = ({ item, flip }) => {
             </button>
           )}
           {rest.length > 0 && (
-            <div className="mt-4 grid grid-cols-3 gap-3">
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {rest.map((s, i) => (
                 <button key={s.src} type="button" onClick={() => setOpen(i + 1)} className="group overflow-hidden rounded-xl border border-border bg-[#0C0E11]" aria-label={`Open screenshot: ${s.caption}`}>
                   <img src={s.src} alt={s.alt || s.caption} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />

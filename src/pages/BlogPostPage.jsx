@@ -5,6 +5,7 @@ import SeoHead from '@/components/seo/SeoHead';
 import RichText, { FaqList } from '@/components/seo/RichText';
 import { RelatedLinks, CtaBox } from '@/pages/LandingPage';
 import NotFoundPage from '@/pages/NotFoundPage';
+import VideoFeature, { GODADDY_VIDEO } from '@/components/VideoFeature';
 import NewsletterSignup from '@/components/NewsletterSignup';
 import {
   findPost, articleSchema, faqSchema, breadcrumbSchema, formatDate, readMinutes,
@@ -56,6 +57,7 @@ const BlogPostPage = () => {
               <p className="text-sm text-muted-foreground">A {post.series === 'Hex Guides' ? 'short guide' : 'full setup walkthrough'} with Hex and Buzz{post.length ? `, from the ${post.length} video in the All in One Hive series` : ''}.</p>
             </div>
           )}
+          {post.slug.includes('godaddy') && <VideoFeature video={GODADDY_VIDEO} />}
           <RichText blocks={post.body} />
           <FaqList faqs={post.faqs} />
           <div className="my-12"><NewsletterSignup source={post.path} /></div>

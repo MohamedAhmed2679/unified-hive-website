@@ -1,3 +1,4 @@
+import VideoFeature, { GODADDY_VIDEO } from '@/components/VideoFeature';
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle } from 'lucide-react';
@@ -106,6 +107,7 @@ const LandingPage = ({ section }) => {
         </section>
 
         <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+          {page.slug === 'godaddy-microsoft-365-migration' && <VideoFeature video={GODADDY_VIDEO} />}
           <RichText blocks={page.body} />
           <FaqList faqs={page.faqs} />
           <RelatedLinks paths={page.related} />

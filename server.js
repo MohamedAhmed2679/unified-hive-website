@@ -26,9 +26,20 @@ async function readBody(req, limit = 64 * 1024) {
   try { return JSON.parse(raw || '{}'); } catch { return {}; }
 }
 
-async function sendFile(res, file, status = 200) {
+async function sendFile(res, file, status = 200, req = null) {
   const data = await readFile(file);
   const ext = extname(file);
+  // Byte-range support so browsers (Safari in particular) can stream and seek videos.
+  const range = req && ext === '.mp4' && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  if (range) {
+    const size = data.length;
+    let start = range[1] === '' ? size - Number(range[2]) : Number(range[1]);
+    let end = range[1] !== '' && range[2] !== '' ? Number(range[2]) : size - 1;
+    if (Number.isNaN(start) || start < 0 || start >= size || end < start) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }); return res.end(); }
+    end = Math.min(end, size - 1);
+    res.writeHead(206, { 'Content-Type': 'video/mp4', 'Content-Range': `bytes ${start}-${end}/${size}`, 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1, 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' });
+    return res.end(data.subarray(start, end + 1));
+  }
   res.writeHead(status, {
     'Content-Type': TYPES[ext] || 'application/octet-stream',
     'Cache-Control': file.includes(`${'/'}assets${'/'}`) ? 'public, max-age=31536000, immutable' : 'no-cache',
@@ -48,7 +59,7 @@ http.createServer(async (req, res) => {
     const safe = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
     for (const candidate of [join(DIST, safe), join(DIST, safe, 'index.html')]) {
       if (!candidate.startsWith(DIST)) break;
-      try { if ((await stat(candidate)).isFile()) return await sendFile(res, candidate); } catch {}
+      try { if ((await stat(candidate)).isFile()) return await sendFile(res, candidate, 200, req); } catch {}
     }
     if (extname(safe)) { res.writeHead(404); return res.end('Not found'); }
     return await sendFile(res, join(DIST, 'index.html'));

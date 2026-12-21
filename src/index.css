@@ -163,6 +163,7 @@ h6 {
 
   .glass-card::before {
     content: '';
+    pointer-events: none; /* decorative glow: never block clicks on the card's content */
     position: absolute;
     inset: 0;
     border-radius: inherit;

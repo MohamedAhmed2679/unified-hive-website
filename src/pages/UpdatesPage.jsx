@@ -6,6 +6,9 @@ import NewsletterSignup from '@/components/NewsletterSignup';
 
 /* Newest first. Keep entries factual; link to the page where people can see the thing. */
 export const UPDATES = [
+  { date: '2026-12-22', tag: 'Proof of concept', icon: Boxes, title: 'A policy library built in SharePoint',
+    text: "See how we handle drafts, approvals and review dates in one SharePoint library, how we tested it and what's still missing.",
+    link: { to: '/blog/sharepoint-policy-library-proof-of-concept', label: 'Read how we built it' } },
   { date: '2026-12-21', tag: 'Blog', icon: BookOpen, title: '40 new Microsoft 365 guides with Hex and Buzz',
     text: 'Twenty short guides and twenty full setup walkthroughs are now on the blog: Conditional Access, Intune, Copilot readiness, Purview, Defender for Business, Teams Phone, Power Platform and licence clean-up. Each one has the click path, what licence you need, how to check it worked and how to roll back.',
     link: { to: '/blog', label: 'Read the guides' } },

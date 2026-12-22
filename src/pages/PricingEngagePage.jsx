@@ -60,7 +60,7 @@ const PricingEngagePage = () => {
  { feature:"Security Assessment", startup:"Basic", smb:"Advanced", enterprise:"Zero Trust Audit"},
  { feature:"Automation Scripts", startup:"5/mo", smb:"20/mo", enterprise:"Unlimited"},
  { feature:"Observability", startup:"Standard Metrics", smb:"Full Stack", enterprise:"AI-Driven"},
- { feature:"Compliance", startup:"-", smb:"SOC2 Ready", enterprise:"HIPAA/ISO/SOC2"},
+ { feature:"Compliance", startup:"-", smb:"SOC 2 readiness", enterprise:"SOC 2, ISO 27001 and HIPAA readiness"},
  { feature:"Support SLA", startup:"48h Response", smb:"24h Response", enterprise:"1h Critical"},
  { feature:"Time-to-Value", startup:"< 2 Weeks", smb:"< 1 Month", enterprise:"Custom"},
  ];

@@ -47,4 +47,27 @@ export const SHOWCASES = [
       { src: '/showcase/helpdesk/sla.webp', caption: 'SLA policies by priority, in business minutes' },
     ],
   },
+  {
+    id: 'policy-library',
+    name: 'Policy Library',
+    kicker: 'Document control · SharePoint',
+    hook: 'Policies people can trust.',
+    summary: 'One library for every policy, with drafts held back until they are approved and review dates that warn you before they are late. Built in our own Microsoft 365 tenant using SharePoint only. Cedar Health Clinic is fictional, and all names and documents are sample data.',
+    features: [
+      'Approved versions, with the history kept',
+      'Amber and red review dates',
+      'A list of who still needs to read what',
+      'A joining checklist for each new starter',
+    ],
+    stack: ['SharePoint', 'Version history and approval', 'Microsoft Lists'],
+    url: '',
+    urlLabel: 'Runs in SharePoint · Sample data',
+    article: '/blog/sharepoint-policy-library-proof-of-concept',
+    shots: [
+      { src: '/showcase/policies/policies.webp', caption: 'Policy library: owner, next review date, approval status and version' },
+      { src: '/showcase/policies/signoff.webp', caption: 'Sign-off list: who has read the policy and who still needs a reminder' },
+      { src: '/showcase/policies/starters.webp', caption: 'New starter checklist shared by IT, HR and the manager' },
+      { src: '/showcase/policies/home.webp', caption: 'Staff home page for the fictional Cedar Health Clinic' },
+    ],
+  },
 ];

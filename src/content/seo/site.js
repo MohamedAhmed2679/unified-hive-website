@@ -39,7 +39,7 @@ export const stripLinks = (text) => text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '
 
 export function wordCount(blocks = []) {
   return blocks.reduce((n, b) => {
-    const parts = b.p || b.h2 || b.h3 || (b.ul || b.ol || []).join(' ');
+    const parts = b.p || b.h2 || b.h3 || b.caption || (b.ul || b.ol || []).join(' ');
     return n + stripLinks(String(parts)).split(/\s+/).filter(Boolean).length;
   }, 0);
 }
@@ -90,7 +90,7 @@ export function articleSchema(post) {
     datePublished: post.date,
     dateModified: post.updated || post.date,
     mainEntityOfPage: absoluteUrl(post.path),
-    image: post.series ? SITE.blogImage : SITE.ogImage,
+    image: post.image || (post.series ? SITE.blogImage : SITE.ogImage),
     author: providerRef,
     publisher: providerRef,
     keywords: (post.keywords || []).join(', '),

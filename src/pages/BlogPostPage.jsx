@@ -24,7 +24,7 @@ const BlogPostPage = () => {
         description={post.metaDescription}
         path={post.path}
         type="article"
-        image={SITE.blogImage}
+        image={post.image || SITE.blogImage}
         schemas={[
           articleSchema(post),
           faqSchema(post.faqs),

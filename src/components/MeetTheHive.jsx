@@ -7,7 +7,7 @@ const ROWS = [
   {
     key: 'hex',
     story: '"I protect and run your hive."',
-    points: ['Secure 365 and Zero Trust', 'Global Help Desk, average resolution under 4 hours', 'Migrations without drama'],
+    points: ['Secure 365 and Zero Trust', 'Global Help Desk, response guaranteed within 24 hours', 'Migrations without drama'],
     accent: '#FFD700',
   },
   {

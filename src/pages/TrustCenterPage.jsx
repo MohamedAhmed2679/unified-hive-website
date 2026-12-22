@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import AnimatedContent from '@/components/AnimatedContent';
+import { FRAMEWORKS } from '@/components/TrustSignals';
 import { Shield, Lock, Server, FileCheck } from 'lucide-react';
 
 const TrustCenterPage = () => {
@@ -8,7 +9,7 @@ const TrustCenterPage = () => {
  <>
  <Helmet>
  <title>Trust Center | Unifiedhive</title>
- <meta name="description"content="Unifiedhive Trust Center: Security, Compliance, and Availability information."/>
+ <meta name="description"content="Unifiedhive Trust Center: how we handle security, data privacy and support, and how we help clients prepare for SOC 2, ISO 27001 and HIPAA."/>
  </Helmet>
  
  <div className="pt-24 pb-16 bg-white dark:bg-[#121519]">
@@ -39,11 +40,9 @@ const TrustCenterPage = () => {
  <FileCheck className="text-[#FFC107] w-8 h-8"/>
  <h2 className="text-2xl font-bold text-[#001F3F] dark:text-white font-heading">Compliance</h2>
  </div>
- <p className="text-muted-foreground">Our processes align with major industry standards:</p>
- <div className="flex gap-4 mt-4">
- <div className="border border-gray-200 dark:border-white/[0.06] rounded p-2 text-sm font-bold text-gray-700 dark:text-gray-300">SOC 2 Type II</div>
- <div className="border border-gray-200 dark:border-white/[0.06] rounded p-2 text-sm font-bold text-gray-700 dark:text-gray-300">ISO 27001</div>
- <div className="border border-gray-200 dark:border-white/[0.06] rounded p-2 text-sm font-bold text-gray-700 dark:text-gray-300">GDPR</div>
+ <p className="text-muted-foreground">We help organizations achieve SOC 2, ISO 27001, HIPAA, GDPR and similar requirements. We find the gaps, put the controls in place and prepare the evidence. An independent auditor issues the SOC 2 report or ISO certificate.</p>
+ <div className="flex flex-wrap gap-4 mt-4">
+ {FRAMEWORKS.map((f) => <div key={f} className="border border-gray-200 dark:border-white/[0.06] rounded p-2 text-sm font-bold text-gray-700 dark:text-gray-300">{f} readiness</div>)}
  </div>
  </section>
  </div>
@@ -52,20 +51,9 @@ const TrustCenterPage = () => {
  <section>
  <div className="flex items-center gap-3 mb-4">
  <Server className="text-[#FFC107] w-8 h-8"/>
- <h2 className="text-2xl font-bold text-[#001F3F] dark:text-white font-heading">Availability</h2>
+ <h2 className="text-2xl font-bold text-[#001F3F] dark:text-white font-heading">Support response</h2>
  </div>
- <p className="text-muted-foreground mb-4">Real-time system status and uptime metrics.</p>
- <div className="bg-gray-50 p-6 rounded-lg border border-gray-200 dark:border-white/[0.06]">
- <div className="flex justify-between items-center mb-2">
- <span className="font-semibold text-gray-700 dark:text-gray-300">API Uptime (90 days)</span>
- <span className="text-green-600 font-bold">99.99%</span>
- </div>
- <div className="flex justify-between items-center">
- <span className="font-semibold text-gray-700 dark:text-gray-300">Dashboard Uptime</span>
- <span className="text-green-600 font-bold">100%</span>
- </div>
- <div className="mt-4 text-xs text-gray-500 dark:text-gray-400">Last updated: Just now</div>
- </div>
+ <p className="text-muted-foreground">We guarantee a response to every support request within 24 hours, and usually pick up in under 30 minutes. If something is wrong, <a href="/support" className="text-[#06B6D4] hover:text-[#001F3F] dark:hover:text-[#FFD700] underline">open a ticket</a>.</p>
  </section>
 
  <section>

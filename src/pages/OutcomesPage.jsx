@@ -7,10 +7,10 @@ import AnimatedContent from '@/components/AnimatedContent';
 import { customers } from '@/components/Testimonials';
 
 const figures = [
-  { v: '40%', l: 'Average cost reduction', s: 'Across 12+ engagements' },
-  { v: '99.9%', l: 'Uptime achieved', s: 'For managed clients' },
-  { v: '50+', l: 'Enterprise projects', s: 'Zero Trust and DevOps' },
-  { v: '<4hr', l: 'Incident response', s: 'Average resolution time' },
+  { v: '24h', l: 'Response guarantee', s: 'On every support request' },
+  { v: '<30 min', l: 'Usual pick-up time', s: 'Typical, not guaranteed' },
+  { v: '50+', l: 'Free guides published', s: 'Microsoft 365 and IT, on our blog' },
+  { v: '3', l: 'Own apps built', s: 'Zaylo, Skolza and HALA' },
 ];
 
 const outcomes = [

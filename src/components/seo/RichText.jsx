@@ -28,6 +28,14 @@ const RichText = ({ blocks = [] }) => (
       if (b.h2) return <h2 key={i} className="text-2xl md:text-3xl font-bold text-foreground font-heading pt-6">{b.h2}</h2>;
       if (b.h3) return <h3 key={i} className="text-xl font-bold text-foreground font-heading pt-2">{b.h3}</h3>;
       if (b.p) return <p key={i}><InlineText text={b.p} /></p>;
+      if (b.img) {
+        return (
+          <figure key={i} className="py-2">
+            <img src={b.img} alt={b.alt} width={b.w} height={b.h} loading="lazy" className="w-full h-auto rounded-xl border border-border bg-white" />
+            <figcaption className="mt-2 text-sm text-muted-foreground">{b.caption}</figcaption>
+          </figure>
+        );
+      }
       if (b.ul) {
         return (
           <ul key={i} className="list-disc pl-6 space-y-2">

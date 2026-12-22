@@ -105,10 +105,10 @@ const HomePage = () => {
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
 
   const stats = [
-    { value: '40', suffix: '%', label: 'Cost Reduction' },
-    { value: '99', suffix: '.9%', label: 'Uptime SLA' },
-    { value: '10', suffix: 'x', label: 'Faster Deploy' },
-    { value: '200', suffix: '+', label: 'Projects Done' },
+    { value: '24', suffix: 'h', label: 'Response Guarantee' },
+    { value: '30', prefix: '<', suffix: ' min', label: 'Usual Pick-up' },
+    { value: '50', suffix: '+', label: 'Free Guides' },
+    { value: '3', suffix: '', label: 'Own Apps Built' },
   ];
 
   const pricingPlans = [
@@ -116,7 +116,7 @@ const HomePage = () => {
     { name: "Free Migration", idealFor: "Migrate to Microsoft 365 at no cost.", price: "Free", benefits: ["Email & Calendar Migration", "OneDrive/SharePoint File Transfer", "DNS Cutover & Domain Setup", "Post-Migration Validation", "Team Onboarding Session"], ctaText: "Start Migration", ctaLink: "/contact?plan=Free+Migration" },
     { name: "Individuals", idealFor: "Consultants and freelancers.", price: "$700/mo", benefits: ["Access to Resource Library", "Community Access", "1 Hour Expert Consultation/mo", "Basic Tool Access"], ctaText: "Join Now", ctaLink: "/book-demo" },
     { name: "Startups", idealFor: "Ideal for early-stage companies.", price: "$1,000/mo", benefits: ["Cloud Architecture Review", "Basic CI/CD Setup", "Security Essentials", "Email Support", "Monthly Strategy Call"], ctaText: "Start Building", ctaLink: "/contact?plan=Startups" },
-    { name: "SMB", idealFor: "Growing businesses needing robust IT.", price: "$2,500/mo", benefits: ["Advanced Security Monitoring", "Full DevOps Pipeline", "Compliance Audit (SOC2)", "Slack & Email Support", "Bi-weekly Strategy Calls", "Cost Optimization"], ctaText: "Scale Up", ctaLink: "/contact?plan=SMB", isPopular: true },
+    { name: "SMB", idealFor: "Growing businesses needing robust IT.", price: "$2,500/mo", benefits: ["Advanced Security Monitoring", "Full DevOps Pipeline", "SOC 2 Readiness Review", "Slack & Email Support", "Bi-weekly Strategy Calls", "Cost Optimization"], ctaText: "Scale Up", ctaLink: "/contact?plan=SMB", isPopular: true },
     { name: "Enterprise", idealFor: "Large organizations with complex needs.", price: "Contact for quote", benefits: ["Zero Trust Implementation", "24/7 Dedicated Support", "Custom SLA & Uptime Guarantees", "On-prem to Cloud Migration", "Dedicated Solutions Architect", "Quarterly Business Reviews"], ctaText: "Contact Sales", ctaLink: "/contact?plan=Enterprise" },
   ];
 
@@ -261,7 +261,7 @@ const HomePage = () => {
                 transition={{ delay: i * 0.1, duration: 0.5 }}
               >
                 <div className="text-4xl md:text-5xl font-extrabold font-heading text-gradient mb-2">
-                  <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                  <AnimatedCounter value={stat.value} suffix={stat.suffix} prefix={stat.prefix} />
                 </div>
                 <p className="text-sm text-muted-foreground font-medium tracking-wider uppercase">{stat.label}</p>
               </motion.div>

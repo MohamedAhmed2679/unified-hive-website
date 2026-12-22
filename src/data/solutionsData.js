@@ -200,7 +200,7 @@ export const microsoft365Solutions = [
         business_outcomes: [
             'Block 99.9% of identity attacks with MFA',
             'Real-time threat detection and automated response',
-            'Compliance with SOC 2, ISO 27001, HIPAA standards',
+            'Preparation for SOC 2, ISO 27001 and HIPAA requirements',
             'Complete visibility into security posture',
             'Employee security awareness through simulations'
         ],

@@ -46,6 +46,7 @@ const Showcase = ({ item, flip }) => {
           <div className="mt-6 flex flex-wrap gap-2">{item.stack.map((t) => <span key={t} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{t}</span>)}</div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/book-demo" className="inline-flex items-center gap-2 rounded-full bg-[#FFD700] px-6 py-3 text-sm font-bold text-[#0C0E11] hover:bg-[#F0C800]">Ask for a live demo<ArrowRight size={16} aria-hidden="true" /></Link>
+            {item.article && <Link to={item.article} className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground hover:border-[#FFD700]">Read how we built it</Link>}
             {item.url && <a href={item.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground hover:border-[#FFD700]">{item.urlLabel}<ExternalLink size={14} aria-hidden="true" /></a>}
           </div>
         </div>
@@ -78,12 +79,12 @@ const Showcase = ({ item, flip }) => {
 
 const ShowcasePage = () => (
   <>
-    <SeoHead title="Product previews: Nexus ERP and UnifiedHive Helpdesk | Unified Hive" description="Screenshots from two platforms Unified Hive is building: Nexus, a sales-to-delivery ERP, and UnifiedHive Helpdesk, ticketing that runs inside your Microsoft 365 tenant." path="/showcase" />
+    <SeoHead title="Product previews: ERP, Help Desk and Policy Library | Unified Hive" description="Real screens from three Unified Hive builds: Nexus ERP, a help desk that runs inside Microsoft 365, and a SharePoint policy library." path="/showcase" />
     <div className="pt-20">
       <section className="px-4 pt-16 text-center sm:px-6 lg:px-8">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#06B6D4]">Proof of concept</p>
         <h1 className="mx-auto mt-3 max-w-4xl text-4xl font-extrabold font-heading text-foreground md:text-6xl">Built in the hive, <span className="text-gradient">running today</span></h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">Two platforms we are building on Microsoft 365 and the cloud. These are real screens from working previews.</p>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">Three things we are building on Microsoft 365 and the cloud. These are real screens from working previews.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           {SHOWCASES.map((s) => <a key={s.id} href={`#${s.id}`} className="rounded-full border border-border px-5 py-2 text-sm font-semibold text-foreground hover:border-[#FFD700]">{s.name}</a>)}
         </div>

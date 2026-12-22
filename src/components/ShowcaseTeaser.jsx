@@ -11,11 +11,11 @@ const ShowcaseTeaser = () => (
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#06B6D4]">Built in the hive</p>
           <h2 id="showcase-teaser" className="mt-3 text-3xl font-extrabold font-heading text-foreground md:text-4xl">We don't just set up Microsoft 365. We build on it.</h2>
-          <p className="mt-3 text-muted-foreground">Real screens from two platforms we run every day: an ERP and a help desk that lives inside a Microsoft 365 tenant.</p>
+          <p className="mt-3 text-muted-foreground">Real screens from our own builds: an ERP, a help desk that lives inside a Microsoft 365 tenant, and a SharePoint policy library.</p>
         </div>
         <Link to="/showcase" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#FFD700] px-6 py-3 text-sm font-bold text-[#0C0E11] hover:bg-[#F0C800]">See the previews<ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {SHOWCASES.map((s) => s.shots[0] && (
           <Link key={s.id} to={`/showcase#${s.id}`} className="group block overflow-hidden rounded-2xl border border-border bg-[#0C0E11] shadow-xl">
             <div className="overflow-hidden"><img src={s.shots[0].src} alt={s.shots[0].caption} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" /></div>

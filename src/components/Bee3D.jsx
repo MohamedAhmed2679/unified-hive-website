@@ -8,7 +8,7 @@ import React, { useEffect, useRef, useState } from 'react';
  */
 const MODELS = { hex: '/characters/hex/hex.gltf', buzz: '/characters/buzz/buzz.gltf' };
 
-const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, className = '' }) => {
+const Bee3D = ({ who = 'hex', turn = 0, action = null, tricks = false, size = 120, fallback, className = '' }) => {
   const mount = useRef(null);
   const turnRef = useRef(turn);
   const [ready, setReady] = useState(false);
@@ -122,7 +122,7 @@ const Bee3D = ({ who = 'hex', turn = 0, action = null, size = 120, fallback, cla
           mixer.update(dt);
           let a = act.current, at = (performance.now() - a.t0) / 1000;
           if (!a.name) {
-            if (!idle.name && t > nextIdle) { idle = { name: IDLE[Math.floor(Math.random() * IDLE.length)], t0: t }; }
+            if (tricks && !idle.name && t > nextIdle) { idle = { name: IDLE[Math.floor(Math.random() * IDLE.length)], t0: t }; }
             if (idle.name && t - idle.t0 > 1.4) { idle = { name: null, t0: 0 }; nextIdle = t + 8 + Math.random() * 8; }
             a = idle; at = t - idle.t0;
           }

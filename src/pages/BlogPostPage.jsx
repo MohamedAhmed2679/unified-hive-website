@@ -52,13 +52,6 @@ const BlogPostPage = () => {
             <span className="inline-flex items-center gap-1"><Calendar size={14} aria-hidden="true" /><time dateTime={post.date}>{formatDate(post.date)}</time></span>
             <span className="inline-flex items-center gap-1"><Clock size={14} aria-hidden="true" />{readMinutes(post.body)} min read</span>
           </div>
-          {post.series && (
-            <div className="mb-10 flex items-center gap-4 rounded-2xl border border-border bg-muted/40 p-4">
-              <img src="/characters/hex-sm.webp" alt="Hex, the Unified Hive guardian bee" width="56" height="56" className="h-14 w-14 rounded-full bg-[#0C0E11] object-cover" loading="lazy" />
-              <img src="/characters/buzz-sm.webp" alt="Buzz, the Unified Hive robot bee" width="56" height="56" className="-ml-6 h-14 w-14 rounded-full bg-[#0C0E11] object-cover ring-2 ring-background" loading="lazy" />
-              <p className="text-sm text-muted-foreground">A {post.series === 'Hex Guides' ? 'short guide' : 'full setup walkthrough'} with Hex and Buzz{post.length ? `, from the ${post.length} video in the All in One Hive series` : ''}.</p>
-            </div>
-          )}
           {post.slug.includes('godaddy') && <VideoFeature video={GODADDY_VIDEO} />}
           <RichText blocks={post.body} />
           <FaqList faqs={post.faqs} />

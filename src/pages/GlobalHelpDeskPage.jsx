@@ -64,7 +64,7 @@ const faqs = [
 ];
 
 const Section = ({ eyebrow, title, intro, children, band }) => (
-  <section className={`py-20 px-4 sm:px-6 lg:px-8 ${band ? 'bg-[#121519] border-y border-white/[0.06]' : ''}`}>
+  <section className={`py-20 px-4 sm:px-6 lg:px-8 ${band ? 'dark bg-[#121519] border-y border-white/[0.06]' : ''}`}>
     <div className="max-w-6xl mx-auto">
       <AnimatedContent type="text" className="text-center mb-12">
         {eyebrow && <span className="inline-block text-xs uppercase tracking-widest text-[#06B6D4] font-semibold mb-3">{eyebrow}</span>}

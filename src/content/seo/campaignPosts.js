@@ -18,16 +18,21 @@ export const campaignPosts = [
    "EntraID",
    "ZeroTrust"
   ],
-  "length": "58 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… trust everyone? No? Okay. Asking for a friend.” Hex answers: “One policy. Every sign-in verified. Report-only first — then On. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… trust everyone? No? Okay. Asking for a friend."
+     },
+     {
+      "who": "hex",
+      "text": "One policy. Every sign-in verified. Report-only first — then On. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "One Conditional Access policy, every sign-in verified. Hex builds it in 58 seconds: all users, all resources, MFA strength, two break-glass exclusions, Report-only for 7 days, then On. Needs Entra ID P1 (in Business Premium)."
-   },
-   {
-    "p": "One policy. Every sign-in verified. Five steps in 58 seconds."
+    "p": "One Conditional Access policy, every sign-in verified. Hex builds it: all users, all resources, MFA strength, two break-glass exclusions, Report-only for 7 days, then On. Needs Entra ID P1 (in Business Premium)."
    },
    {
     "h2": "What you need"
@@ -79,7 +84,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -107,16 +112,24 @@ export const campaignPosts = [
    "LegacyAuth",
    "ZeroTrust"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… keep my 2009 mail app? It still has my cassette!” Hex answers: “Check the sign-in logs first, block both client types, then On. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… keep my 2009 mail app? It still has my cassette!"
+     },
+     {
+      "who": "hex",
+      "text": "Check the sign-in logs first, block both client types, then On. Done. Properly."
+     }
+    ]
    },
    {
     "p": "Old mail apps can’t do MFA, and password spray loves them. Hex blocks legacy authentication with one Conditional Access policy: break-glass excluded, Report-only first, sign-in logs checked, then On. Needs Entra ID P1."
    },
    {
-    "p": "Shut the old-protocol door: one Conditional Access policy, Report-only first. Five steps in 60 seconds."
+    "p": "Shut the old-protocol door: one Conditional Access policy, Report-only first."
    },
    {
     "h2": "What you need"
@@ -170,7 +183,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -198,16 +211,24 @@ export const campaignPosts = [
    "PhishingResistantMFA",
    "ZeroTrust"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… read the SMS code to support? They sounded nice!” Hex answers: “Register every admin first, Report-only for a week, then On. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… read the SMS code to support? They sounded nice!"
+     },
+     {
+      "who": "hex",
+      "text": "Register every admin first, Report-only for a week, then On. Done. Properly."
+     }
+    ]
    },
    {
     "p": "SMS codes can be phished, and admins hold the keys. Hex moves every admin to passkeys: Passkey (FIDO2) on, every admin registered, one Conditional Access policy in Report-only first, then On. Policy needs Entra ID P1."
    },
    {
-    "p": "Move every admin to phishing-resistant MFA: passkeys on, every admin registered, one Conditional Access policy in Report-only first. Four steps in 60 seconds."
+    "p": "Move every admin to phishing-resistant MFA: passkeys on, every admin registered, one Conditional Access policy in Report-only first."
    },
    {
     "h2": "What you need"
@@ -264,7 +285,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None shown — passkey profiles, synced passkeys and security-key provisioning through Microsoft Graph are not shown; re-verify their preview status before mentioning them."
+    "a": "Yes, for the steps in this guide when it was checked in late November 2026. Passkey profiles, synced passkeys and security-key provisioning through Microsoft Graph are not covered here."
    }
   ],
   "related": [
@@ -292,16 +313,24 @@ export const campaignPosts = [
    "ConditionalAccess",
    "ZeroTrust"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… let my laptop in without BitLocker?” Hex answers: “Compliant device or no access. Restart before you check. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… let my laptop in without BitLocker?"
+     },
+     {
+      "who": "hex",
+      "text": "Compliant device or no access. Restart before you check. Done. Properly."
+     }
+    ]
    },
    {
     "p": "No BitLocker, no access. Hex builds a Windows compliance policy in Intune (BitLocker, Secure Boot, firewall, Defender, a 3-day grace period), then requires a compliant device with Conditional Access, Report-only first. Needs Intune Plan 1."
    },
    {
-    "p": "Build a Windows compliance policy in Intune and require it with Conditional Access. Five steps in 60 seconds."
+    "p": "Build a Windows compliance policy in Intune and require it with Conditional Access."
    },
    {
     "h2": "What you need"
@@ -356,7 +385,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 1 December 2026; the Software Compliance Policy (preview) is out of scope (see G-06)."
+    "a": "Yes. Every feature shown is generally available as of 1 December 2026; the Software Compliance Policy (preview) is out of scope (see G-06)."
    }
   ],
   "related": [
@@ -384,16 +413,24 @@ export const campaignPosts = [
    "Windows11",
    "ModernWorkplace"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… image it with my 2016 USB stick?” Hex answers: “Unbox, sign in, work. Owner first. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… image it with my 2016 USB stick?"
+     },
+     {
+      "who": "hex",
+      "text": "Unbox, sign in, work. Owner first. Done. Properly."
+     }
+    ]
    },
    {
     "p": "Unbox, sign in, work. Hex sets up Windows Autopilot device preparation in Intune: an assigned device group owned by the Intune Provisioning Client, a user-driven policy, up to 25 apps and 10 scripts. Needs Intune Plan 1."
    },
    {
-    "p": "Set up Windows Autopilot device preparation in Intune so new laptops configure themselves at sign-in. Five steps in 60 seconds."
+    "p": "Set up Windows Autopilot device preparation in Intune so new laptops configure themselves at sign-in."
    },
    {
     "h2": "What you need"
@@ -452,7 +489,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 1 December 2026. Monthly security updates during device preparation aren’t available yet (What’s new, delayed 9 September 2025); G-15 covers update rings."
+    "a": "Yes. Every feature shown is generally available as of 1 December 2026. Monthly security updates during device preparation aren’t available yet (What’s new, delayed 9 September 2025); G-15 covers update rings."
    }
   ],
   "related": [
@@ -480,16 +517,24 @@ export const campaignPosts = [
    "ZeroTrust",
    "EndpointSecurity"
   ],
-  "length": "58 s",
   "body": [
    {
-    "p": "Buzz asks: “It says ‘totally safe’ right there in the name! …Access paused? Okay. Uninstalling.” Hex answers: “Installed, not running. If it’s on the device, it counts. Pilot first, Report-only first. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "It says ‘totally safe’ right there in the name! …Access paused? Okay. Uninstalling."
+     },
+     {
+      "who": "hex",
+      "text": "Installed, not running. If it’s on the device, it counts. Pilot first, Report-only first. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "Shadow AI on work laptops? Intune’s Software Compliance Policy (public preview) marks a device noncompliant when a restricted app is installed, and Conditional Access pauses access. Hex shows 5 steps in 58 s. Needs Intune Plan 1 (in Business Premium)."
+    "p": "Shadow AI on work laptops? Intune’s Software Compliance Policy (public preview) marks a device noncompliant when a restricted app is installed, and Conditional Access pauses access. Hex shows 5 steps. Needs Intune Plan 1 (in Business Premium)."
    },
    {
-    "p": "Installed app detected. Device non-compliant. Access paused. Five steps in 58 seconds."
+    "p": "Installed app detected. Device non-compliant. Access paused."
    },
    {
     "h2": "What you need"
@@ -521,7 +566,7 @@ export const campaignPosts = [
     "h2": "Preview features"
    },
    {
-    "p": "Software Compliance Policy for Windows — public preview since Microsoft Ignite (17 November 2026); labelled on screen by the caption ‘Software Compliance Policy (preview)’ and the ‘Public preview · 17 Nov 2026’ chip. Preview facts (installed-state evaluation, MSI Product Code and Package Full Name identifiers) come from the Microsoft Intune blog ‘What’s new in Microsoft Intune at Microsoft Ignite’ (17 Nov 2026). Related but not shown: Defender for Endpoint local AI agent discovery (see source). Everything else shown (Discovered apps, actions for noncompliance, Conditional Access) is generally available as of 27 November 2026. Preview features can change before general availability, so check the current status before you rely on them."
+    "p": "Software Compliance Policy for Windows has been in public preview since 17 November 2026. The other features in this guide (Discovered apps, actions for noncompliance and Conditional Access) were generally available on 27 November 2026. Preview features can change, so check the current status before you rely on them."
    },
    {
     "h2": "Sources"
@@ -550,7 +595,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "Software Compliance Policy for Windows — public preview since Microsoft Ignite (17 November 2026); labelled on screen by the caption ‘Software Compliance Policy (preview)’ and the ‘Public preview · 17 Nov 2026’ chip. Preview facts (installed-state evaluation, MSI Product Code and Package Full Name identifiers) come from the Microsoft Intune blog ‘What’s new in Microsoft Intune at Microsoft Ignite’ (17 Nov 2026). Related but not shown: Defender for Endpoint local AI agent discovery (see source). Everything else shown (Discovered apps, actions for noncompliance, Conditional Access) is generally available as of 27 November 2026."
+    "a": "Not all of it. Software Compliance Policy for Windows has been in public preview since 17 November 2026. The other features in this guide (Discovered apps, actions for noncompliance and Conditional Access) were generally available on 27 November 2026."
    }
   ],
   "related": [
@@ -578,16 +623,24 @@ export const campaignPosts = [
    "DataProtection",
    "ZeroTrust"
   ],
-  "length": "58 s",
   "body": [
    {
-    "p": "Buzz asks: “Everything Public saves so much time! …The payroll file? Okay. Highly Confidential.” Hex answers: “Four labels. Encrypt the top one. Default Internal. Simulation first. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Everything Public saves so much time! …The payroll file? Okay. Highly Confidential."
+     },
+     {
+      "who": "hex",
+      "text": "Four labels. Encrypt the top one. Default Internal. Simulation first. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "Label everything Public? Hex creates 4 sensitivity labels in Microsoft Purview, encrypts Highly Confidential, publishes with default Internal and runs auto-labelling in simulation first (auto-labelling: E5). 58 s."
+    "p": "Label everything Public? Hex creates 4 sensitivity labels in Microsoft Purview, encrypts Highly Confidential, publishes with default Internal and runs auto-labelling in simulation first (auto-labelling: E5)."
    },
    {
-    "p": "Four labels. One click for users. Protection that travels. Four steps in 58 seconds."
+    "p": "Four labels. One click for users. Protection that travels."
    },
    {
     "h2": "What you need"
@@ -641,7 +694,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026; Data Map asset labels and protection policies (preview) are not shown."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026; Data Map asset labels and protection policies (preview) are not shown."
    }
   ],
   "related": [
@@ -669,16 +722,24 @@ export const campaignPosts = [
    "DLP",
    "DataProtection"
   ],
-  "length": "58 s",
   "body": [
    {
-    "p": "Buzz asks: “Summarise all salaries, quick! …Does Cowork get a pass? No? Okay.” Hex answers: “Custom policy. Copilot location. Highly Confidential rule. Simulation first. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Summarise all salaries, quick! …Does Cowork get a pass? No? Okay."
+     },
+     {
+      "who": "hex",
+      "text": "Custom policy. Copilot location. Highly Confidential rule. Simulation first. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "Copilot, summarise all salaries? No. Hex builds a Purview DLP policy on the Copilot, Copilot Chat and Cowork location so Highly Confidential content isn’t processed, then runs it in simulation first (label rule: E5). 58 s."
+    "p": "Copilot, summarise all salaries? No. Hex builds a Purview DLP policy on the Copilot, Copilot Chat and Cowork location so Highly Confidential content isn’t processed, then runs it in simulation first (label rule: E5)."
    },
    {
-    "p": "Copilot can be told what it may not read. Four steps in 58 seconds."
+    "p": "Copilot can be told what it may not read."
    },
    {
     "h2": "What you need"
@@ -709,7 +770,7 @@ export const campaignPosts = [
     "h2": "Preview features"
    },
    {
-    "p": "Shown: the sensitive-info-types prompts rule (Processing prompts) is in preview and rolling out, captioned ‘Optional: prompts rule (preview)’ with a Preview badge at 0:28. Not shown: admin-unit support for this location (preview) and blocking external email (preview, not yet for Cowork). Everything else shown is generally available as of 27 November 2026. Preview features can change before general availability, so check the current status before you rely on them."
+    "p": "The optional prompts rule for sensitive information types is in preview and rolling out. The other features in this guide were generally available on 27 November 2026. Preview features can change, so check the current status before you rely on them."
    },
    {
     "h2": "Sources"
@@ -739,7 +800,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "Shown: the sensitive-info-types prompts rule (Processing prompts) is in preview and rolling out, captioned ‘Optional: prompts rule (preview)’ with a Preview badge at 0:28. Not shown: admin-unit support for this location (preview) and blocking external email (preview, not yet for Cowork). Everything else shown is generally available as of 27 November 2026."
+    "a": "Not all of it. The optional prompts rule for sensitive information types is in preview and rolling out. The other features in this guide were generally available on 27 November 2026."
    }
   ],
   "related": [
@@ -758,7 +819,7 @@ export const campaignPosts = [
   "code": "G-09",
   "title": "Find Oversharing Before Copilot",
   "metaTitle": "Find Oversharing Before Copilot | Unified Hive",
-  "metaDescription": "Copilot respects existing permissions, so find the oversharing first. Hex does it in 58 seconds with SharePoint Advanced Management: site permissions",
+  "metaDescription": "Copilot respects existing permissions, so find the oversharing first. Hex does it with SharePoint Advanced Management: site permissions",
   "excerpt": "Buzz reads ‘Everyone except external users’ as nobody; Hex shows it means every internal user — and that Copilot can find whatever they can open — then reports, restricts and reviews the oversharing in four steps.",
   "keywords": [
    "Microsoft365",
@@ -767,16 +828,24 @@ export const campaignPosts = [
    "DataGovernance",
    "ITAdmin"
   ],
-  "length": "58 s",
   "body": [
    {
-    "p": "Buzz asks: “Everyone except external users — so, nobody? Oh. Everybody. Got it.” Hex answers: “Copilot respects existing permissions. Report, restrict, review — Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Everyone except external users — so, nobody? Oh. Everybody. Got it."
+     },
+     {
+      "who": "hex",
+      "text": "Copilot respects existing permissions. Report, restrict, review — Done. Properly."
+     }
+    ]
    },
    {
-    "p": "Copilot respects existing permissions, so find the oversharing first. Hex does it in 58 seconds with SharePoint Advanced Management: site permissions report, EEEU activity report, Restricted Content Discovery, site access reviews."
+    "p": "Copilot respects existing permissions, so find the oversharing first. Hex does it with SharePoint Advanced Management: site permissions report, EEEU activity report, Restricted Content Discovery, site access reviews."
    },
    {
-    "p": "Copilot respects existing permissions. Find what everyone can open first — four steps in 58 seconds."
+    "p": "Copilot respects existing permissions. Find what everyone can open first."
    },
    {
     "h2": "What you need"
@@ -831,7 +900,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -850,7 +919,7 @@ export const campaignPosts = [
   "code": "G-10",
   "title": "Secure Score in 60 Seconds — 4 Steps to Read and Raise It",
   "metaTitle": "Secure Score in 60 Seconds | Unified Hive",
-  "metaDescription": "Can you buy Secure Score points? No. It measures configuration. Hex reads Microsoft Secure Score in 58 seconds: open it, read the breakdown, work the",
+  "metaDescription": "Can you buy Secure Score points? No. It measures configuration. Hex reads Microsoft Secure Score: open it, read the breakdown, work the",
   "excerpt": "Buzz tries to buy Secure Score points; Hex explains that the score measures configuration, then opens it, reads the breakdown, works the ranked recommended actions and tracks the trend in four steps.",
   "keywords": [
    "Microsoft365",
@@ -859,16 +928,24 @@ export const campaignPosts = [
    "CyberSecurity",
    "ITAdmin"
   ],
-  "length": "58 s",
   "body": [
    {
-    "p": "Buzz asks: “Can we buy Secure Score points? No? Then I’ll take the top action.” Hex answers: “It measures configuration. Read it, work the top actions, track the trend — Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can we buy Secure Score points? No? Then I’ll take the top action."
+     },
+     {
+      "who": "hex",
+      "text": "It measures configuration. Read it, work the top actions, track the trend — Done. Properly."
+     }
+    ]
    },
    {
-    "p": "Can you buy Secure Score points? No. It measures configuration. Hex reads Microsoft Secure Score in 58 seconds: open it, read the breakdown, work the ranked recommended actions, track history. Get Your IT Roadmap: unifiedhive.com"
+    "p": "Can you buy Secure Score points? No. It measures configuration. Hex reads Microsoft Secure Score: open it, read the breakdown, work the ranked recommended actions, track history."
    },
    {
-    "p": "One number, hundreds of settings: open, read, fix and track Microsoft Secure Score — four steps in 58 seconds."
+    "p": "One number, hundreds of settings: open, read, fix and track Microsoft Secure Score."
    },
    {
     "h2": "What you need"
@@ -919,7 +996,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -938,7 +1015,7 @@ export const campaignPosts = [
   "code": "G-11",
   "title": "Onboard Defender for Business",
   "metaTitle": "Onboard Defender for Business | Unified Hive",
-  "metaDescription": "Business Premium already includes EDR, but devices still need onboarding. Hex switches it on in 60 seconds: Intune connected, devices onboarded, ASR in",
+  "metaDescription": "Business Premium already includes EDR, but devices still need onboarding. Hex switches it on: Intune connected, devices onboarded, ASR in",
   "excerpt": "Buzz wants to assume Defender is already on; Hex connects Intune, onboards every Windows device, runs attack surface reduction in Audit first and checks the Action center — the EDR the business already pays for, switched",
   "keywords": [
    "Microsoft365",
@@ -947,16 +1024,24 @@ export const campaignPosts = [
    "CyberSecurity",
    "ITAdmin"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… assume it’s on? No? Okay. Asking for a friend.” Hex answers: “Connected. Onboarded. Monitored. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… assume it’s on? No? Okay. Asking for a friend."
+     },
+     {
+      "who": "hex",
+      "text": "Connected. Onboarded. Monitored. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "Business Premium already includes EDR, but devices still need onboarding. Hex switches it on in 60 seconds: Intune connected, devices onboarded, ASR in Audit first, Action center checked. Needs Business Premium."
+    "p": "Business Premium already includes EDR, but devices still need onboarding. Hex switches it on: Intune connected, devices onboarded, ASR in Audit first, Action center checked. Needs Business Premium."
    },
    {
-    "p": "The EDR you already own, switched on. Five steps in 60 seconds."
+    "p": "The EDR you already own, switched on."
    },
    {
     "h2": "What you need"
@@ -1014,7 +1099,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -1033,7 +1118,7 @@ export const campaignPosts = [
   "code": "G-12",
   "title": "Edge for Business downloads → OneDrive",
   "metaTitle": "Edge for Business downloads → OneDrive | Unified Hive",
-  "metaDescription": "Personal laptops, client files: where do work downloads go? Hex sends Edge for Business downloads to OneDrive in 60 seconds with an Intune app protection",
+  "metaDescription": "Personal laptops, client files: where do work downloads go? Hex sends Edge for Business downloads to OneDrive with an Intune app protection",
   "excerpt": "Buzz wants to save client files to the desktop; Hex builds a Windows app protection policy for Microsoft Edge that sends work downloads to OneDrive for Business — even on personal laptops — and tests it.",
   "keywords": [
    "Microsoft365",
@@ -1042,16 +1127,24 @@ export const campaignPosts = [
    "BYOD",
    "DataProtection"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… save it to the desktop? No? Okay. Deleting final2.” Hex answers: “Work files. Work storage. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… save it to the desktop? No? Okay. Deleting final2."
+     },
+     {
+      "who": "hex",
+      "text": "Work files. Work storage. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "Personal laptops, client files: where do work downloads go? Hex sends Edge for Business downloads to OneDrive in 60 seconds with an Intune app protection policy. Needs Intune Plan 1 (in Business Premium)."
+    "p": "Personal laptops, client files: where do work downloads go? Hex sends Edge for Business downloads to OneDrive with an Intune app protection policy. Needs Intune Plan 1 (in Business Premium)."
    },
    {
-    "p": "Work downloads to OneDrive, even on BYOD. Four steps in 60 seconds."
+    "p": "Work downloads to OneDrive, even on BYOD."
    },
    {
     "h2": "What you need"
@@ -1104,7 +1197,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026; the OneDrive for Business download destination is new in Intune service release 2611 (week of 16 November 2026). Not shown: the Receive data from → OneDrive for Business option (arrives with a Microsoft Edge update in Q1 2027) and Windows App support for Windows MAM (preview)."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026; the OneDrive for Business download destination is new in Intune service release 2611 (week of 16 November 2026)."
    }
   ],
   "related": [
@@ -1132,16 +1225,24 @@ export const campaignPosts = [
    "HelpDesk",
    "ITSupport"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… blame cosmic rays? No? Okay. Requesting diagnostics.” Hex answers: “Facts first. With consent. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… blame cosmic rays? No? Okay. Requesting diagnostics."
+     },
+     {
+      "who": "hex",
+      "text": "Facts first. With consent. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "‘It’s probably cosmic rays.’ Or check the facts. Hex enables Remote Help, starts a session and reads diagnostic data — only with the user’s consent — in 60 seconds. Needs a Remote Help licence (Intune add-on)."
+    "p": "‘It’s probably cosmic rays.’ Or check the facts. Hex enables Remote Help, starts a session and reads diagnostic data — only with the user’s consent —. Needs a Remote Help licence (Intune add-on)."
    },
    {
-    "p": "Facts first, with the user’s consent. Four steps in 60 seconds."
+    "p": "Facts first, with the user’s consent."
    },
    {
     "h2": "What you need"
@@ -1195,7 +1296,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — Remote Help is generally available as of 27 November 2026; Microsoft Learn notes that diagnostic data reports for attended Windows sessions are rolling out, so confirm the diagnostic data collection icon appears in the lab tenant before recording. Not shown: unattended control, elevation, macOS, Android and Azure Virtual Desktop sessions."
+    "a": "Yes. Remote Help is generally available as of 27 November 2026; Microsoft Learn notes that diagnostic data reports for attended Windows sessions are rolling out."
    }
   ],
   "related": [
@@ -1223,16 +1324,21 @@ export const campaignPosts = [
    "ESU",
    "ITAdmin"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just buy the $30 one? No? Okay. Volume Licensing it is.” Hex answers: “Buy time, not a strategy. Then plan the exit. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just buy the $30 one? No? Okay. Volume Licensing it is."
+     },
+     {
+      "who": "hex",
+      "text": "Buy time, not a strategy. Then plan the exit. Done. Properly."
+     }
+    ]
    },
    {
     "p": "Still on Windows 10? The $30 consumer ESU isn’t for work PCs. Business ESU: $61 per device for year 1, doubling yearly, 3 years max — and it’s cumulative. Hex activates it in 5 steps, then plans the exit."
-   },
-   {
-    "p": "Buy time, not a strategy. Five steps in 60 seconds."
    },
    {
     "h2": "What you need"
@@ -1285,7 +1391,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — commercial ESU for Windows 10 is generally available and in Year Two as of 27 November 2026. Not shown: consumer ESU enrolment, phone or VAMT proxy activation, deploying the key with Intune or other tools, and Windows 10 VMs in Windows 365 or Azure Virtual Desktop."
+    "a": "Yes. Commercial ESU for Windows 10 is generally available and in Year Two as of 27 November 2026."
    }
   ],
   "related": [
@@ -1313,16 +1419,24 @@ export const campaignPosts = [
    "Windows11",
    "PatchManagement"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… defer updates 365 days? For stability!” Hex answers: “Patch fast, patch safely. Deadline one, grace one. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… defer updates 365 days? For stability!"
+     },
+     {
+      "who": "hex",
+      "text": "Patch fast, patch safely. Deadline one, grace one. Done. Properly."
+     }
+    ]
    },
    {
     "p": "Patch fast, patch safely. Hex builds three Intune update rings for the three-day standard: quality deferral 0/1/2 days, deadline 1, grace 1, auto reboot before deadline, then checks compliance. Needs Intune Plan 1."
    },
    {
-    "p": "Build Windows Update rings in Intune that patch every device in about three days. Five steps in 60 seconds."
+    "p": "Build Windows Update rings in Intune that patch every device in about three days."
    },
    {
     "h2": "What you need"
@@ -1379,7 +1493,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 1 December 2026."
+    "a": "Yes. Every feature shown is generally available as of 1 December 2026."
    }
   ],
   "related": [
@@ -1398,7 +1512,7 @@ export const campaignPosts = [
   "code": "G-16",
   "title": "Teams Phone Auto Attendant",
   "metaTitle": "Teams Phone Auto Attendant | Unified Hive",
-  "metaDescription": "One menu that routes every call. Hex builds a Teams Phone auto attendant in 60 seconds: resource account, zero-cost licence, number, hours, menu",
+  "metaDescription": "One menu that routes every call. Hex builds a Teams Phone auto attendant: resource account, zero-cost licence, number, hours, menu",
   "excerpt": "Buzz wants to play jazz until someone picks up; Hex builds one Teams Phone auto attendant that routes every call — business hours, after hours and holidays — on a resource account with its own number.",
   "keywords": [
    "TeamsPhone",
@@ -1407,16 +1521,21 @@ export const campaignPosts = [
    "Microsoft365",
    "ITAdmin"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… play jazz until someone answers? No? I’ll save the solo for the office party.” Hex answers: “One menu. Every call routed. After hours goes to voicemail, holidays are covered. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… play jazz until someone answers? No? I’ll save the solo for the office party."
+     },
+     {
+      "who": "hex",
+      "text": "One menu. Every call routed. After hours goes to voicemail, holidays are covered. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "One menu that routes every call. Hex builds a Teams Phone auto attendant in 60 seconds: resource account, zero-cost licence, number, hours, menu, after-hours voicemail and holidays. Needs Teams Phone. Schedule a call: unifiedhive.com"
-   },
-   {
-    "p": "One menu that routes every call. Five steps in 60 seconds."
+    "p": "One menu that routes every call. Hex builds a Teams Phone auto attendant: resource account, zero-cost licence, number, hours, menu, after-hours voicemail and holidays. Needs Teams Phone."
    },
    {
     "h2": "What you need"
@@ -1470,7 +1589,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -1487,7 +1606,7 @@ export const campaignPosts = [
   "code": "G-17",
   "title": "Approval Flow in Power Automate",
   "metaTitle": "Approval Flow in Power Automate | Unified Hive",
-  "metaDescription": "Every request tracked, every answer on record. Hex builds a Power Automate approval flow in 60 seconds: SharePoint trigger, approval, condition, test and",
+  "metaDescription": "Every request tracked, every answer on record. Hex builds a Power Automate approval flow: SharePoint trigger, approval, condition, test and",
   "excerpt": "Buzz wants to approve purchases with a thumbs-up in the group chat; Hex builds one Power Automate approval flow that routes every request to the manager, records every answer and has a co-owner.",
   "keywords": [
    "PowerAutomate",
@@ -1496,16 +1615,21 @@ export const campaignPosts = [
    "SharePoint",
    "ITAdmin"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… approve purchases in the group chat? No? My thumbs-up was very sincere.” Hex answers: “One flow. Every request tracked, every answer on record, and a co-owner on the flow. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… approve purchases in the group chat? No? My thumbs-up was very sincere."
+     },
+     {
+      "who": "hex",
+      "text": "One flow. Every request tracked, every answer on record, and a co-owner on the flow. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "Every request tracked, every answer on record. Hex builds a Power Automate approval flow in 60 seconds: SharePoint trigger, approval, condition, test and a co-owner. Needs Microsoft 365 (standard connector)."
-   },
-   {
-    "p": "Every request tracked, every answer on record. Five steps in 60 seconds."
+    "p": "Every request tracked, every answer on record. Hex builds a Power Automate approval flow: SharePoint trigger, approval, condition, test and a co-owner. Needs Microsoft 365 (standard connector)."
    },
    {
     "h2": "What you need"
@@ -1559,7 +1683,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -1577,7 +1701,7 @@ export const campaignPosts = [
   "code": "G-18",
   "title": "Access Review for a Sensitive Group in Microsoft Entra",
   "metaTitle": "Access Review for a Sensitive Group in Microsoft Entra",
-  "metaDescription": "Who still needs access to Finance? Hex sets up a quarterly Microsoft Entra access review in 60 seconds: group owners review, results auto-apply, CSV",
+  "metaDescription": "Who still needs access to Finance? Hex sets up a quarterly Microsoft Entra access review: group owners review, results auto-apply, CSV",
   "excerpt": "Buzz wants to stamp ‘Keep forever’ on the Finance group; Hex sets up a quarterly access review in Microsoft Entra where the group owners decide who stays, the results apply themselves and the auditor gets a CSV.",
   "keywords": [
    "MicrosoftEntra",
@@ -1586,16 +1710,24 @@ export const campaignPosts = [
    "Microsoft365",
    "ITAdmin"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… leave everyone in Finance forever? No? They might come back!” Hex answers: “Owners decide every quarter, results apply themselves, and your auditor gets the CSV. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… leave everyone in Finance forever? No? They might come back!"
+     },
+     {
+      "who": "hex",
+      "text": "Owners decide every quarter, results apply themselves, and your auditor gets the CSV. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "Who still needs access to Finance? Hex sets up a quarterly Microsoft Entra access review in 60 seconds: group owners review, results auto-apply, CSV evidence for your auditor. Needs Entra ID P2 or Governance."
+    "p": "Who still needs access to Finance? Hex sets up a quarterly Microsoft Entra access review: group owners review, results auto-apply, CSV evidence for your auditor. Needs Entra ID P2 or Governance."
    },
    {
-    "p": "Who still needs access? Owners decide every quarter. Five steps in 60 seconds."
+    "p": "Who still needs access? Owners decide every quarter."
    },
    {
     "h2": "What you need"
@@ -1649,7 +1781,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -1669,7 +1801,7 @@ export const campaignPosts = [
   "title": "Find Unused Licences in Microsoft 365",
   "metaTitle": "Find Unused Licences in Microsoft 365 | Unified Hive",
   "metaDescription": "About to buy more Microsoft 365 licences? Hex finds the unused ones first: a 90-day usage report, leavers converted to shared mailboxes, licences",
-  "excerpt": "Buzz wants to buy fifteen more licences; Hex finds fifteen unused ones instead — a 90-day usage report, a leaver’s mailbox converted to shared, licences unassigned and joiners licensed by group, all in the Microsoft 365 ",
+  "excerpt": "Buzz wants to buy fifteen more licences; Hex finds fifteen unused ones instead — a 90-day usage report, a leaver’s mailbox converted to shared, licences unassigned and joiners licensed by group, all in the Microsoft 365",
   "keywords": [
    "Microsoft365",
    "LicenceOptimisation",
@@ -1677,16 +1809,24 @@ export const campaignPosts = [
    "ITAdmin",
    "CostSaving"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… buy fifteen more licences? No? But buying is so easy!” Hex answers: “Check ninety days of usage before you buy, convert leavers first, and let groups do the rest. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… buy fifteen more licences? No? But buying is so easy!"
+     },
+     {
+      "who": "hex",
+      "text": "Check ninety days of usage before you buy, convert leavers first, and let groups do the rest. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "About to buy more Microsoft 365 licences? Hex finds the unused ones first: a 90-day usage report, leavers converted to shared mailboxes, licences unassigned, joiners licensed by group. No extra licence needed. Get Your IT Roadmap: unifiedhive.com"
+    "p": "About to buy more Microsoft 365 licences? Hex finds the unused ones first: a 90-day usage report, leavers converted to shared mailboxes, licences unassigned, joiners licensed by group. No extra licence needed."
    },
    {
-    "p": "Stop paying for empty seats: find, reclaim and reuse Microsoft 365 licences. Five steps in 60 seconds."
+    "p": "Stop paying for empty seats: find, reclaim and reuse Microsoft 365 licences."
    },
    {
     "h2": "What you need"
@@ -1740,7 +1880,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -1767,16 +1907,24 @@ export const campaignPosts = [
    "EmailMigration",
    "ITAdmin"
   ],
-  "length": "60 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just… forward everyone’s Gmail instead? No? But forwarding is so easy!” Hex answers: “Policies off first, a pilot batch next, then the rest of the firm. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just… forward everyone’s Gmail instead? No? But forwarding is so easy!"
+     },
+     {
+      "who": "hex",
+      "text": "Policies off first, a pilot batch next, then the rest of the firm. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "Moving from Google Workspace? Hex starts an automated migration batch in the Exchange admin center: MRM and archive policies off, Gmail migration type, automated prerequisites, endpoint, CSV of pilot users. Schedule a call: unifiedhive.com"
+    "p": "Moving from Google Workspace? Hex starts an automated migration batch in the Exchange admin center: MRM and archive policies off, Gmail migration type, automated prerequisites, endpoint, CSV of pilot users."
    },
    {
-    "p": "Leave Google properly: an automated Gmail migration batch in the Exchange admin center. Five steps in 60 seconds."
+    "p": "Leave Google properly: an automated Gmail migration batch in the Exchange admin center."
    },
    {
     "h2": "What you need"
@@ -1829,7 +1977,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -1857,16 +2005,24 @@ export const campaignPosts = [
    "HexAndBuzzSetups",
    "ITSecurity"
   ],
-  "length": "9 min",
   "body": [
    {
-    "p": "Buzz asks: “So the safest switch is the one that only watches? I can live with that.” Hex answers: “Exclusions first. Report-only second. On last.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So the safest switch is the one that only watches? I can live with that."
+     },
+     {
+      "who": "hex",
+      "text": "Exclusions first. Report-only second. On last."
+     }
+    ]
    },
    {
-    "p": "Conditional Access from zero, the safe way: two break-glass accounts first, then six policies in order, each in Report-only for 7 days before it goes On. Needs Entra ID P1 (P2 for risk). New Hex & Buzz Setups episode, checklist included."
+    "p": "Conditional Access from zero, the safe way: two break-glass accounts first, then six policies in order, each in Report-only for 7 days before it goes On. Needs Entra ID P1 (P2 for risk)."
    },
    {
-    "p": "Seven parts in 9 min: two break-glass accounts, six Conditional Access policies in a safe order, a week in Report-only, then a planned switch-over."
+    "p": "Seven parts: two break-glass accounts, six Conditional Access policies in a safe order, a week in Report-only, then a planned switch-over."
    },
    {
     "h2": "What you need"
@@ -1894,13 +2050,22 @@ export const campaignPosts = [
     "ol": [
      "Create two cloud-only accounts. Go to Entra ID → Users → New user → Create new user. bg-admin-01 and bg-admin-02 on the onmicrosoft.com domain, not synchronised or federated; long random passwords sealed offline. Needs at least User Administrator. New user label.",
      "Assign Global Administrator. Go to Entra ID → Roles & admins → Global Administrator → Add assignments. Permanent, active assignment for both accounts. Needs Privileged Role Administrator.",
-     "Create the EmergencyAccess group. Go to Entra ID → Groups → All groups → New group. Security group, assigned membership, both accounts as members; every policy in this episode excludes it. New group label.",
+     "Create the EmergencyAccess group. Go to Entra ID → Groups → All groups → New group. Security group, assigned membership, both accounts as members; every policy in this guide excludes it. New group label.",
      "Register a passkey on a hardware key for each account. Go to Entra ID → Authentication methods → Policies → Passkey (FIDO2) → Enable and Target; then Security info → add a passkey. One FIDO2 security key per account, stored in different safes. Security info add-method label.",
      "Alert on every break-glass sign-in. Go to Azure portal → Alerts → + Create → Alert rule → Scope: Log Analytics workspace → Condition: Aggregated logs. Search query on both accounts’ object IDs; the action group emails; frequency. Needs Monitoring Contributor. Test once and record the date."
     ]
    },
    {
-    "p": "Buzz: ‘Two? Isn’t one spare enough?’ Hex: one can get lost or locked; the other gets you back in."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Two? Isn't one spare enough?"
+     },
+     {
+      "who": "hex",
+      "text": "One can get lost or locked. The other gets you back in."
+     }
+    ]
    },
    {
     "h3": "Part 2: MFA for all users"
@@ -1916,7 +2081,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "The shortcut gag: Buzz deletes the EmergencyAccess exclusion and reaches for On; Hex sighs, puts it back and saves in Report-only."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can I delete the EmergencyAccess exclusion and just switch it On?"
+     },
+     {
+      "who": "hex",
+      "text": "No. The exclusion stays, and we save in Report-only."
+     }
+    ]
    },
    {
     "h3": "Part 3: Block legacy authentication"
@@ -1932,7 +2106,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz wants to exempt the office scanner; Hex: ‘Fix the scanner, not the policy.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can we exempt the office scanner?"
+     },
+     {
+      "who": "hex",
+      "text": "Fix the scanner, not the policy."
+     }
+    ]
    },
    {
     "h3": "Part 4: Phishing-resistant MFA for admins"
@@ -1948,7 +2131,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks why admins need MFA again; Hex explains that codes and approvals can be phished and a passkey can’t be replayed on a look-alike page."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why do admins need MFA again?"
+     },
+     {
+      "who": "hex",
+      "text": "Codes and approvals can be phished. A passkey can't be replayed on a look-alike page."
+     }
+    ]
    },
    {
     "h3": "Part 5: Compliant device"
@@ -1963,7 +2155,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks about personal phones; Hex: separate policy with app protection, company laptops today."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What about personal phones?"
+     },
+     {
+      "who": "hex",
+      "text": "They get a separate policy with app protection. Today is company laptops."
+     }
+    ]
    },
    {
     "h3": "Part 6: Risk-based policies (P2)"
@@ -1978,7 +2179,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz hopes he decides what’s risky; Hex: Microsoft Entra ID Protection does."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So I decide what's risky?"
+     },
+     {
+      "who": "hex",
+      "text": "Microsoft Entra ID Protection does."
+     }
+    ]
    },
    {
     "h3": "Part 7: Naming & documentation"
@@ -1993,7 +2203,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz doubts anyone reads policy names; Hex: ‘Your auditor does. So will you, next year.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Does anyone read policy names?"
+     },
+     {
+      "who": "hex",
+      "text": "Your auditor does. So will you, next year."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -2028,7 +2247,15 @@ export const campaignPosts = [
     "h2": "Buzz's shortcut (don't do this)"
    },
    {
-    "p": "Buzz wants to cut a corner: “Everyone means everyone!” Harmless: nothing saves until Create, and Hex restores the exclusion first. Had it saved with On, a broken policy could have locked out every account, including the two meant to get you back in."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Everyone means everyone!"
+     }
+    ]
+   },
+   {
+    "p": "Harmless: nothing saves until Create, and Hex restores the exclusion first. Had it saved with On, a broken policy could have locked out every account, including the two meant to get you back in."
    },
    {
     "h2": "Sources"
@@ -2067,7 +2294,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -2087,7 +2314,7 @@ export const campaignPosts = [
   "title": "Intune From Zero: Enrol, Comply, Protect (6 Parts, Pilot First)",
   "metaTitle": "Intune From Zero: Enrol, Comply, Protect | Unified Hive",
   "metaDescription": "Intune from zero, the safe way: set the MDM authority, enrol a pilot group, require compliance with a 3-day grace period, add a security baseline and",
-  "excerpt": "Buzz wants to let every device in at once; Hex sets the MDM authority, keeps the default restrictions untouched, enrols a three-person pilot, then adds compliance, a security baseline and Defender — and only then widens ",
+  "excerpt": "Buzz wants to let every device in at once; Hex sets the MDM authority, keeps the default restrictions untouched, enrols a three-person pilot, then adds compliance, a security baseline and Defender — and only then widens",
   "keywords": [
    "MicrosoftIntune",
    "Intune",
@@ -2096,16 +2323,24 @@ export const campaignPosts = [
    "MicrosoftDefender",
    "HexAndBuzzSetups"
   ],
-  "length": "9 min",
   "body": [
    {
-    "p": "Buzz asks: “So the laptop has to earn its way in? Fair.” Hex answers: “Pilot first. Then widen.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So the laptop has to earn its way in? Fair."
+     },
+     {
+      "who": "hex",
+      "text": "Pilot first. Then widen."
+     }
+    ]
    },
    {
-    "p": "Intune from zero, the safe way: set the MDM authority, enrol a pilot group, require compliance with a 3-day grace period, add a security baseline and onboard Defender. Compliant device or no access. New Hex & Buzz Setups episode, checklist included. Schedule a call: unifiedhive.com"
+    "p": "Intune from zero, the safe way: set the MDM authority, enrol a pilot group, require compliance with a 3-day grace period, add a security baseline and onboard Defender. Compliant device or no access."
    },
    {
-    "p": "Six parts in 9 min: MDM authority, pilot-only enrolment restrictions, automatic Windows enrolment, compliance with a 3-day grace period, a security baseline and Defender onboarding."
+    "p": "Six parts: MDM authority, pilot-only enrolment restrictions, automatic Windows enrolment, compliance with a 3-day grace period, a security baseline and Defender onboarding."
    },
    {
     "h2": "What you need"
@@ -2115,7 +2350,7 @@ export const campaignPosts = [
      "Licence: Microsoft Intune Plan 1 for every user (included in Microsoft 365 Business Premium, E3 and E5); Microsoft Entra ID P1 for automatic enrolment and Conditional Access; Microsoft Defender for Business (Business Premium) or Defender for Endpoint Plan 2 (E5) for Part 6.",
      "Admin roles: Intune Administrator or Global Administrator in the Microsoft Intune admin center; Security Administrator in the Microsoft Defender portal for Advanced features.",
      "Identity baseline: S-01 finished first: Conditional Access in place, with the compliant-device policy kept in Report-only until the pilot laptops show Compliant.",
-     "Test laptops: Two Windows 11 Pro or Enterprise laptops that aren’t enrolled anywhere yet; serial numbers blurred on screen.",
+     "Test laptops: Two Windows 11 Pro or Enterprise laptops that aren’t enrolled anywhere yet.",
      "Support mailbox: A reply-to address for the noncompliance email.",
      "Change window: An agreed window for widening the scope and for any rollback."
     ]
@@ -2136,7 +2371,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks what happens if there’s no banner; Hex: then it’s already set, so confirm it on Tenant status rather than assume."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What if there's no banner?"
+     },
+     {
+      "who": "hex",
+      "text": "Then it's already set. Confirm it on Tenant status rather than assume."
+     }
+    ]
    },
    {
     "h3": "Part 2: Enrolment restrictions"
@@ -2152,7 +2396,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "The shortcut gag: Buzz raises the default (All users) device limit to 15; Hex sighs, selects Cancel and creates a pilot restriction of 5 instead."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "I'll raise the default device limit to 15 for all users."
+     },
+     {
+      "who": "hex",
+      "text": "Cancel that. We'll create a pilot restriction of 5 instead."
+     }
+    ]
    },
    {
     "h3": "Part 3: Windows enrolment"
@@ -2168,7 +2421,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz wants MDM user scope All to save a click; Hex: All means every user on day one, including people nobody has told yet."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Set MDM user scope to All. It saves a click!"
+     },
+     {
+      "who": "hex",
+      "text": "All means every user on day one, including people nobody has told yet."
+     }
+    ]
    },
    {
     "h3": "Part 4: Compliance"
@@ -2184,7 +2446,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz’s BitLocker is on but the laptop still fails; Hex: Device Health is measured at boot, so restart, then check again."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "BitLocker is on, but my laptop still fails."
+     },
+     {
+      "who": "hex",
+      "text": "Device Health is measured at boot. Restart, then check again."
+     }
+    ]
    },
    {
     "h3": "Part 5: Configuration baseline"
@@ -2200,7 +2471,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz balks at hundreds of baseline settings; Hex: read the ones you change, keep the defaults and let the pilot show what breaks."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Hundreds of baseline settings?"
+     },
+     {
+      "who": "hex",
+      "text": "Read the ones you change, keep the defaults and let the pilot show what breaks."
+     }
+    ]
    },
    {
     "h3": "Part 6: Defender onboarding"
@@ -2217,7 +2497,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz wants attack surface reduction on Block from day one; Hex: Audit shows what a rule would stop, so read that first."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Attack surface reduction on Block from day one?"
+     },
+     {
+      "who": "hex",
+      "text": "Audit shows what a rule would stop. Read that first."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -2253,7 +2542,15 @@ export const campaignPosts = [
     "h2": "Buzz's shortcut (don't do this)"
    },
    {
-    "p": "Buzz wants to cut a corner: “Everyone’s in!” Harmless: Hex selects Cancel before Save, so nothing changes. Had it saved, every user in the tenant could enrol up to 15 devices before the pilot had proved anything."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Everyone’s in!"
+     }
+    ]
+   },
+   {
+    "p": "Harmless: Hex selects Cancel before Save, so nothing changes. Had it saved, every user in the tenant could enrol up to 15 devices before the pilot had proved anything."
    },
    {
     "h2": "Sources"
@@ -2292,7 +2589,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026; security baseline versions labelled Preview are skipped on purpose."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026; security baseline versions labelled Preview are skipped on purpose."
    }
   ],
   "related": [
@@ -2321,16 +2618,24 @@ export const campaignPosts = [
    "DeviceManagement",
    "HexAndBuzzSetups"
   ],
-  "length": "9 min",
   "body": [
    {
-    "p": "Buzz asks: “So the laptop does the work? I like this laptop.” Hex answers: “Unbox, sign in, work. No imaging.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So the laptop does the work? I like this laptop."
+     },
+     {
+      "who": "hex",
+      "text": "Unbox, sign in, work. No imaging."
+     }
+    ]
    },
    {
-    "p": "New Windows laptops, no imaging: an assigned device group, one user-driven policy with its apps, an update ring and device association. Unbox, sign in, work. New Hex & Buzz Setups episode, checklist included. Schedule a call: unifiedhive.com"
+    "p": "New Windows laptops, no imaging: an assigned device group, one user-driven policy with its apps, an update ring and device association. Unbox, sign in, work."
    },
    {
-    "p": "Six parts in 9 min: an assigned device group owned by the Intune Provisioning Client, a user-driven device preparation policy, Enterprise App Management apps, security updates, device association and a first boot."
+    "p": "Six parts: an assigned device group owned by the Intune Provisioning Client, a user-driven device preparation policy, Enterprise App Management apps, security updates, device association and a first boot."
    },
    {
     "h2": "What you need"
@@ -2341,7 +2646,7 @@ export const campaignPosts = [
      "Admin roles: Intune Administrator or Global Administrator in the Microsoft Intune admin center; a custom Intune role with the device preparation permissions listed on Microsoft Learn also works.",
      "Microsoft Entra settings: Users may join devices to Microsoft Entra ID, at least the pilot users; MDM user scope includes UH-Intune-Pilot, as set in S-02, so the laptops enrol automatically.",
      "Windows version: Windows 11 24H2 or later, or 23H2 and 22H2 with KB5035942 or later; Pro, Pro Education, Pro for Workstations, Enterprise, Education or Enterprise LTSC.",
-     "Test laptop: A new or reset laptop with TPM 2.0 that isn’t registered for classic Autopilot; serial numbers blurred on screen.",
+     "Test laptop: A new or reset laptop with TPM 2.0 that isn’t registered for classic Autopilot.",
      "Change window: An agreed window for widening the user group and for any rollback."
     ]
    },
@@ -2361,7 +2666,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "The shortcut gag: Buzz tries to create the device group with Owners still empty; Hex sighs, adds the Intune Provisioning Client and matches the app ID before Create."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Create the device group. Owners can stay empty, right?"
+     },
+     {
+      "who": "hex",
+      "text": "No. Add the Intune Provisioning Client and match the app ID before Create."
+     }
+    ]
    },
    {
     "h3": "Part 2: Device preparation policy"
@@ -2378,7 +2692,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks what happens if a user sits in two policies; Hex: the highest-priority policy wins, so check the Priority column once you’ve saved."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What if a user sits in two policies?"
+     },
+     {
+      "who": "hex",
+      "text": "The highest-priority policy wins. Check the Priority column once you've saved."
+     }
+    ]
    },
    {
     "h3": "Part 3: Enterprise App Management apps"
@@ -2394,7 +2717,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks how many apps he can pick; Hex: up to 25 apps and 10 PowerShell scripts during setup, and the rest after the desktop."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "How many apps can I pick?"
+     },
+     {
+      "who": "hex",
+      "text": "Up to 25 apps and 10 PowerShell scripts during setup. The rest arrive after the desktop."
+     }
+    ]
    },
    {
     "h3": "Part 4: Security updates"
@@ -2410,7 +2742,24 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz fears new laptops start a month behind, then calls zero deferral brave; Hex: an update ring patches within days, and it’s a pilot."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Do new laptops start a month behind?"
+     },
+     {
+      "who": "hex",
+      "text": "Not for long. An update ring patches them within days."
+     },
+     {
+      "who": "buzz",
+      "text": "Zero deferral? Brave."
+     },
+     {
+      "who": "hex",
+      "text": "It's a pilot."
+     }
+    ]
    },
    {
     "h3": "Part 5: Device association"
@@ -2426,7 +2775,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz wants to associate his test virtual machine; Hex: physical devices with TPM 2.0 only, and removal happens on the device, not in Intune."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can I associate my test virtual machine?"
+     },
+     {
+      "who": "hex",
+      "text": "Physical devices with TPM 2.0 only. Removal happens on the device, not in Intune."
+     }
+    ]
    },
    {
     "h3": "Part 6: First boot"
@@ -2441,7 +2799,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz can’t believe there’s no technician in the room; Hex: none, because Ava’s sign-in starts setup."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "There's no technician in the room?"
+     },
+     {
+      "who": "hex",
+      "text": "None. The user's sign-in starts setup."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -2477,7 +2844,15 @@ export const campaignPosts = [
     "h2": "Buzz's shortcut (don't do this)"
    },
    {
-    "p": "Buzz wants to cut a corner: “Owners? Skip it! Create!” Harmless: nothing is created until Hex adds the owner. Without the Intune Provisioning Client as owner, Intune couldn’t add the laptops to the group during setup, so their apps and scripts would never arrive."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Owners? Skip it! Create!"
+     }
+    ]
+   },
+   {
+    "p": "Harmless: nothing is created until Hex adds the owner. Without the Intune Provisioning Client as owner, Intune couldn’t add the laptops to the group during setup, so their apps and scripts would never arrive."
    },
    {
     "h2": "Sources"
@@ -2516,7 +2891,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 30 November 2026. In-setup monthly security updates are announced but delayed, so Part 4 shows them on a card, not in a demo; Enterprise App Management auto-update (private preview) is left out on purpose."
+    "a": "Yes. Every feature shown is generally available as of 30 November 2026. In-setup monthly security updates are announced but delayed, so Part 4 shows them on a card, not in a demo; Enterprise App Management auto-update (private preview) is left out on purpose."
    }
   ],
   "related": [
@@ -2545,13 +2920,21 @@ export const campaignPosts = [
    "Purview",
    "HexAndBuzz"
   ],
-  "length": "10 min",
   "body": [
    {
-    "p": "Buzz asks: “Seven steps. I counted.” Hex answers: “Copilot respects existing permissions. Fix those first.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Seven steps. I counted."
+     },
+     {
+      "who": "hex",
+      "text": "Copilot respects existing permissions. Fix those first."
+     }
+    ]
    },
    {
-    "p": "Copilot respects existing permissions, so fix the oversharing first. Hex & Buzz run the Copilot Readiness Sprint: SharePoint reports, Restricted Content Discovery, labels, DLP for Copilot and Cowork, and a 25-person pilot. Free checklist at unifiedhive.com. Schedule a call."
+    "p": "Copilot respects existing permissions, so fix the oversharing first. Hex & Buzz run the Copilot Readiness Sprint: SharePoint reports, Restricted Content Discovery, labels, DLP for Copilot and Cowork, and a 25-person pilot."
    },
    {
     "p": "Find the oversharing. Fence it. Pilot Copilot in seven parts."
@@ -2585,7 +2968,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Why are the site names scrambled?’ Hex: concealed names in reports, cleared once by a Global Administrator."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why are the site names scrambled?"
+     },
+     {
+      "who": "hex",
+      "text": "Names in reports are concealed. A Global Administrator clears that once."
+     }
+    ]
    },
    {
     "h3": "Part 2: Restricted Content Discovery"
@@ -2600,7 +2992,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘So people lose access?’ Hex: no; members still open files directly."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So people lose access?"
+     },
+     {
+      "who": "hex",
+      "text": "No. Members still open files directly."
+     }
+    ]
    },
    {
     "h3": "Part 3: Labels"
@@ -2615,7 +3016,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Why only four?’ Hex: people pick fast from four."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why only four?"
+     },
+     {
+      "who": "hex",
+      "text": "People pick fast from four."
+     }
+    ]
    },
    {
     "h3": "Part 4: Auto-labelling"
@@ -2630,7 +3040,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Simulation? I want the real thing.’ Hex: simulation shows mistakes before any file changes."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Simulation? I want the real thing."
+     },
+     {
+      "who": "hex",
+      "text": "Simulation shows mistakes before any file changes."
+     }
+    ]
    },
    {
     "h3": "Part 5: DLP for Copilot & Cowork"
@@ -2645,7 +3064,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Cowork just went GA at Ignite. Is it covered?’ Hex: yes; the location covers Copilot Home, with Chat and Cowork."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Cowork just went GA at Ignite. Is it covered?"
+     },
+     {
+      "who": "hex",
+      "text": "Yes. The location covers Copilot Home, with Chat and Cowork."
+     }
+    ]
    },
    {
     "h3": "Part 6: Pilot cohort"
@@ -2660,7 +3088,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Why twenty-five and not everyone?’ Hex: real feedback you can act on in a month."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why twenty-five and not everyone?"
+     },
+     {
+      "who": "hex",
+      "text": "You get real feedback you can act on in a month."
+     }
+    ]
    },
    {
     "h3": "Part 7: Adoption dashboard"
@@ -2675,7 +3112,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘One good week means it worked?’ Hex: only if it lasts."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "One good week means it worked?"
+     },
+     {
+      "who": "hex",
+      "text": "Only if it lasts."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -2711,13 +3157,21 @@ export const campaignPosts = [
     "h2": "Buzz's shortcut (don't do this)"
    },
    {
-    "p": "Buzz wants to cut a corner: “Assign to all users” Every overshared site becomes a Copilot answer; the fictional salary file shows up for anyone who asks."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Just assign it to all users!"
+     }
+    ]
+   },
+   {
+    "p": "Every overshared site becomes a Copilot answer; the fictional salary file shows up for anyone who asks."
    },
    {
     "h2": "Preview features"
    },
    {
-    "p": "Preview as of 27 November 2026 per Microsoft Learn: the DLP for Copilot rule for prompts containing sensitive information types, shown at 5:20–5:50 and labelled ‘(preview)’ on screen; ‘Block external email from being processed (preview)’ and administrative unit support, mentioned in producer notes only and not shown. Everything else shown is generally available, including Copilot Home with Chat and Cowork (general availability announced at Microsoft Ignite, 17 November 2026). Preview features can change before general availability, so check the current status before you rely on them."
+    "p": "The DLP for Copilot rule for prompts containing sensitive information types was in preview on 27 November 2026. The other features in this guide were generally available, including Copilot Home with Chat and Cowork. Preview features can change, so check the current status before you rely on them."
    },
    {
     "h2": "Sources"
@@ -2747,7 +3201,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "Preview as of 27 November 2026 per Microsoft Learn: the DLP for Copilot rule for prompts containing sensitive information types, shown at 5:20–5:50 and labelled ‘(preview)’ on screen; ‘Block external email from being processed (preview)’ and administrative unit support, mentioned in producer notes only and not shown. Everything else shown is generally available, including Copilot Home with Chat and Cowork (general availability announced at Microsoft Ignite, 17 November 2026)."
+    "a": "Not all of it. The DLP for Copilot rule for prompts containing sensitive information types was in preview on 27 November 2026. The other features in this guide were generally available, including Copilot Home with Chat and Cowork."
    }
   ],
   "related": [
@@ -2767,7 +3221,7 @@ export const campaignPosts = [
   "title": "Sensitivity Labels & Auto-Labelling at Scale",
   "metaTitle": "Sensitivity Labels & Auto-Labelling at Scale | Unified Hive",
   "metaDescription": "If everything is secret, nothing is. Hex & Buzz build four sensitivity labels, encrypt the top one, publish to a pilot, simulate auto-labelling before",
-  "excerpt": "Buzz wants to stamp every file Highly Confidential; Hex builds four clear labels, encrypts only the top one, publishes to a pilot, simulates auto-labelling before turning it on, and sets a default label on a lab library ",
+  "excerpt": "Buzz wants to stamp every file Highly Confidential; Hex builds four clear labels, encrypts only the top one, publishes to a pilot, simulates auto-labelling before turning it on, and sets a default label on a lab library",
   "keywords": [
    "Microsoft365",
    "Purview",
@@ -2775,13 +3229,21 @@ export const campaignPosts = [
    "InformationProtection",
    "HexAndBuzz"
   ],
-  "length": "9 min 40 s",
   "body": [
    {
-    "p": "Buzz asks: “So simulation is the rehearsal!” Hex answers: “Simulate first, then turn on. If everything is secret, nothing is.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So simulation is the rehearsal!"
+     },
+     {
+      "who": "hex",
+      "text": "Simulate first, then turn on. If everything is secret, nothing is."
+     }
+    ]
    },
    {
-    "p": "If everything is secret, nothing is. Hex & Buzz build four sensitivity labels, encrypt the top one, publish to a pilot, simulate auto-labelling before turning it on and test a default library label (preview). Free checklist at unifiedhive.com."
+    "p": "If everything is secret, nothing is. Hex & Buzz build four sensitivity labels, encrypt the top one, publish to a pilot, simulate auto-labelling before turning it on and test a default library label (preview)."
    },
    {
     "p": "Four labels, simulated first, applied at scale."
@@ -2814,7 +3276,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘What about sublabels?’ Hex: add them later, if users ask. Fewer choices, better labels."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What about sublabels?"
+     },
+     {
+      "who": "hex",
+      "text": "Add them later, if users ask. Fewer choices, better labels."
+     }
+    ]
    },
    {
     "h3": "Part 2: Label settings"
@@ -2830,7 +3301,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘No glitter watermark?’ Hex: a footer shows on every page, even when someone prints the file."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "No glitter watermark?"
+     },
+     {
+      "who": "hex",
+      "text": "A footer shows on every page, even when someone prints the file."
+     }
+    ]
    },
    {
     "h3": "Part 3: Encryption"
@@ -2846,7 +3326,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Why not encrypt everything?’ Hex: encryption travels with the file; lock out the wrong people and work stops."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why not encrypt everything?"
+     },
+     {
+      "who": "hex",
+      "text": "Encryption travels with the file. Lock out the wrong people and work stops."
+     }
+    ]
    },
    {
     "h3": "Part 4: Label policy"
@@ -2862,7 +3351,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Pilot first. Like simulation, but for humans.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Pilot first. Like simulation, but for humans."
+     },
+     {
+      "who": "hex",
+      "text": "Exactly."
+     }
+    ]
    },
    {
     "h3": "Part 5: Auto-labelling (simulation → on)"
@@ -2878,7 +3376,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘The button’s greyed out.’ Hex: Turn on policy needs Compliance Administrator or Compliance Data Administrator."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "The button's greyed out."
+     },
+     {
+      "who": "hex",
+      "text": "Turn on policy needs Compliance Administrator or Compliance Data Administrator."
+     }
+    ]
    },
    {
     "h3": "Part 6: Default library labels (preview)"
@@ -2894,7 +3401,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Preview. Lab site only?’ Hex: lab site only, until it’s generally available."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "It's in preview. Test site only?"
+     },
+     {
+      "who": "hex",
+      "text": "Test site only, until it's generally available."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -2928,7 +3444,7 @@ export const campaignPosts = [
     "h2": "Preview features"
    },
    {
-    "p": "Preview as of 27 November 2026 per Microsoft Learn: default sensitivity labels for SharePoint document libraries, shown at 6:10–6:35 and 6:35–7:00 with ‘Default library labels (preview)’ on the part card and captions; the VO says ‘in preview’, and the promise at 0:03–0:15 flags it too. Everything else shown is generally available. Preview features can change before general availability, so check the current status before you rely on them."
+    "p": "Default sensitivity labels for SharePoint document libraries were in preview on 27 November 2026. The other features in this guide were generally available. Preview features can change, so check the current status before you rely on them."
    },
    {
     "h2": "Sources"
@@ -2957,7 +3473,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "Preview as of 27 November 2026 per Microsoft Learn: default sensitivity labels for SharePoint document libraries, shown at 6:10–6:35 and 6:35–7:00 with ‘Default library labels (preview)’ on the part card and captions; the VO says ‘in preview’, and the promise at 0:03–0:15 flags it too. Everything else shown is generally available."
+    "a": "Not all of it. Default sensitivity labels for SharePoint document libraries were in preview on 27 November 2026. The other features in this guide were generally available."
    }
   ],
   "related": [
@@ -2985,16 +3501,21 @@ export const campaignPosts = [
    "DLP",
    "HexAndBuzz"
   ],
-  "length": "9 min 40 s",
   "body": [
    {
-    "p": "Buzz asks: “So the tips are the warm-up!” Hex answers: “Block the leak, not the invoice. Tips first, block after two weeks.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So the tips are the warm-up!"
+     },
+     {
+      "who": "hex",
+      "text": "Block the leak, not the invoice. Tips first, block after two weeks."
+     }
+    ]
    },
    {
-    "p": "Block the leak, not the invoice. Hex & Buzz build a Purview DLP starter pack for email and Teams: three info types, policy tips first, block after two weeks, incident reports and tuning. Free checklist at unifiedhive.com."
-   },
-   {
-    "p": "Tips first, block after two weeks."
+    "p": "Block the leak, not the invoice. Hex & Buzz build a Purview DLP starter pack for email and Teams: three info types, policy tips first, block after two weeks, incident reports and tuning."
    },
    {
     "h2": "What you need"
@@ -3024,7 +3545,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Can we use all of them?’ Hex: start with three you can name."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can we use all of them?"
+     },
+     {
+      "who": "hex",
+      "text": "Start with three you can name."
+     }
+    ]
    },
    {
     "h3": "Part 2: Policies"
@@ -3040,7 +3570,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Why not the whole company?’ Hex: because the pilot finds the surprises."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why not the whole company?"
+     },
+     {
+      "who": "hex",
+      "text": "Because the pilot finds the surprises."
+     }
+    ]
    },
    {
     "h3": "Part 3: Policy tips"
@@ -3056,7 +3595,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Not Error 403, then?’ Hex: no, a plain sentence with a next step."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Not Error 403, then?"
+     },
+     {
+      "who": "hex",
+      "text": "No. A plain sentence with a next step."
+     }
+    ]
    },
    {
     "h3": "Part 4: Block after 2 weeks"
@@ -3072,7 +3620,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Two whole weeks? I’ve got blocking fingers.’ Hex: two weeks of tips saves a pile of tickets."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Two whole weeks? I've got blocking fingers."
+     },
+     {
+      "who": "hex",
+      "text": "Two weeks of tips saves a pile of tickets."
+     }
+    ]
    },
    {
     "h3": "Part 5: Incident reports"
@@ -3088,7 +3645,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘Who reads them?’ Hex: name an owner. Alerts nobody reads protect nobody."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Who reads them?"
+     },
+     {
+      "who": "hex",
+      "text": "Name an owner. Alerts nobody reads protect nobody."
+     }
+    ]
    },
    {
     "h3": "Part 6: Tuning"
@@ -3104,7 +3670,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "‘So it stops crying wolf.’ Hex: fewer false alarms, more trust in the real ones."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So it stops crying wolf."
+     },
+     {
+      "who": "hex",
+      "text": "Fewer false alarms, more trust in the real ones."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -3162,7 +3737,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None: everything shown is generally available as of 27 November 2026 per Microsoft Learn; the Alert Triage Agent and Security Copilot summaries (preview) are deliberately not shown."
+    "a": "Yes. Everything shown is generally available as of 27 November 2026 per Microsoft Learn; the Alert Triage Agent and Security Copilot summaries (preview) are deliberately not shown."
    }
   ],
   "related": [
@@ -3181,7 +3756,7 @@ export const campaignPosts = [
   "code": "S-07",
   "title": "Defender for Business: SOC-in-a-Box — Full Setup in 6 Parts",
   "metaTitle": "Defender for Business: SOC-in-a-Box | Unified Hive",
-  "metaDescription": "If you have Microsoft 365 Business Premium, you already own Defender for Business. Our new Hex & Buzz Setup switches it on in six tested parts, from",
+  "metaDescription": "If you have Microsoft 365 Business Premium, you already own Defender for Business. This Hex and Buzz guide switches it on in six tested parts, from",
   "excerpt": "Buzz is about to hire a security team; Hex unpacks the one already inside Business Premium and switches it on in six tested parts.",
   "keywords": [
    "DefenderForBusiness",
@@ -3191,16 +3766,24 @@ export const campaignPosts = [
    "ITAdmin",
    "ZeroTrust"
   ],
-  "length": "9 min 45 s",
   "body": [
    {
-    "p": "Buzz asks: “We already own a SOC? I was about to hire a whole security team!” Hex answers: “Audit first, Buzz. Then block.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "We already own a SOC? I was about to hire a whole security team!"
+     },
+     {
+      "who": "hex",
+      "text": "Audit first, Buzz. Then block."
+     }
+    ]
    },
    {
-    "p": "If you have Microsoft 365 Business Premium, you already own Defender for Business. Our new Hex & Buzz Setup switches it on in six tested parts, from onboarding to AI-agent discovery."
+    "p": "If you have Microsoft 365 Business Premium, you already own Defender for Business. This Hex and Buzz guide switches it on in six tested parts, from onboarding to AI-agent discovery."
    },
    {
-    "p": "Switch on the security operations centre already inside Business Premium — six parts, 9 min 45 s, tested end to end."
+    "p": "Switch on the security operations centre already inside Business Premium — six parts."
    },
    {
     "h2": "What you need"
@@ -3231,7 +3814,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks if five out of five earns him a badge; Hex: ‘You get a baseline.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Five out of five! Do I get a badge?"
+     },
+     {
+      "who": "hex",
+      "text": "You get a baseline."
+     }
+    ]
    },
    {
     "h3": "Part 2: ASR (audit → block)"
@@ -3247,7 +3839,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "The one shortcut gag: Buzz slaps every rule to Block on day one and the demo invoice macro stops; Hex sighs: ‘Audit first, Buzz. Then block.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Every rule to Block, day one! Wait, the invoice macro stopped."
+     },
+     {
+      "who": "hex",
+      "text": "Audit first, Buzz. Then block."
+     }
+    ]
    },
    {
     "h3": "Part 3: Attack disruption"
@@ -3262,7 +3863,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘It acts on its own? That’s brave.’; Hex: it acts only on high-confidence signals, and you can release containment yourself."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "It acts on its own? That's brave."
+     },
+     {
+      "who": "hex",
+      "text": "Only on high-confidence signals, and you can release containment yourself."
+     }
+    ]
    },
    {
     "h3": "Part 4: Vulnerability management"
@@ -3278,7 +3888,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘Start at the top?’; Hex: one update can close several weaknesses across the fleet."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Start at the top?"
+     },
+     {
+      "who": "hex",
+      "text": "Yes. One update can close several weaknesses across the fleet."
+     }
+    ]
    },
    {
     "h3": "Part 5: Mobile threat defence"
@@ -3293,7 +3912,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘Will it read my messages? They’re mostly bee memes.’; Hex: no, it checks apps, networks and phishing links, and you set the privacy controls."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Will it read my messages? They're mostly bee memes."
+     },
+     {
+      "who": "hex",
+      "text": "No. It checks apps, networks and phishing links, and you set the privacy controls."
+     }
+    ]
    },
    {
     "h3": "Part 6: AI-agent discovery"
@@ -3308,7 +3936,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘Wait, we have agents? Who invited them?’; Hex: the inventory shows which agents run, and on which devices."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Wait, we have agents? Who invited them?"
+     },
+     {
+      "who": "hex",
+      "text": "The inventory shows which agents run, and on which devices."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -3374,7 +4011,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026. AI-agent discovery reached general availability in Defender for Endpoint in October 2026; confirm it appears in Defender for Business before recording."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026. AI-agent discovery reached general availability in Defender for Endpoint in October 2026."
    }
   ],
   "related": [
@@ -3393,7 +4030,7 @@ export const campaignPosts = [
   "code": "S-08",
   "title": "Governing Local AI Agents — Full Setup in 5 Parts",
   "metaTitle": "Governing Local AI Agents | Unified Hive",
-  "metaDescription": "Your laptops may already run AI agents nobody approved. Our new Hex & Buzz Setup finds them with Defender, contains them with baselines and governs them",
+  "metaDescription": "Your laptops may already run AI agents nobody approved. This Hex and Buzz guide finds them with Defender, contains them with baselines and governs them",
   "excerpt": "Buzz wants to block every AI agent on the fleet; Hex finds them, contains them and governs them in five tested parts, and gives people an approved path.",
   "keywords": [
    "ShadowAI",
@@ -3403,16 +4040,24 @@ export const campaignPosts = [
    "HexAndBuzzSetups",
    "ITAdmin"
   ],
-  "length": "7 min 45 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just block every AI agent?” Hex answers: “Because the policy matches identifiers, not names.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can't we just block every AI agent?"
+     },
+     {
+      "who": "hex",
+      "text": "Find them first. And the policy matches identifiers, not names."
+     }
+    ]
    },
    {
-    "p": "Your laptops may already run AI agents nobody approved. Our new Hex & Buzz Setup finds them with Defender, contains them with baselines and governs them with Intune and Conditional Access."
+    "p": "Your laptops may already run AI agents nobody approved. This Hex and Buzz guide finds them with Defender, contains them with baselines and governs them with Intune and Conditional Access."
    },
    {
-    "p": "Find, contain and govern the AI agents on your work laptops — five parts, 7 min 45 s, tested end to end."
+    "p": "Find, contain and govern the AI agents on your work laptops — five parts."
    },
    {
     "h2": "What you need"
@@ -3441,7 +4086,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘Wait. Who installed all these?’; Hex: ‘Discovery first. You can’t fence what you haven’t found.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Wait. Who installed all these?"
+     },
+     {
+      "who": "hex",
+      "text": "Discovery first. You can't fence what you haven't found."
+     }
+    ]
    },
    {
     "h3": "Part 2: MXC baseline"
@@ -3456,7 +4110,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘So the agent works in a box?’, then ‘Won’t that break our developers?’; Hex: ‘It can. That’s why it goes to the pilot first.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So the agent works in a box? Won't that break our developers?"
+     },
+     {
+      "who": "hex",
+      "text": "It can. That's why it goes to the pilot first."
+     }
+    ]
    },
    {
     "h3": "Part 3: Intune Software Compliance Policy"
@@ -3472,7 +4135,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "The one shortcut gag: Buzz types the app’s display name and the device stays compliant; Hex sighs: identifiers, not names."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "I typed the app's display name, but the device stays compliant."
+     },
+     {
+      "who": "hex",
+      "text": "Identifiers, not names."
+     }
+    ]
    },
    {
     "h3": "Part 4: Conditional Access"
@@ -3487,7 +4159,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘Why exclude the break-glass accounts?’; Hex: ‘So one bad policy can’t lock every admin out.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why exclude the break-glass accounts?"
+     },
+     {
+      "who": "hex",
+      "text": "So one bad policy can't lock every admin out."
+     }
+    ]
    },
    {
     "h3": "Part 5: Sanctioned-tool list"
@@ -3503,7 +4184,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz: ‘So it’s not just no. It’s no, use this instead.’; Hex: ‘That’s the whole idea.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So it's not just no. It's no, use this instead."
+     },
+     {
+      "who": "hex",
+      "text": "That's the whole idea."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -3535,7 +4225,7 @@ export const campaignPosts = [
     "h2": "Preview features"
    },
    {
-    "p": "Software Compliance Policy (Windows) — public preview since 17 November 2026, labelled ‘(preview)’ on screen; Local AI Agent Baseline - OpenClaw (Preview), Version 1; WSL discovery (preview) and AI agent runtime protection (preview) in Defender for Endpoint; Microsoft Purview DLP for Microsoft 365 Copilot and Cowork prompt blocking (preview, rolling out) and admin units (preview). Intune in development, not shown as available: ‘Mark Windows devices noncompliant when prohibited AI agents are discovered’. Local agent risk levels need Microsoft 365 E7 or Microsoft Agent 365. Microsoft Execution Containers (MXC) are generally available per the companion Blog08, with no Microsoft Learn page yet. Preview features can change before general availability, so check the current status before you rely on them."
+    "p": "Several features here were in preview on 27 November 2026: Software Compliance Policy for Windows, the Local AI Agent Baseline for OpenClaw, WSL discovery and AI agent runtime protection in Defender for Endpoint, and Purview DLP prompt blocking for Copilot and Cowork. Local agent risk levels need Microsoft 365 E7 or Microsoft Agent 365. Preview features can change, so check the current status before you rely on them."
    },
    {
     "h2": "Sources"
@@ -3574,7 +4264,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "Software Compliance Policy (Windows) — public preview since 17 November 2026, labelled ‘(preview)’ on screen; Local AI Agent Baseline - OpenClaw (Preview), Version 1; WSL discovery (preview) and AI agent runtime protection (preview) in Defender for Endpoint; Microsoft Purview DLP for Microsoft 365 Copilot and Cowork prompt blocking (preview, rolling out) and admin units (preview). Intune in development, not shown as available: ‘Mark Windows devices noncompliant when prohibited AI agents are discovered’. Local agent risk levels need Microsoft 365 E7 or Microsoft Agent 365. Microsoft Execution Containers (MXC) are generally available per the companion Blog08, with no Microsoft Learn page yet."
+    "a": "Not all of it. Several features here were in preview on 27 November 2026: Software Compliance Policy for Windows, the Local AI Agent Baseline for OpenClaw, WSL discovery and AI agent runtime protection in Defender for Endpoint, and Purview DLP prompt blocking for Copilot and Cowork. Local agent risk levels need Microsoft 365 E7 or Microsoft Agent 365."
    }
   ],
   "related": [
@@ -3593,7 +4283,7 @@ export const campaignPosts = [
   "code": "S-09",
   "title": "Google Workspace to Microsoft 365 Migration: Mail, Drive, DNS and Cutover",
   "metaTitle": "Google Workspace to Microsoft 365 Migration: Mail, Drive",
-  "metaDescription": "Leaving Google Workspace? Move mail first, MX last. In S-09, Hex and Buzz run a full migration in a lab tenant: identities, Gmail batches, Drive, DNS",
+  "metaDescription": "Leaving Google Workspace? Move mail first, MX last. Hex and Buzz run a full migration in a lab tenant: identities, Gmail batches, Drive, DNS",
   "excerpt": "Buzz switches the production MX while the pilot batch is still syncing; Hex restores the old record, lets every batch complete and runs the cutover in ten tested parts, with a rollback plan ready.",
   "keywords": [
    "Microsoft365",
@@ -3605,10 +4295,18 @@ export const campaignPosts = [
    "SharePoint",
    "HexAndBuzzSetups"
   ],
-  "length": "11 min 10 s",
   "body": [
    {
-    "p": "Buzz asks: “Mail’s syncing. Flip MX now!” Hex answers: “Every batch complete. Then MX.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Mail’s syncing. Flip MX now!"
+     },
+     {
+      "who": "hex",
+      "text": "Every batch complete. Then MX."
+     }
+    ]
    },
    {
     "h2": "What you need"
@@ -3640,7 +4338,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks why two subdomains and not one; Hex shows that gsuite keeps unmigrated users’ mail landing in Google."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why two subdomains and not one?"
+     },
+     {
+      "who": "hex",
+      "text": "The gsuite one keeps mail for unmigrated users landing in Google."
+     }
+    ]
    },
    {
     "h3": "Part 2: Identities"
@@ -3656,7 +4363,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz wants licensed mailboxes straight away; Hex keeps mail users so each one converts during the migration."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can we have licensed mailboxes straight away?"
+     },
+     {
+      "who": "hex",
+      "text": "Keep them as mail users, so each one converts during the migration."
+     }
+    ]
    },
    {
     "h3": "Part 3: Disable Google MRM"
@@ -3672,7 +4388,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz panics at ‘missing’ mail from the CEO; Hex shows the archive policy moved it, and pausing MRM keeps it in view."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Mail from the CEO is missing!"
+     },
+     {
+      "who": "hex",
+      "text": "The archive policy moved it. Pausing MRM keeps it in view."
+     }
+    ]
    },
    {
     "h3": "Part 4: Automated batch"
@@ -3689,7 +4414,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks what the Google side needs and whether everything comes across; Hex lists the two roles and shows the ‘doesn’t migrate’ card."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What does the Google side need? Does everything come across?"
+     },
+     {
+      "who": "hex",
+      "text": "Two roles. And no, some items don't migrate, so check that list first."
+     }
+    ]
    },
    {
     "h3": "Part 5: Drive"
@@ -3705,7 +4439,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz worries the Google Docs won’t open on Monday; Hex shows they arrive as Word, Excel and PowerPoint files."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Will the Google Docs open on Monday?"
+     },
+     {
+      "who": "hex",
+      "text": "Yes. They arrive as Word, Excel and PowerPoint files."
+     }
+    ]
    },
    {
     "h3": "Part 6: Migration Manager"
@@ -3722,7 +4465,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz promises to stay focused for the ten-minute idle timer (‘Prove it.’), then flips the production MX while the pilot is still syncing; Hex restores it from the record sheet."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "The pilot's still syncing. I'll flip the production MX now."
+     },
+     {
+      "who": "hex",
+      "text": "Put it back from the record sheet. MX waits until every batch is complete."
+     }
+    ]
    },
    {
     "h3": "Part 7: MX/SPF/DKIM/DMARC"
@@ -3739,7 +4491,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz adds a second SPF record and wants DMARC straight at reject; Hex merges SPF into one record and starts DMARC at p=none."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "I added a second SPF record. DMARC straight to reject?"
+     },
+     {
+      "who": "hex",
+      "text": "Merge SPF into one record, and start DMARC at p=none."
+     }
+    ]
    },
    {
     "h3": "Part 8: Cutover"
@@ -3756,7 +4517,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz brings snacks for Friday at six, then asks ‘Now can I press Save?’; Hex says yes, only now."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Friday at six, and I brought snacks. Now can I press Save?"
+     },
+     {
+      "who": "hex",
+      "text": "Yes. Only now."
+     }
+    ]
    },
    {
     "h3": "Part 9: Rollback plan"
@@ -3771,7 +4541,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks what happens to mail already in Outlook; Hex shows the reverse delta moving it back."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What happens to mail already in Outlook if we roll back?"
+     },
+     {
+      "who": "hex",
+      "text": "The reverse delta moves it back."
+     }
+    ]
    },
    {
     "h3": "Part 10: Hypercare"
@@ -3788,7 +4567,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks about rooms and event colours, and when DMARC reaches reject; Hex points at the ladder and the sign-off card."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What about rooms and event colours? And when does DMARC reach reject?"
+     },
+     {
+      "who": "hex",
+      "text": "Climb one step at a time, and check each item before sign-off."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -3857,7 +4645,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -3885,16 +4673,24 @@ export const campaignPosts = [
    "SysAdmin",
    "HexAndBuzzSetups"
   ],
-  "length": "7 min 40 s",
   "body": [
    {
-    "p": "Buzz asks: “Red error? Where’s Next? Oh. There is no Next.” Hex answers: “One server at a time. Prove it. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Red error? Where’s Next? Oh. There is no Next."
+     },
+     {
+      "who": "hex",
+      "text": "One server at a time. Prove it. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "Exchange 2019 left support in October 2025. Staying on premises? Exchange SE installs in place from CU14 or CU15. Hex and Buzz cover prerequisites, backup, the upgrade, verification and the hybrid branch. Schedule a call at unifiedhive.com and get the checklist."
+    "p": "Exchange 2019 left support in October 2025. Staying on premises? Exchange SE installs in place from CU14 or CU15. Hex and Buzz cover prerequisites, backup, the upgrade, verification and the hybrid branch."
    },
    {
-    "p": "Five parts in 7 min 40 s: CU14/CU15 check, backup, in-place SE upgrade, verification and the hybrid branch."
+    "p": "Five parts: CU14/CU15 check, backup, in-place SE upgrade, verification and the hybrid branch."
    },
    {
     "h2": "What you need"
@@ -3926,7 +4722,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks whether only the mailbox server needs checking; Hex: every server is upgraded, so every server must be on CU14 or CU15."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Do we only check the mailbox server?"
+     },
+     {
+      "who": "hex",
+      "text": "Every server is upgraded, so every server must be on CU14 or CU15."
+     }
+    ]
    },
    {
     "h3": "Part 2: Backup"
@@ -3941,7 +4746,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks whether to back up mailboxes or servers; Hex: both — databases for mail, exports for settings."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Do we back up mailboxes or servers?"
+     },
+     {
+      "who": "hex",
+      "text": "Both. Databases for mail, exports for settings."
+     }
+    ]
    },
    {
     "h3": "Part 3: SE upgrade"
@@ -3957,7 +4771,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "The gag: Buzz hunts for Next to skip a Readiness Checks error; there is no Next. Restart, run setup again, then Install."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "There's an error in Readiness Checks. Where's Next?"
+     },
+     {
+      "who": "hex",
+      "text": "There is no Next. Restart, run setup again, then Install."
+     }
+    ]
    },
    {
     "h3": "Part 4: Verification"
@@ -3972,7 +4795,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks what an Inactive state means; Hex: maintenance mode is still on — set it back to Active."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What does an Inactive state mean?"
+     },
+     {
+      "who": "hex",
+      "text": "Maintenance mode is still on. Set it back to Active."
+     }
+    ]
    },
    {
     "h3": "Part 5: Branch: hybrid to Microsoft 365 & the last-server rule"
@@ -3988,7 +4820,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz prefers minimal hybrid because it sounds easier; Hex explains what full hybrid adds."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Minimal hybrid sounds easier."
+     },
+     {
+      "who": "hex",
+      "text": "It is, but check what full hybrid adds before you choose."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -4055,7 +4896,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -4082,16 +4923,24 @@ export const campaignPosts = [
    "ITAdmin",
    "HexAndBuzzSetups"
   ],
-  "length": "11 min 40 s",
   "body": [
    {
-    "p": "Buzz asks: “Port’s booked! I’ll cancel the old contract now.” Hex answers: “Emergency address before every number.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Port’s booked! I’ll cancel the old contract now."
+     },
+     {
+      "who": "hex",
+      "text": "Emergency address before every number."
+     }
+    ]
    },
    {
-    "p": "Still paying for an old PBX? Teams Phone moves calling into Teams. Hex and Buzz cover PSTN choice, numbers, emergency addresses, Shared Calling, queues, auto attendants, devices, policies and porting. Schedule a call at unifiedhive.com and get the checklist."
+    "p": "Still paying for an old PBX? Teams Phone moves calling into Teams. Hex and Buzz cover PSTN choice, numbers, emergency addresses, Shared Calling, queues, auto attendants, devices, policies and porting."
    },
    {
-    "p": "Nine parts in 11 min 40 s: PSTN choice, numbers, emergency addresses, Shared Calling, call queues, auto attendants, devices, policies and porting."
+    "p": "Nine parts: PSTN choice, numbers, emergency addresses, Shared Calling, call queues, auto attendants, devices, policies and porting."
    },
    {
     "h2": "What you need"
@@ -4123,7 +4972,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks what happens if they pick wrong; Hex: switching later means another port, so choose with the contract dates in front of you."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What if we pick wrong?"
+     },
+     {
+      "who": "hex",
+      "text": "Switching later means another port. Choose with the contract dates in front of you."
+     }
+    ]
    },
    {
     "h3": "Part 2: Numbers"
@@ -4138,7 +4996,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz wants the main number on reception’s desk; Hex: the main line is a service number for the auto attendant, and reception’s desk keeps a user number."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can the main number ring on reception's desk?"
+     },
+     {
+      "who": "hex",
+      "text": "The main line is a service number for the auto attendant. Reception's desk keeps a user number."
+     }
+    ]
    },
    {
     "h3": "Part 3: Emergency addresses"
@@ -4153,7 +5020,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks about people working from home; Hex: dynamic emergency calling is its own design, so start with every office."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What about people working from home?"
+     },
+     {
+      "who": "hex",
+      "text": "Dynamic emergency calling is its own design. Start with every office."
+     }
+    ]
    },
    {
     "h3": "Part 4: Shared Calling"
@@ -4169,7 +5045,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks what the resource account costs; Hex: the licence costs nothing, but Communication Credits might apply."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What does the resource account cost?"
+     },
+     {
+      "who": "hex",
+      "text": "The licence costs nothing, but Communication Credits might apply."
+     }
+    ]
    },
    {
     "h3": "Part 5: Call queues"
@@ -4184,7 +5069,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks for round robin; Hex: round robin is fair, Longest idle is kinder to busy people."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Round robin?"
+     },
+     {
+      "who": "hex",
+      "text": "Round robin is fair. Longest idle is kinder to busy people."
+     }
+    ]
    },
    {
     "h3": "Part 6: Auto attendants"
@@ -4200,7 +5094,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks how many keys he can have; Hex: zero to nine plus star and hash, and fewer is kinder."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "How many keys can I have?"
+     },
+     {
+      "who": "hex",
+      "text": "Zero to nine, plus star and hash. Fewer is kinder."
+     }
+    ]
    },
    {
     "h3": "Part 7: Devices"
@@ -4216,7 +5119,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz plans to put the kitchen phone on Teams Rooms Basic; Hex: no, a common-area phone needs a Teams Shared Devices licence."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can the kitchen phone go on Teams Rooms Basic?"
+     },
+     {
+      "who": "hex",
+      "text": "No. A common-area phone needs a Teams Shared Devices licence."
+     }
+    ]
    },
    {
     "h3": "Part 8: Policies"
@@ -4232,7 +5144,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks whether they can stop forwarding to personal mobiles; Hex: yes, external forwarding is a toggle."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can we stop forwarding to personal mobiles?"
+     },
+     {
+      "who": "hex",
+      "text": "Yes. External forwarding is a toggle."
+     }
+    ]
    },
    {
     "h3": "Part 9: Port"
@@ -4248,7 +5169,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "The gag: three days before the FOC, Buzz opens the old provider’s portal to cancel the contract; Hex sighs and stops him before the click."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Three days to go. I'll cancel the old contract now."
+     },
+     {
+      "who": "hex",
+      "text": "Stop. Wait until the port completes."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -4287,7 +5217,15 @@ export const campaignPosts = [
     "h2": "Buzz's shortcut (don't do this)"
    },
    {
-    "p": "Buzz wants to cut a corner: “Cancel contract” Cancelling before the port completes can lose the numbers being ported; Hex catches it before the click."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "I'll cancel the contract now!"
+     }
+    ]
+   },
+   {
+    "p": "Cancelling before the port completes can lose the numbers being ported; Hex catches it before the click."
    },
    {
     "h2": "Sources"
@@ -4329,7 +5267,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026; Shared Calling and Calling Plan availability vary by country or region."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026; Shared Calling and Calling Plan availability vary by country or region."
    }
   ],
   "related": [
@@ -4356,16 +5294,24 @@ export const campaignPosts = [
    "ITAdmin",
    "HexAndBuzzSetups"
   ],
-  "length": "9 min 30 s",
   "body": [
    {
-    "p": "Buzz asks: “Faster idea. Active, permanently assigned. Sorted.” Hex answers: “Eligible, not permanent. Four hours, then off.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Faster idea. Active, permanently assigned. Sorted."
+     },
+     {
+      "who": "hex",
+      "text": "Eligible, not permanent. Four hours, then off."
+     }
+    ]
    },
    {
     "p": "Too many Global Admins? PIM makes admin roles eligible, not permanent: activated on demand with MFA, a reason and approval. Hex and Buzz cover admin accounts, eligible roles, approval, access reviews, alerts and break-glass."
    },
    {
-    "p": "Six parts in 9 min 30 s: admin accounts, eligible roles, approval, access reviews, alerts and break-glass."
+    "p": "Six parts: admin accounts, eligible roles, approval, access reviews, alerts and break-glass."
    },
    {
     "h2": "What you need"
@@ -4395,7 +5341,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz admits the tenant has nine Global Administrators, one of them the printer; Hex: then this part matters."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "We have nine Global Administrators. One of them is the printer."
+     },
+     {
+      "who": "hex",
+      "text": "Then this part matters."
+     }
+    ]
    },
    {
     "h3": "Part 2: PIM eligible roles"
@@ -4410,7 +5365,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "The gag: Buzz picks Active and Permanently assigned; Hex sighs, removes it and adds it back as Eligible with an end date."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Active and permanently assigned. Done!"
+     },
+     {
+      "who": "hex",
+      "text": "Remove it. Add it back as Eligible, with an end date."
+     }
+    ]
    },
    {
     "h3": "Part 3: Approval"
@@ -4426,7 +5390,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks what happens if Liam is the one asking; Hex: approvers can’t approve their own requests, so name two."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What if the approver is the one asking?"
+     },
+     {
+      "who": "hex",
+      "text": "Approvers can't approve their own requests, so name two."
+     }
+    ]
    },
    {
     "h3": "Part 4: Access reviews"
@@ -4441,7 +5414,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz suggests people review themselves; Hex: for admin roles, an independent reviewer is the point."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can people review themselves?"
+     },
+     {
+      "who": "hex",
+      "text": "For admin roles, an independent reviewer is the point."
+     }
+    ]
    },
    {
     "h3": "Part 5: Alerts"
@@ -4456,7 +5438,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks who would assign roles outside PIM; Hex: anyone in a hurry."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Who would assign roles outside PIM?"
+     },
+     {
+      "who": "hex",
+      "text": "Anyone in a hurry."
+     }
+    ]
    },
    {
     "h3": "Part 6: Break-glass"
@@ -4471,7 +5462,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz protests that permanent was bad; Hex: for daily admins. These two live in a safe, not in daily use."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "But you said permanent was bad!"
+     },
+     {
+      "who": "hex",
+      "text": "For daily admins. These two accounts live in a safe, not in daily use."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -4506,7 +5506,15 @@ export const campaignPosts = [
     "h2": "Buzz's shortcut (don't do this)"
    },
    {
-    "p": "Buzz wants to cut a corner: “Active” A standing admin again: PIM lists it under Alerts (‘There are too many global administrators’) and the role never switches off."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Let's pick Active!"
+     }
+    ]
+   },
+   {
+    "p": "A standing admin again: PIM lists it under Alerts (‘There are too many global administrators’) and the role never switches off."
    },
    {
     "h2": "Sources"
@@ -4541,7 +5549,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -4561,7 +5569,7 @@ export const campaignPosts = [
   "title": "Guest Access That Expires on Schedule — Entitlement Management Setup",
   "metaTitle": "Guest Access That Expires on Schedule — Entitlement",
   "metaDescription": "Partner projects end; guest access often lingers. Hex and Buzz set up Microsoft Entra entitlement management: a partner catalogue, an approved access",
-  "excerpt": "Buzz would let partners keep access forever; Hex builds a partner catalogue, an approved access package, external-user lifecycle rules, 30-day expiry, a drift check (preview) and quarterly reviews, then proves it with a ",
+  "excerpt": "Buzz would let partners keep access forever; Hex builds a partner catalogue, an approved access package, external-user lifecycle rules, 30-day expiry, a drift check (preview) and quarterly reviews, then proves it with a",
   "keywords": [
    "MicrosoftEntra",
    "EntitlementManagement",
@@ -4570,16 +5578,24 @@ export const campaignPosts = [
    "Microsoft365",
    "HexAndBuzz"
   ],
-  "length": "9 min 45 s",
   "body": [
    {
-    "p": "Buzz asks: “Can’t we just let guests keep access forever? No? Thirty days it is.” Hex answers: “Never is how old guests pile up. Number of days. Done. Properly.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can’t we just let guests keep access forever? No? Thirty days it is."
+     },
+     {
+      "who": "hex",
+      "text": "Never is how old guests pile up. Number of days. Done. Properly."
+     }
+    ]
    },
    {
-    "p": "Partner projects end; guest access often lingers. Hex and Buzz set up Microsoft Entra entitlement management: a partner catalogue, an approved access package, 30-day expiry, external-user lifecycle and quarterly reviews. Checklist and Get Your IT Roadmap at unifiedhive.com"
+    "p": "Partner projects end; guest access often lingers. Hex and Buzz set up Microsoft Entra entitlement management: a partner catalogue, an approved access package, 30-day expiry, external-user lifecycle and quarterly reviews."
    },
    {
-    "p": "Six parts in 9 min 45 s: catalogue, access package, external-user lifecycle, 30-day expiry, drift report (preview) and quarterly access reviews."
+    "p": "Six parts: catalogue, access package, external-user lifecycle, 30-day expiry, drift report (preview) and quarterly access reviews."
    },
    {
     "h2": "What you need"
@@ -4608,7 +5624,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks why the General catalogue won’t do; Hex explains a separate catalogue can be handed to a Catalog owner."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Won't the General catalogue do?"
+     },
+     {
+      "who": "hex",
+      "text": "A separate catalogue can be handed to a Catalog owner."
+     }
+    ]
    },
    {
     "h3": "Part 2: Access package"
@@ -4621,11 +5646,20 @@ export const campaignPosts = [
      "Start the package. Go to Entitlement management → Access package → New access package → Basics. Name ‘Project Falcon partners (demo)’; Catalog ‘Partner Projects’; Next: Resource roles.",
      "Set resource roles. Go to Resource roles → add the team and the site → Role: Member. Guests get Member on both resources; the package grants the roles and removes them when the assignment ends.",
      "Choose who can request and who approves. Go to Requests → For users not in your directory → Specific connected organizations → ‘Northwind Design (demo)’; Require approval = Yes; First approver: Ava Patel (demo). The all-users option needs email one-time passcode turned on first.",
-     "Create and share the link. Go to Requestor information → ‘Project role’ question → Review + create → Create → Overview → My Access portal link. Copy the link for partners; blur the tenant ID on screen."
+     "Create and share the link. Go to Requestor information → ‘Project role’ question → Review + create → Create → Overview → My Access portal link. Copy the link for partners."
     ]
    },
    {
-    "p": "Buzz asks whether the agency lead should be an Owner; Hex keeps every guest as Member."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Should the agency lead be an Owner?"
+     },
+     {
+      "who": "hex",
+      "text": "No. Every guest stays a Member."
+     }
+    ]
    },
    {
     "h3": "Part 3: External users"
@@ -4640,7 +5674,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks whether guests get a warning; Hex: an email when access expires, none when the account is removed."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Do guests get a warning?"
+     },
+     {
+      "who": "hex",
+      "text": "An email when access expires. None when the account is removed."
+     }
+    ]
    },
    {
     "h3": "Part 4: Expiry"
@@ -4655,7 +5698,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "The shortcut gag: Buzz reaches for Never; ring stutter and Hex’s sigh, then ‘Number of days’ lands."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Expiry? I'll pick Never."
+     },
+     {
+      "who": "hex",
+      "text": "Number of days, Buzz."
+     }
+    ]
    },
    {
     "h3": "Part 5: Drift report (preview)"
@@ -4670,7 +5722,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks where the report lives; Hex confirms the location in the lab before recording because it may move during preview."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Where does the report live?"
+     },
+     {
+      "who": "hex",
+      "text": "It may move during preview, so confirm the location in your own tenant."
+     }
+    ]
    },
    {
     "h3": "Part 6: Access review"
@@ -4685,7 +5746,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz suggests partners review themselves; Hex prefers a sponsor who knows the project."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can partners review themselves?"
+     },
+     {
+      "who": "hex",
+      "text": "Better to use a sponsor who knows the project."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -4718,7 +5788,7 @@ export const campaignPosts = [
     "h2": "Preview features"
    },
    {
-    "p": "Microsoft Entra ID Governance drift reports are in preview (campaign fact sheet; Unified Hive blog ‘Configuration Drift: The Silent Security Risk in Your Microsoft 365 Tenant’; not yet documented on Microsoft Learn). The ‘Preview’ tag stays on screen for all of Part 5 (5:05–5:55) and on the drift shot at 7:20; ‘(preview)’ appears in the chapter label, captions, YouTube description and trailer. Everything else shown is generally available as of 30 November 2026. Preview features can change before general availability, so check the current status before you rely on them."
+    "p": "Drift reports in Microsoft Entra ID Governance were in preview on 30 November 2026. The other features in this guide were generally available. Preview features can change, so check the current status before you rely on them."
    },
    {
     "h2": "Sources"
@@ -4748,7 +5818,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "Microsoft Entra ID Governance drift reports are in preview (campaign fact sheet; Unified Hive blog ‘Configuration Drift: The Silent Security Risk in Your Microsoft 365 Tenant’; not yet documented on Microsoft Learn). The ‘Preview’ tag stays on screen for all of Part 5 (5:05–5:55) and on the drift shot at 7:20; ‘(preview)’ appears in the chapter label, captions, YouTube description and trailer. Everything else shown is generally available as of 30 November 2026."
+    "a": "Not all of it. Drift reports in Microsoft Entra ID Governance were in preview on 30 November 2026. The other features in this guide were generally available."
    }
   ],
   "related": [
@@ -4767,7 +5837,7 @@ export const campaignPosts = [
   "code": "S-14",
   "title": "Power Platform Governance Lite — Environments, DLP and Managed Environments",
   "metaTitle": "Power Platform Governance Lite — Environments, DLP and",
-  "metaDescription": "Governance doesn’t have to slow makers down. In 9 min 45 s, Hex and Buzz set up Power Platform Governance Lite: Dev and Prod environments, a baseline data",
+  "metaDescription": "Governance doesn’t have to slow makers down. Hex and Buzz set up Power Platform Governance Lite: Dev and Prod environments, a baseline data",
   "excerpt": "Buzz wants to tick every connector and call it Business; Hex builds tidy environments, a baseline data policy, solution flows run by a service account and Managed Environments instead, then proves a blocked connector can",
   "keywords": [
    "PowerPlatform",
@@ -4777,16 +5847,24 @@ export const campaignPosts = [
    "Microsoft365",
    "HexAndBuzz"
   ],
-  "length": "9 min 45 s",
   "body": [
    {
-    "p": "Buzz asks: “Governance, but lite? I’m listening.” Hex answers: “If everything is Business, the policy changes nothing.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Governance, but lite? I’m listening."
+     },
+     {
+      "who": "hex",
+      "text": "If everything is Business, the policy changes nothing."
+     }
+    ]
    },
    {
-    "p": "Governance doesn’t have to slow makers down. In 9 min 45 s, Hex and Buzz set up Power Platform Governance Lite: Dev and Prod environments, a baseline data policy, solution flows run by a service account and Managed Environments. Get Your IT Roadmap at unifiedhive.com"
+    "p": "Governance doesn’t have to slow makers down. Hex and Buzz set up Power Platform Governance Lite: Dev and Prod environments, a baseline data policy, solution flows run by a service account and Managed Environments."
    },
    {
-    "p": "Six parts in 9 min 45 s: environments, data policies, solutions, service accounts, Managed Environments and the admin center’s built-in CoE pages, proven with a blocked-connector test and a service-account run."
+    "p": "Six parts: environments, data policies, solutions, service accounts, Managed Environments and the admin center’s built-in CoE pages, proven with a blocked-connector test and a service-account run."
    },
    {
     "h2": "What you need"
@@ -4816,7 +5894,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks why not build everything in the Default environment; Hex: everyone shares Default, so keep it for personal productivity."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why not build everything in the Default environment?"
+     },
+     {
+      "who": "hex",
+      "text": "Everyone shares Default. Keep it for personal productivity."
+     }
+    ]
    },
    {
     "h3": "Part 2: DLP connectors"
@@ -4832,7 +5919,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "The shortcut gag: Buzz ticks select-all and reaches for ‘Move to Business’; ring stutter and Hex’s sigh, then two connectors move to Business and two are blocked."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Select all, move to Business!"
+     },
+     {
+      "who": "hex",
+      "text": "No. Move the two connectors you need and block the risky ones."
+     }
+    ]
    },
    {
     "h3": "Part 3: Solutions"
@@ -4848,7 +5944,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks why not keep everything in My flows; Hex: solutions export from Dev and import into Prod, while loose flows are harder to move."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why not keep everything in My flows?"
+     },
+     {
+      "who": "hex",
+      "text": "Solutions export from Dev and import into Prod. Loose flows are harder to move."
+     }
+    ]
    },
    {
     "h3": "Part 4: Service accounts"
@@ -4864,7 +5969,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks ‘A whole account for robots?’ and ‘And Ava’s the human backup?’; Hex says yes to both."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "A whole account for robots? With a person as the backup?"
+     },
+     {
+      "who": "hex",
+      "text": "Yes to both."
+     }
+    ]
    },
    {
     "h3": "Part 5: Managed Environments"
@@ -4879,7 +5993,20 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks whether it’s another licence to buy; Hex: it’s included with standalone licences. Then ‘A deadline? Noted, in capitals.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Another licence to buy?"
+     },
+     {
+      "who": "hex",
+      "text": "It's included with standalone licences."
+     },
+     {
+      "who": "buzz",
+      "text": "A deadline? Noted, in capitals."
+     }
+    ]
    },
    {
     "h3": "Part 6: CoE Starter Kit"
@@ -4894,7 +6021,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks whether to skip the install, then what if the kit is already installed; Hex: it remains available for existing deployments, so plan a move to the admin center pages, or to the Power Platform API and CLI for custom reports."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Do we skip the install? What if the kit is already there?"
+     },
+     {
+      "who": "hex",
+      "text": "It still works for existing deployments. Plan a move to the admin center pages, or to the Power Platform API and CLI for custom reports."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -4957,7 +6093,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 30 November 2026. The admin center’s ‘View license consumption’ page is in preview and isn’t shown."
+    "a": "Yes. Every feature shown is generally available as of 30 November 2026. The admin center’s ‘View license consumption’ page is in preview and isn’t shown."
    }
   ],
   "related": [
@@ -4975,7 +6111,7 @@ export const campaignPosts = [
   "code": "S-15",
   "title": "Employee Onboarding Flow End-to-End — Forms, Graph, Planner, Teams, Autopilot",
   "metaTitle": "Employee Onboarding Flow End-to-End — Forms, Graph",
-  "metaDescription": "New starter on Monday? In 10 min, Hex and Buzz build one Power Automate flow that turns an HR form into a Microsoft Entra account, groups, a licence",
+  "metaDescription": "New starter on Monday? Hex and Buzz build one Power Automate flow that turns an HR form into a Microsoft Entra account, groups, a licence",
   "excerpt": "Buzz wants to tick every Microsoft Graph permission; Hex grants two, then builds one flow that turns an HR form into an account, groups, a licence, Planner tasks, a Teams welcome and an Autopilot-ready laptop, and proves",
   "keywords": [
    "PowerAutomate",
@@ -4986,16 +6122,24 @@ export const campaignPosts = [
    "Microsoft365",
    "HexAndBuzz"
   ],
-  "length": "10 min",
   "body": [
    {
-    "p": "Buzz asks: “A whole onboarding from one form? Show me!” Hex answers: “Two permissions. Not every permission.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "A whole onboarding from one form? Show me!"
+     },
+     {
+      "who": "hex",
+      "text": "Two permissions. Not every permission."
+     }
+    ]
    },
    {
-    "p": "New starter on Monday? In 10 min, Hex and Buzz build one Power Automate flow that turns an HR form into a Microsoft Entra account, groups, a licence, Planner tasks, a Teams welcome and an Autopilot-ready laptop, then test it with a dummy user. Schedule a call at unifiedhive.com"
+    "p": "New starter on Monday? Hex and Buzz build one Power Automate flow that turns an HR form into a Microsoft Entra account, groups, a licence, Planner tasks, a Teams welcome and an Autopilot-ready laptop, then test it with a dummy user."
    },
    {
-    "p": "Seven parts in 10 min: a Microsoft Forms request, an Entra user created through Microsoft Graph, groups, a licence group, Planner tasks, a Teams welcome and the Autopilot hand-off, proven with a full test run with a dummy user."
+    "p": "Seven parts: a Microsoft Forms request, an Entra user created through Microsoft Graph, groups, a licence group, Planner tasks, a Teams welcome and the Autopilot hand-off, proven with a full test run with a dummy user."
    },
    {
     "h2": "What you need"
@@ -5027,7 +6171,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks why a form needs usage location; Hex: a licence needs it, because some services aren’t available everywhere, and without one group licensing uses the tenant’s location."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why does the form need usage location?"
+     },
+     {
+      "who": "hex",
+      "text": "A licence needs it, because some services aren't available everywhere. Without it, group licensing uses the tenant's location."
+     }
+    ]
    },
    {
     "h3": "Part 2: Entra user (Graph/HTTP)"
@@ -5045,7 +6198,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "The shortcut gag: Buzz wants to tick every permission and grant admin consent on everything; ring stutter and Hex’s sigh, then only User.Create and GroupMember.ReadWrite.All are added."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Tick every permission and grant consent on everything!"
+     },
+     {
+      "who": "hex",
+      "text": "Only User.Create and GroupMember.ReadWrite.All."
+     }
+    ]
    },
    {
     "h3": "Part 3: Groups"
@@ -5062,7 +6224,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks why not the Office 365 Groups action, then spots the 400 on the first test; Hex: security groups go through Graph, and a short Delay plus a retry handles replication."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why not the Office 365 Groups action? And why did my first test return a 400?"
+     },
+     {
+      "who": "hex",
+      "text": "Security groups go through Graph. A short Delay plus a retry handles replication."
+     }
+    ]
    },
    {
     "h3": "Part 4: Licence group"
@@ -5077,7 +6248,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks whether the flow only adds them to the group, then what happens if a licence doesn’t land; Hex: the group carries the licence, and Errors & issues → Reprocess fixes the rest."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So the flow only adds them to the group? What if a licence doesn't land?"
+     },
+     {
+      "who": "hex",
+      "text": "The group carries the licence. Errors & issues, then Reprocess, fixes the rest."
+     }
+    ]
    },
    {
     "h3": "Part 5: Planner"
@@ -5092,7 +6272,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz finds more than one Create a task; Hex: use Create a task, not the preview or deprecated ones."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "There's more than one Create a task."
+     },
+     {
+      "who": "hex",
+      "text": "Use Create a task, not the preview or deprecated ones."
+     }
+    ]
    },
    {
     "h3": "Part 6: Teams welcome"
@@ -5108,7 +6297,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks to write the welcome; Hex: yes, keep it short: name, role, manager and start date."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can I write the welcome?"
+     },
+     {
+      "who": "hex",
+      "text": "Yes. Keep it short: name, role, manager and start date."
+     }
+    ]
    },
    {
     "h3": "Part 7: Autopilot hand-off"
@@ -5124,7 +6322,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz: ‘A robot owns the group?’ Hex: that service adds each device to the group during setup, so the right apps follow."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "A robot owns the group?"
+     },
+     {
+      "who": "hex",
+      "text": "That service adds each device to the group during setup, so the right apps follow."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -5193,7 +6400,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 30 November 2026. The Planner connector also lists ‘Create a task (Preview)’ and two deprecated versions; the video uses ‘Create a task’ only."
+    "a": "Yes. Every feature shown is generally available as of 30 November 2026. The Planner connector also lists ‘Create a task (Preview)’ and two deprecated versions; the video uses ‘Create a task’ only."
    }
   ],
   "related": [
@@ -5222,16 +6429,24 @@ export const campaignPosts = [
    "HexAndBuzzSetups",
    "ITAdmin"
   ],
-  "length": "7 min 40 s",
   "body": [
    {
-    "p": "Buzz asks: “Deadline zero! Everyone patched by lunch!” Hex answers: “Deadline one, grace one. People get a warning.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Deadline zero! Everyone patched by lunch!"
+     },
+     {
+      "who": "hex",
+      "text": "Deadline one, grace one. People get a warning."
+     }
+    ]
    },
    {
     "p": "Update rings, deadlines, Autopatch approvals, maintenance windows and a Quick Machine Recovery test, in five parts. Hex sets deadline one, grace one; Buzz learns why zero is a bad idea."
    },
    {
-    "p": "Patch Windows within days, restart politely and recover broken PCs remotely — five parts, 7 min 40 s, tested end to end."
+    "p": "Patch Windows within days, restart politely and recover broken PCs remotely — five parts."
    },
    {
     "h2": "What you need"
@@ -5263,7 +6478,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘Zero days for IT? We’re the test pilots?’; Hex: ‘We are. If an update breaks, it breaks on our desks first, not at reception.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Zero days for IT? We're the test pilots?"
+     },
+     {
+      "who": "hex",
+      "text": "We are. If an update breaks, it breaks on our desks first, not at reception."
+     }
+    ]
    },
    {
     "h3": "Part 2: Deadlines"
@@ -5279,7 +6503,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "The one shortcut gag: Buzz slaps 0 into deadline and grace, ‘Deadline zero, grace zero! Everyone patched by lunch!’, and the lab VM restarts mid-slide; Hex sighs: ‘Deadline one, grace one, Buzz.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Deadline zero, grace zero! Everyone patched by lunch!"
+     },
+     {
+      "who": "hex",
+      "text": "Deadline one, grace one, Buzz."
+     }
+    ]
    },
    {
     "h3": "Part 3: Autopatch approvals"
@@ -5295,7 +6528,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘And if we approve a bad one?’; Hex: ‘Pause it.’ Pausing stops new installs, and the ring’s Uninstall handles devices that already have it."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "And if we approve a bad one?"
+     },
+     {
+      "who": "hex",
+      "text": "Pause it. That stops new installs, and the ring's Uninstall handles devices that already have it."
+     }
+    ]
    },
    {
     "h3": "Part 4: Maintenance windows"
@@ -5311,7 +6553,24 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘So updates install whenever, but restarts wait until evening?’; Hex: ‘Exactly.’ Then ‘No restarts at all?’; Hex: ‘Most months, none.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So updates install whenever, but restarts wait until evening?"
+     },
+     {
+      "who": "hex",
+      "text": "Exactly."
+     },
+     {
+      "who": "buzz",
+      "text": "No restarts at all?"
+     },
+     {
+      "who": "hex",
+      "text": "Most months, none."
+     }
+    ]
    },
    {
     "h3": "Part 5: Quick Machine Recovery & cloud rebuild test"
@@ -5327,7 +6586,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘It crashes on purpose?’; Hex: ‘It simulates a crash, finds the test fix and restarts to Windows.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "It crashes on purpose?"
+     },
+     {
+      "who": "hex",
+      "text": "It simulates a crash, finds the test fix and restarts to Windows."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -5390,7 +6658,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026. Quick Machine Recovery test mode runs only on a Windows Insider (Experimental) lab VM; confirm cloud rebuild availability before recording."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026. Quick Machine Recovery test mode runs only on a Windows Insider (Experimental) lab VM."
    }
   ],
   "related": [
@@ -5420,16 +6688,24 @@ export const campaignPosts = [
    "HexAndBuzzSetups",
    "ITAdmin"
   ],
-  "length": "7 min 40 s",
   "body": [
    {
-    "p": "Buzz asks: “I’m admin on everything. It’s faster!” Hex answers: “Elevate the app, not the user.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "I’m admin on everything. It’s faster!"
+     },
+     {
+      "who": "hex",
+      "text": "Elevate the app, not the user."
+     }
+    ]
    },
    {
-    "p": "Remove local admin without stopping work. Hex and Buzz set up Intune Endpoint Privilege Management in five parts: local admin removal, EPM policies, elevation rules, support-approved requests and reporting. Checklist included. Schedule a call at unifiedhive.com"
+    "p": "Remove local admin without stopping work. Hex and Buzz set up Intune Endpoint Privilege Management in five parts: local admin removal, EPM policies, elevation rules, support-approved requests and reporting."
    },
    {
-    "p": "Remove local admin rights without stopping work — EPM policies, elevation rules and support-approved requests in five parts, 7 min 40 s, tested end to end."
+    "p": "Remove local admin rights without stopping work — EPM policies, elevation rules and support-approved requests in five parts."
    },
    {
     "h2": "What you need"
@@ -5461,7 +6737,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘And if another policy says Update?’; Hex: ‘Replace beats Update, and Intune doesn’t report it as a conflict.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "And if another policy says Update?"
+     },
+     {
+      "who": "hex",
+      "text": "Replace beats Update, and Intune doesn't report it as a conflict."
+     }
+    ]
    },
    {
     "h3": "Part 2: EPM policies"
@@ -5477,7 +6762,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz sets the default to ‘Require user confirmation’ for all devices and the demo toolbar installer gets in with one click; Hex sets it back to ‘Require support approval’."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "I set the default to Require user confirmation for all devices."
+     },
+     {
+      "who": "hex",
+      "text": "Set it back to Require support approval. One click let the toolbar installer in."
+     }
+    ]
    },
    {
     "h3": "Part 3: Elevation rules"
@@ -5493,7 +6787,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘What if two rules disagree?’; Hex: ‘Deny wins.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What if two rules disagree?"
+     },
+     {
+      "who": "hex",
+      "text": "Deny wins."
+     }
+    ]
    },
    {
     "h3": "Part 4: Support-approved"
@@ -5509,7 +6812,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘Can I make it a week?’; Hex: ‘No. Twenty-four hours, fixed.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can I make it a week?"
+     },
+     {
+      "who": "hex",
+      "text": "No. Twenty-four hours, fixed."
+     }
+    ]
    },
    {
     "h3": "Part 5: Reporting"
@@ -5525,7 +6837,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘Then we’re finished?’; Hex books a monthly rule review on the calendar card."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Then we're finished?"
+     },
+     {
+      "who": "hex",
+      "text": "Not quite. Put a monthly rule review in the calendar."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -5558,7 +6879,15 @@ export const campaignPosts = [
     "h2": "Buzz's shortcut (don't do this)"
    },
    {
-    "p": "Buzz wants to cut a corner: “Require user confirmation” ‘Oh. The toolbar installer got in too.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Require user confirmation. One click and done!"
+     }
+    ]
+   },
+   {
+    "p": "With that setting, anyone can approve their own elevation. In our example, an unwanted toolbar installer got in too."
    },
    {
     "h2": "Sources"
@@ -5592,7 +6921,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026; re-check the elevation types list before recording."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -5611,7 +6940,7 @@ export const campaignPosts = [
   "code": "S-18",
   "title": "Microsoft 365 Licence Audit: Find Unused Licences and Reinvest the Savings",
   "metaTitle": "Microsoft 365 Licence Audit: Find Unused Licences and",
-  "metaDescription": "Most tenants pay for seats nobody opens. In S-18, Hex and Buzz export licence counts, read 90 days of usage, convert leavers, fit plans and license by",
+  "metaDescription": "Most tenants pay for seats nobody opens. Hex and Buzz export licence counts, read 90 days of usage, convert leavers, fit plans and license by",
   "excerpt": "Buzz licenses a group of groups and nobody gets a licence; Hex measures ninety days of usage, licenses people-only groups and turns the savings into a reinvestment plan.",
   "keywords": [
    "Microsoft365",
@@ -5623,16 +6952,24 @@ export const campaignPosts = [
    "HexAndBuzzSetups",
    "ITAdmin"
   ],
-  "length": "9 min",
   "body": [
    {
-    "p": "Buzz asks: “One group, the whole company. Done!” Hex answers: “Measure usage before you cut.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "One group, the whole company. Done!"
+     },
+     {
+      "who": "hex",
+      "text": "Measure usage before you cut."
+     }
+    ]
    },
    {
-    "p": "Most tenants pay for seats nobody opens. In S-18, Hex and Buzz export licence counts, read 90 days of usage, convert leavers, fit plans and license by group. Buzz licenses a nested group. Hex fixes it. Get Your IT Roadmap at unifiedhive.com"
+    "p": "Most tenants pay for seats nobody opens. Hex and Buzz export licence counts, read 90 days of usage, convert leavers, fit plans and license by group. Buzz licenses a nested group. Hex fixes it."
    },
    {
-    "p": "Find unused Microsoft 365 licences and reinvest the savings — export, usage, leavers, plan-fit, group licensing, a reinvestment plan and a renewal calendar in seven parts, 9 min, tested end to end."
+    "p": "Find unused Microsoft 365 licences and reinvest the savings — export, usage, leavers, plan-fit, group licensing, a reinvestment plan and a renewal calendar in seven parts."
    },
    {
     "h2": "What you need"
@@ -5661,11 +6998,20 @@ export const campaignPosts = [
     "ol": [
      "Copy the licence counts. Go to Microsoft 365 admin center → Billing → Licenses. Each subscription shows assigned and available counts; copy both into the Inventory tab. Unassigned licences still cost money.",
      "Note the renewal dates. Go to Billing → Your products → subscription rows. Copy each expiration date and agreement type into a Renewal column; on annual commitments the renewal date decides when you can reduce the count.",
-     "Export users and their licences. Go to Users → Active users → Export users. Paste the .csv into the Inventory tab beside the counts; blur names in any recording."
+     "Export users and their licences. Go to Users → Active users → Export users. Paste the .csv into the Inventory tab beside the counts."
     ]
    },
    {
-    "p": "Buzz asks, ‘Twelve spare Business Basic seats? Who bought those?’; Hex: ‘Unassigned licences still cost money. Note them now.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Twelve spare Business Basic seats? Who bought those?"
+     },
+     {
+      "who": "hex",
+      "text": "Unassigned licences still cost money. Note them now."
+     }
+    ]
    },
    {
     "h3": "Part 2: Usage"
@@ -5681,7 +7027,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘Why not thirty days? Faster!’; Hex: ‘Thirty days flags anyone on holiday. Ninety days shows real patterns.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why not thirty days? Faster!"
+     },
+     {
+      "who": "hex",
+      "text": "Thirty days flags anyone on holiday. Ninety days shows real patterns."
+     }
+    ]
    },
    {
     "h3": "Part 3: Leavers"
@@ -5697,7 +7052,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘Why not delete the user and be done?’; Hex: ‘Because the mailbox goes with it. Convert first.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why not delete the user and be done?"
+     },
+     {
+      "who": "hex",
+      "text": "Because the mailbox goes with it. Convert first."
+     }
+    ]
    },
    {
     "h3": "Part 4: Plan-fit"
@@ -5713,7 +7077,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘So we downgrade everyone to Basic?’; Hex: ‘One by one, with the manager.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So we downgrade everyone to Basic?"
+     },
+     {
+      "who": "hex",
+      "text": "One by one, with the manager."
+     }
+    ]
    },
    {
     "h3": "Part 5: Group-based licensing"
@@ -5729,7 +7102,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz licenses All-Staff and Test User 9 gets nothing; Hex assigns Lic-Business-Premium, a group with direct members."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "I licensed All-Staff, but the test user got nothing."
+     },
+     {
+      "who": "hex",
+      "text": "Nested groups don't pass licences on. Use a group with direct members."
+     }
+    ]
    },
    {
     "h3": "Part 6: Reinvestment plan"
@@ -5745,7 +7127,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘Can’t we keep the savings?’; Hex: ‘Some of them. But the best use is often protection you couldn’t afford.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can't we keep the savings?"
+     },
+     {
+      "who": "hex",
+      "text": "Some of them. But the best use is often protection you couldn't afford."
+     }
+    ]
    },
    {
     "h3": "Part 7: Renewal calendar"
@@ -5761,7 +7152,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz says, ‘It won’t let me go lower!’; Hex: ‘Unassign first. Recurring billing must be on.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "It won't let me go lower!"
+     },
+     {
+      "who": "hex",
+      "text": "Unassign first. Recurring billing must be on."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -5822,7 +7222,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -5840,7 +7240,7 @@ export const campaignPosts = [
   "code": "S-19",
   "title": "Managed IT Services Report: The Monthly Microsoft 365 Governance Review, Live",
   "metaTitle": "Managed IT Services Report: The Monthly Microsoft 365",
-  "metaDescription": "What should a managed-services report show? One page a month. In S-19, Hex and Buzz run a live-style review of identity, devices, data and licences, then",
+  "metaDescription": "What should a managed-services report show? One page a month. Hex and Buzz run a review of identity, devices, data and licences, then",
   "excerpt": "Buzz marks five Secure Score actions as resolved through a third party and the score jumps while the tenant stays the same; Hex runs four review weeks and reports the change, not the score.",
   "keywords": [
    "Microsoft365",
@@ -5852,13 +7252,21 @@ export const campaignPosts = [
    "Intune",
    "HexAndBuzzSetups"
   ],
-  "length": "9 min 30 s",
   "body": [
    {
-    "p": "Buzz asks: “Resolved through third party. Score up!” Hex answers: “Report the change, not the score.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Resolved through third party. Score up!"
+     },
+     {
+      "who": "hex",
+      "text": "Report the change, not the score."
+     }
+    ]
    },
    {
-    "p": "What should a managed-services report show? One page a month. In S-19, Hex and Buzz run a live-style review of identity, devices, data and licences, then set the QBR roadmap. Get Your IT Roadmap at unifiedhive.com"
+    "p": "What should a managed-services report show? One page a month. Hex and Buzz run a review of identity, devices, data and licences, then set the QBR roadmap."
    },
    {
     "h2": "What you need"
@@ -5891,7 +7299,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz offers to give Priya’s exclusion ‘one more week’; Hex asks who owns it and when it ends."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Can we give this exclusion one more week?"
+     },
+     {
+      "who": "hex",
+      "text": "Who owns it, and when does it end?"
+     }
+    ]
    },
    {
     "h3": "Part 2: Devices week"
@@ -5908,7 +7325,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz wants to delete every quiet device today; Hex disables first and keeps the delete for later."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Delete every quiet device today!"
+     },
+     {
+      "who": "hex",
+      "text": "Disable first. Keep the delete for later."
+     }
+    ]
    },
    {
     "h3": "Part 3: Data week"
@@ -5925,7 +7351,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz calls the Client-Portal link ‘client-friendly’; Hex shows the audit entry and asks who approved it."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "This sharing link is very client-friendly."
+     },
+     {
+      "who": "hex",
+      "text": "Check the audit entry. Who approved it?"
+     }
+    ]
    },
    {
     "h3": "Part 4: Licences week"
@@ -5941,7 +7376,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz wants to unassign every quiet licence at once; Hex waits for the manager’s sign-off."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Unassign every quiet licence at once!"
+     },
+     {
+      "who": "hex",
+      "text": "Wait for the manager's sign-off."
+     }
+    ]
    },
    {
     "h3": "Part 5: One-page report"
@@ -5958,7 +7402,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz marks five actions as resolved through a third party and the score jumps; Hex resets them and shows why the page reports change."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "I marked five actions as resolved through a third party. Look at the score!"
+     },
+     {
+      "who": "hex",
+      "text": "Reset them. Report the change, not the score."
+     }
+    ]
    },
    {
     "h3": "Part 6: QBR roadmap"
@@ -5974,7 +7427,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz wants all thirty Message center posts on the roadmap; Hex keeps the three that need a decision."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "All thirty Message center posts go on the roadmap!"
+     },
+     {
+      "who": "hex",
+      "text": "Keep the three that need a decision."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -6042,7 +7504,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026."
    }
   ],
   "related": [
@@ -6060,7 +7522,7 @@ export const campaignPosts = [
   "code": "S-20",
   "title": "Microsoft 365 Backup & Recovery Drill — Restore Before the Attack in 5 Parts",
   "metaTitle": "Microsoft 365 Backup & Recovery Drill — Restore Before",
-  "metaDescription": "Retention is not backup. In S-20, Hex and Buzz set up Microsoft 365 Backup, survive a lab ransomware scenario and time every restore. Buzz picks the",
+  "metaDescription": "Retention is not backup. Hex and Buzz set up Microsoft 365 Backup, survive a lab ransomware scenario and time every restore. Buzz picks the",
   "excerpt": "Buzz restores the newest point and gets the locked files back; Hex restores from before the attack, times every restore and proves the backup works.",
   "keywords": [
    "Microsoft365",
@@ -6072,16 +7534,24 @@ export const campaignPosts = [
    "HexAndBuzzSetups",
    "ITAdmin"
   ],
-  "length": "8 min",
   "body": [
    {
-    "p": "Buzz asks: “Newest point’s the best point, right?” Hex answers: “Restore from before the attack.”"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Newest point’s the best point, right?"
+     },
+     {
+      "who": "hex",
+      "text": "Restore from before the attack."
+     }
+    ]
    },
    {
-    "p": "Retention is not backup. In S-20, Hex and Buzz set up Microsoft 365 Backup, survive a lab ransomware scenario and time every restore. Buzz picks the newest point. Hex restores from before the attack."
+    "p": "Retention is not backup. Hex and Buzz set up Microsoft 365 Backup, survive a lab ransomware scenario and time every restore. Buzz picks the newest point. Hex restores from before the attack."
    },
    {
-    "p": "Prove your Microsoft 365 backups restore — retention vs backup, pay-as-you-go setup, policies, a ransomware drill and timed restores in five parts, 8 min, tested end to end."
+    "p": "Prove your Microsoft 365 backups restore — retention vs backup, pay-as-you-go setup, policies, a ransomware drill and timed restores in five parts."
    },
    {
     "h2": "What you need"
@@ -6114,7 +7584,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘So retention is my backup?’; Hex: ‘Retention keeps items. Backup rewinds sites. Keep both.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "So retention is my backup?"
+     },
+     {
+      "who": "hex",
+      "text": "Retention keeps items. Backup rewinds sites. Keep both."
+     }
+    ]
    },
    {
     "h3": "Part 2: Enable Microsoft 365 Backup"
@@ -6130,7 +7609,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘My tenant’s brand new. Same path?’; Hex: ‘Newer tenants find it under Billing. Check Learn first.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "My tenant's brand new. Same path?"
+     },
+     {
+      "who": "hex",
+      "text": "Newer tenants find it under Billing. Check Learn first."
+     }
+    ]
    },
    {
     "h3": "Part 3: Policies"
@@ -6146,7 +7634,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘What about a few hundred sites?’; Hex: ‘Upload a CSV, up to fifty thousand per file.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "What about a few hundred sites?"
+     },
+     {
+      "who": "hex",
+      "text": "Upload a CSV, up to fifty thousand per file."
+     }
+    ]
    },
    {
     "h3": "Part 4: Ransomware scenario"
@@ -6162,7 +7659,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz restores the newest point, 10:50, and UH-Finance-LabR0 still has the .locked files; Hex restores from 10:40 to UH-Finance-LabR1."
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "I restored the newest point, and the .locked files are still there."
+     },
+     {
+      "who": "hex",
+      "text": "Restore from before the attack, to a separate site."
+     }
+    ]
    },
    {
     "h3": "Part 5: Restore SharePoint/OneDrive/Exchange"
@@ -6178,7 +7684,16 @@ export const campaignPosts = [
     ]
    },
    {
-    "p": "Buzz asks, ‘Why not replace the site in place?’; Hex: ‘A new site keeps today’s edits. Compare, then move.’"
+    "chat": [
+     {
+      "who": "buzz",
+      "text": "Why not replace the site in place?"
+     },
+     {
+      "who": "hex",
+      "text": "A new site keeps today's edits. Compare, then move."
+     }
+    ]
    },
    {
     "h2": "The one thing to remember"
@@ -6239,7 +7754,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "None — every feature shown is generally available as of 27 November 2026; site filters, dynamic rules, full workload backup and Entra backup are preview and stay out of the demo."
+    "a": "Yes. Every feature shown is generally available as of 27 November 2026; site filters, dynamic rules, full workload backup and Entra backup are preview and stay out of the demo."
    }
   ],
   "related": [

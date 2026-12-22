@@ -4,6 +4,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import AnimatedContent from '@/components/AnimatedContent';
+import StepDeck from '@/components/seo/StepDeck';
 import BookingEmbed from '@/components/BookingEmbed';
 import {
     Cloud, Shield, Cog, Eye, Database, Users, RefreshCw, ArrowRight, ArrowLeft,
@@ -167,25 +168,8 @@ const SolutionTemplate = () => {
                                     How It Works
                                 </h2>
                             </AnimatedContent>
-                            <div className="space-y-6">
-                                {solution.process_steps.map((step, i) => (
-                                    <motion.div
-                                        key={i}
-                                        initial={{ opacity: 0, x: -30 }}
-                                        whileInView={{ opacity: 1, x: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{ delay: i * 0.1 }}
-                                        className="flex gap-6 items-start"
-                                    >
-                                        <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[#FFD700]/10 border border-[#FFD700]/20 flex items-center justify-center">
-                                            <span className="font-bold text-[#FFD700] font-heading text-lg">{i + 1}</span>
-                                        </div>
-                                        <div className="glass-card p-5 flex-1">
-                                            <h3 className="font-bold text-foreground font-heading mb-1">{step.step}</h3>
-                                            <p className="text-sm text-muted-foreground">{step.description}</p>
-                                        </div>
-                                    </motion.div>
-                                ))}
+                            <div className="lg:px-16">
+                                <StepDeck key={solution.slug} title="How it works" guide="buzz" steps={solution.process_steps.map((x) => ({ title: x.step, detail: x.description }))} />
                             </div>
                         </div>
                     </section>

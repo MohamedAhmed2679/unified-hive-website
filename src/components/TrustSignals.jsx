@@ -6,7 +6,7 @@ import AnimatedContent from '@/components/AnimatedContent';
 export const FRAMEWORKS = ['SOC 2', 'ISO 27001', 'HIPAA', 'GDPR'];
 
 const TrustSignals = () => (
-  <section className="bg-[#121519] border-t border-b border-white/[0.06] py-16 px-4 sm:px-6 lg:px-8" aria-labelledby="compliance-help">
+  <section className="dark bg-[#121519] border-t border-b border-white/[0.06] py-16 px-4 sm:px-6 lg:px-8" aria-labelledby="compliance-help">
     <div className="max-w-3xl mx-auto text-center">
       <h2 id="compliance-help" className="text-2xl md:text-3xl font-bold font-heading text-white">We help organizations achieve SOC 2, ISO 27001, HIPAA and more</h2>
       <p className="mt-4 text-white/70">We find the gaps, put the security controls in place and prepare the evidence. An independent auditor issues the SOC 2 report or ISO certificate.</p>

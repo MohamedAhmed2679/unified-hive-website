@@ -56,7 +56,7 @@ const OutcomesPage = () => (
       </ul>
     </section>
 
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#121519] border-y border-white/[0.06]">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 dark bg-[#121519] border-y border-white/[0.06]">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold font-heading text-foreground text-center">The four outcomes we work toward</h2>
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">

@@ -35,7 +35,7 @@ const Testimonials = () => {
   const doubled = [...customers, ...customers, ...customers];
 
   return (
-    <section className="bg-[#0C0E11] py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" aria-label="Our customers">
+    <section className="dark bg-[#0C0E11] py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" aria-label="Our customers">
       <div className="max-w-6xl mx-auto">
         <AnimatedContent type="text" className="text-center mb-14">
           <span className="inline-block text-xs uppercase tracking-widest text-[#FFD700] font-semibold mb-3">

@@ -182,7 +182,7 @@ const PricingEngagePage = () => {
  <textarea name="notes"value={formData.notes} onChange={handleInputChange} rows={3} className="w-full p-3 border rounded-lg text-base"></textarea>
  </div>
 
- <Button type="submit"className="w-full bg-[#FFD700] text-foreground hover:bg-[#E5C100] font-bold py-4 min-h-[50px]"disabled={isSubmitting}>
+ <Button type="submit"className="w-full bg-[#FFD700] text-[#0C0E11] hover:bg-[#E5C100] font-bold py-4 min-h-[50px]"disabled={isSubmitting}>
  {isSubmitting ? <Loader2 className="animate-spin"/> :"Submit Inquiry"}
  </Button>
  </form>

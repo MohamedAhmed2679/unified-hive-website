@@ -1,5 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Check } from 'lucide-react';
+import StepDeck from '@/components/seo/StepDeck';
 import { tokenizeInline } from '@/content/seo/site';
 
 export const InlineText = ({ text }) => (
@@ -22,12 +25,58 @@ export const InlineText = ({ text }) => (
   </>
 );
 
+const GUIDES = {
+  buzz: { name: 'Buzz', src: '/characters/buzz-sm.webp', alt: 'Buzz, the robot bee' },
+  hex: { name: 'Hex', src: '/characters/hex-sm.webp', alt: 'Hex, the guardian bee' },
+};
+
+/* Buzz speaks from the left, Hex answers from the right. */
+export const GuideChat = ({ lines }) => {
+  const still = useReducedMotion();
+  return (
+  <motion.div initial={still ? false : 'off'} whileInView="on" viewport={{ once: true, amount: 0.4 }} className="not-prose space-y-4 rounded-2xl border border-border bg-muted/40 p-4 sm:p-6" role="group" aria-label="Conversation between Buzz and Hex">
+    {lines.map((l, i) => {
+      const g = GUIDES[l.who];
+      const right = l.who === 'hex';
+      return (
+        <motion.div key={i} variants={{ off: { opacity: 0, y: 24, x: right ? 40 : -40, scale: 0.9 }, on: { opacity: 1, y: 0, x: 0, scale: 1 } }} transition={{ type: 'spring', stiffness: 160, damping: 16, delay: i * 0.7 }} className={`flex items-end gap-3 ${right ? 'flex-row-reverse' : ''}`}>
+          <motion.img animate={still ? {} : { y: [0, -4, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut', delay: i * 0.4 }} src={g.src} alt={g.alt} width="56" height="56" loading="lazy" className={`h-12 w-12 shrink-0 rounded-full bg-[#0C0E11] object-cover ring-2 sm:h-14 sm:w-14 ${right ? 'ring-[#FFD700]' : 'ring-[#06B6D4]'}`} />
+          <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-base leading-relaxed ${right ? 'rounded-br-sm bg-[#FFD700]/20 dark:bg-[#FFD700]/15' : 'rounded-bl-sm border border-border bg-white dark:bg-white/[0.06]'}`}>
+            <span className={`mb-0.5 block text-xs font-bold ${right ? 'text-[#8A5A00] dark:text-[#FFD700]' : 'text-[#0E7490] dark:text-[#22D3EE]'}`}>{g.name}</span>
+            <p className="m-0 text-foreground">{l.text}</p>
+          </div>
+        </motion.div>
+      );
+    })}
+  </motion.div>
+  );
+};
+
+/* "Label: text" items become cards that tick in one by one. */
+const CheckCards = ({ items }) => {
+  const still = useReducedMotion();
+  return (
+    <ul className="grid gap-3">
+      {items.map((t, j) => {
+        const m = t.match(/^([^:\[\]]{3,80}): (.+)$/s);
+        return (
+          <motion.li key={j} initial={still ? false : { opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.4, delay: Math.min(j, 6) * 0.08 }} whileHover={still ? undefined : { x: 6 }} className="flex gap-3 rounded-xl border border-border bg-white p-4 text-base dark:bg-white/[0.04]">
+            <motion.span initial={still ? false : { scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.2 + Math.min(j, 6) * 0.08 }} className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#FFD700] text-[#0C0E11]"><Check size={14} aria-hidden="true" /></motion.span>
+            <span className="min-w-0 break-words">{m ? <><strong className="block text-foreground">{m[1]}</strong><InlineText text={m[2]} /></> : <InlineText text={t} />}</span>
+          </motion.li>
+        );
+      })}
+    </ul>
+  );
+};
+
 const RichText = ({ blocks = [] }) => (
   <div className="space-y-5 text-base md:text-lg leading-relaxed text-foreground/85">
     {blocks.map((b, i) => {
-      if (b.h2) return <h2 key={i} className="text-2xl md:text-3xl font-bold text-foreground font-heading pt-6">{b.h2}</h2>;
+      if (b.h2) return <motion.h2 key={i} initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }} className="text-2xl md:text-3xl font-bold text-foreground font-heading pt-6">{b.h2}</motion.h2>;
       if (b.h3) return <h3 key={i} className="text-xl font-bold text-foreground font-heading pt-2">{b.h3}</h3>;
       if (b.p) return <p key={i}><InlineText text={b.p} /></p>;
+      if (b.chat) return <GuideChat key={i} lines={b.chat} />;
       if (b.img) {
         return (
           <figure key={i} className="py-2">
@@ -37,6 +86,8 @@ const RichText = ({ blocks = [] }) => (
         );
       }
       if (b.ul) {
+        const links = b.ul.every((t) => /^\[/.test(t));
+        if (!links) return <CheckCards key={i} items={b.ul} />;
         return (
           <ul key={i} className="list-disc pl-6 space-y-2">
             {b.ul.map((item, j) => <li key={j}><InlineText text={item} /></li>)}
@@ -44,11 +95,8 @@ const RichText = ({ blocks = [] }) => (
         );
       }
       if (b.ol) {
-        return (
-          <ol key={i} className="list-decimal pl-6 space-y-2">
-            {b.ol.map((item, j) => <li key={j}><InlineText text={item} /></li>)}
-          </ol>
-        );
+        const head = [...blocks.slice(0, i)].reverse().find((x) => x.h2 || x.h3);
+        return <StepDeck key={i} steps={b.ol} title={head ? head.h3 || head.h2 : 'Steps'} renderText={(t) => <InlineText text={t} />} />;
       }
       return null;
     })}

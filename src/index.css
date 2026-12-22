@@ -380,3 +380,10 @@ h6 {
       box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
+/* Brand gold and cyan are too pale for text on light surfaces. Use deeper shades there;
+   anything inside a .dark area keeps the bright brand colours. */
+:root { --gold-text: #8A5A00; --cyan-text: #0E7490; }
+.dark { --gold-text: #FFD700; --cyan-text: #06B6D4; color-scheme: dark; }
+.text-\[\#FFD700\] { color: var(--gold-text); }
+.text-\[\#06B6D4\] { color: var(--cyan-text); }
+[class~="bg-[#0C0E11]"], [class~="bg-[#121519]"], [class~="bg-[#001F3F]"], [class~="from-[#001F3F]"], footer { --gold-text: #FFD700; --cyan-text: #22D3EE; }

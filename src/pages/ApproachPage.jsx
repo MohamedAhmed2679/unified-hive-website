@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import AnimatedContent from '@/components/AnimatedContent';
+import StepDeck from '@/components/seo/StepDeck';
 import { Button } from '@/components/ui/button';
 import {
   Search, PenTool, Rocket, TrendingUp, ArrowRight, FileText, CheckCircle2, ShieldCheck,
@@ -67,6 +68,7 @@ const ApproachPage = () => (
     </section>
 
     <section className="pb-20 px-4 sm:px-6 lg:px-8" aria-label="Delivery method">
+      <div className="mx-auto mb-14 max-w-5xl lg:px-16"><StepDeck title="Our four phases" guide="buzz" steps={phases.map((x) => ({ title: x.title, detail: `${x.text} ${x.time}.` }))} /></div>
       <ol className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         {phases.map(({ n, title, icon: Icon, time, text, out }, i) => (
           <AnimatedContent key={title} type="fade" delay={i * 0.08}>
@@ -88,7 +90,7 @@ const ApproachPage = () => (
       </ol>
     </section>
 
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#121519] border-y border-white/[0.06]">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 dark bg-[#121519] border-y border-white/[0.06]">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold font-heading text-foreground text-center">How we work with you</h2>
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">

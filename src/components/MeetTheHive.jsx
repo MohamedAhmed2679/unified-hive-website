@@ -19,7 +19,7 @@ const ROWS = [
 ];
 
 const MeetTheHive = () => (
-  <section className="bg-[#0C0E11] text-white py-20 overflow-hidden" id="meet-the-hive">
+  <section className="dark bg-[#0C0E11] text-white py-20 overflow-hidden" id="meet-the-hive">
     <div className="container mx-auto px-4 max-w-6xl">
       <div className="text-center max-w-2xl mx-auto mb-12">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#06B6D4]">Meet the hive</p>

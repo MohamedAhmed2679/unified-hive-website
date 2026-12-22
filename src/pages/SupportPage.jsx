@@ -62,7 +62,7 @@ const SupportPage = () => {
       </ul>
     </section>
 
-    <section id="ticket" className="py-16 px-4 sm:px-6 lg:px-8 bg-[#121519] border-y border-white/[0.06] scroll-mt-24">
+    <section id="ticket" className="py-16 px-4 sm:px-6 lg:px-8 dark bg-[#121519] border-y border-white/[0.06] scroll-mt-24">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_2fr] gap-10 items-start">
         <aside className="lg:sticky lg:top-28 space-y-6">
           <div>

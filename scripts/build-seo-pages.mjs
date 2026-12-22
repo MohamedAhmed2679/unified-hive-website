@@ -61,6 +61,7 @@ function blocksHtml(blocks = []) {
     if (b.h2) return `<h2>${esc(b.h2)}</h2>`;
     if (b.h3) return `<h3>${esc(b.h3)}</h3>`;
     if (b.p) return `<p>${inline(b.p)}</p>`;
+    if (b.chat) return b.chat.map((l) => `<p><strong>${l.who === 'hex' ? 'Hex' : 'Buzz'}:</strong> ${esc(l.text)}</p>`).join('');
     if (b.img) return `<figure><img src="${esc(b.img)}" alt="${esc(b.alt)}" width="${b.w}" height="${b.h}"><figcaption>${esc(b.caption)}</figcaption></figure>`;
     if (b.ul) return `<ul>${b.ul.map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`;
     if (b.ol) return `<ol>${b.ol.map((i) => `<li>${inline(i)}</li>`).join('')}</ol>`;

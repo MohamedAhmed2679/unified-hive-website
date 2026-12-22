@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useDragControls } from 'framer-motion';
 import { X, ArrowRight, ArrowLeft, Map } from 'lucide-react';
 import Bee3D from '@/components/Bee3D';
 
@@ -102,84 +102,53 @@ const HiveGuide = () => {
     return () => window.removeEventListener('uh:start-tour', h);
   });
 
-  /* ── Roaming: the character flies around the whole screen ── */
-  const [pos, setPos] = useState({ x: 0, y: 0, home: true });
-  const [dir, setDir] = useState(-1); // -1 flying left, 1 flying right
+  /* ── Position: the guide stays where it is. It only moves when a visitor drags it. ── */
+  const [dir, setDir] = useState(0); // leans toward the drag direction
   const mx = useMotionValue(0), my = useMotionValue(0);
-  const pausedUntil = useRef(0);
-  const flight = useRef([]);
-  const trickRef = useRef(null);
+  const controls = useDragControls();
+  const box = useRef(null);
   const dragged = useRef(false);
+  const [side, setSide] = useState({ left: true, up: true }); // where the speech card opens
   const [action, setAction] = useState(null); // 'grab' | 'spin' | 'flip' | null
   const [quip, setQuip] = useState(null);
   const say = (text, ms = 1800) => { setQuip(text); clearTimeout(say.t); say.t = setTimeout(() => setQuip(null), ms); };
-  useEffect(() => {
-    const sp = { type: 'spring', stiffness: 22, damping: 11, mass: 1.4 };
-    const a = animate(mx, pos.x, sp), b = animate(my, pos.y, sp);
-    flight.current = [a, b];
-    const t = setTimeout(() => setDir(0), 2200);
-    return () => { a.stop(); b.stop(); clearTimeout(t); };
-  }, [pos.x, pos.y]);
-  const reduce = useRef(false);
-  useEffect(() => {
-    try { reduce.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { /* ignore */ }
-  }, []);
-  // Offsets are relative to the home spot (bottom-right), so negative x = left, negative y = up
-  const pickSpot = () => {
-    const w = window.innerWidth, h = window.innerHeight;
-    const size = w < 768 ? 96 : 120;
-    const maxX = w - size - 40, maxY = h - size - 220;
-    return { x: Math.round(Math.random() * maxX), y: Math.round(Math.random() * Math.max(maxY, 0)) };
+  const [limits, setLimits] = useState({ left: 0, right: 0, top: 0, bottom: 0 });
+  // Keep the character on screen: offsets are measured from its dock at the bottom right
+  const settle = () => {
+    const el = box.current; if (!el) return;
+    const r = el.getBoundingClientRect(), w = window.innerWidth, h = window.innerHeight;
+    const homeX = r.left - mx.get(), homeY = r.top - my.get();
+    const lim = { left: 8 - homeX, right: Math.max(8 - homeX, w - r.width - 8 - homeX), top: 80 - homeY, bottom: Math.max(80 - homeY, h - r.height - 8 - homeY) };
+    mx.set(Math.min(lim.right, Math.max(lim.left, mx.get()))); my.set(Math.min(lim.bottom, Math.max(lim.top, my.get())));
+    setLimits(lim);
+    const x = homeX + mx.get() + r.width / 2, y = homeY + my.get() + r.height / 2;
+    setSide({ left: x > w / 2, up: y > h / 2 });
   };
   useEffect(() => {
-    if (open || reduce.current) { setPos((p) => (p.home ? p : { x: 0, y: 0, home: true })); return; }
-    let t;
-    const fly = () => {
-      if (Date.now() < pausedUntil.current || action === 'grab') { t = setTimeout(fly, 1500); return; }
-      setPos((p) => {
-        // alternate: roam somewhere, then sometimes come home to rest
-        // pick a new random spot far enough from the current one; only rarely rest at home
-        let spot = pickSpot(), tries = 0;
-        while (Math.hypot(spot.x - p.x, spot.y - p.y) < 260 && tries++ < 8) spot = pickSpot();
-        const next = !p.home && Math.random() < 0.1 ? { x: 0, y: 0, home: true } : { ...spot, home: false };
-        // do a random trick after landing
-        setTimeout(() => { if (!dragged.current && trickRef.current) trickRef.current(); }, 2300 + Math.random() * 800);
-        setDir(next.x < p.x ? -1 : 1);
-        return next;
-      });
-      t = setTimeout(fly, 60000);
-    };
-    t = setTimeout(fly, 60000);
-    return () => clearTimeout(t);
-  }, [open, action]);
+    try { const [x, y] = JSON.parse(store.get('uh_guide_pos') || '[0,0]'); mx.set(Number(x) || 0); my.set(Number(y) || 0); } catch { /* ignore */ }
+    const t = setTimeout(settle, 60);
+    window.addEventListener('resize', settle);
+    return () => { clearTimeout(t); window.removeEventListener('resize', settle); };
+  }, []);
 
   /* ── Drag & play ── */
   const GRAB = ['Hey! Put me down!', 'Whoa, easy!', 'Bzzzt! Where are we going?', 'I can fly, you know.'];
   const LAND = ['Wheee!', 'Again! Again!', 'Zero Trust, zero drama.', 'Nice throw!', 'Secured. Automated. Handled.'];
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
-  const onDragStart = () => { flight.current.forEach((c) => c.stop()); document.body.style.userSelect = 'none'; dragged.current = true; setOpen(false); setAction('grab'); say(pick(GRAB), 2500); };
+  const onDragStart = () => { document.body.style.userSelect = 'none'; dragged.current = true; setOpen(false); setAction('grab'); say(pick(GRAB), 2500); };
   const onDrag = (_, info) => { if (Math.abs(info.velocity.x) > 40) setDir(info.velocity.x < 0 ? -1 : 1); };
-  const onDragEnd = (_, info) => {
+  const onDragEnd = () => {
     document.body.style.userSelect = '';
-    const fast = Math.hypot(info.velocity.x, info.velocity.y) > 900;
-    setAction(fast ? 'flip' : 'spin'); say(fast ? 'Wheee!' : pick(LAND));
-    pausedUntil.current = Date.now() + 9000;
-    setTimeout(() => {
-      setPos({ x: mx.get(), y: my.get(), home: Math.abs(mx.get()) < 20 && Math.abs(my.get()) < 20 });
-      setAction(null); setDir(0);
-    }, fast ? 1100 : 900);
+    setDir(0); setAction('spin'); say(pick(LAND));
+    settle();
+    store.set('uh_guide_pos', JSON.stringify([Math.round(mx.get()), Math.round(my.get())]));
+    setTimeout(() => setAction(null), 900);
     setTimeout(() => { dragged.current = false; }, 50);
   };
   const emote = (name, line, ms = 1300) => { setAction(name); if (line) say(line); clearTimeout(emote.t); emote.t = setTimeout(() => setAction(null), ms); };
   const HELLO = ['Hi there!', 'Need a hand?', 'Click me for a tour!', 'Psst, try dragging me.', 'Bzz bzz!'];
-  const TRICKS = ['hop', 'wave', 'roll', 'nod', 'peek', 'shake', 'dance', 'kick', 'loop', 'spin', 'happy'];
-  trickRef.current = () => { if (open || action) return; emote(pick(TRICKS), null, 1400); };
   const onHoverStart = () => { if (!dragged.current && !action) emote(Math.random() < 0.5 ? 'hop' : 'wave', pick(HELLO), 900); };
   const onDouble = () => { setAction('flip'); say(pick(LAND)); setTimeout(() => setAction(null), 1100); };
-  const vw = typeof window !== 'undefined' ? window.innerWidth : 1200, vh = typeof window !== 'undefined' ? window.innerHeight : 800;
-  // depth: higher on screen = further away = smaller
-  const depth = typeof window !== 'undefined' ? Math.max(0.72, 1 + pos.y / (window.innerHeight * 1.6)) : 1;
-
   const body = useMemo(() => {
     if (tourStep) return { title: tourStep.title, text: tourStep.text };
     if (intro) return { title: "Hi, I'm Hex", text: "Welcome to Unified Hive. Build, Automate, Secure, Manage: all in one hive. Want a one-minute tour of the site?" };
@@ -187,9 +156,19 @@ const HiveGuide = () => {
   }, [tourStep, intro, tip, ch.name]);
 
   if (['/login', '/signup', '/dashboard'].includes(path)) return null;
+  // On phones the step slides have their own guide, so the docked one would only cover them
+  if (step === null && /^\/(blog|solutions|approach)(\/|$)/.test(path) && typeof window !== 'undefined' && window.innerWidth < 768) return null;
 
+  const px = typeof window !== 'undefined' && window.innerWidth < 768 ? 72 : 104;
   return (
-    <div className="fixed top-[84px] left-3 md:left-5 z-[1200] flex flex-row-reverse items-start gap-1 pointer-events-none" aria-live="polite">
+    <motion.div
+      ref={box}
+      className="pointer-events-none fixed bottom-24 right-3 z-[1200] md:bottom-28 md:right-5"
+      style={{ x: mx, y: my }}
+      drag dragListener={false} dragControls={controls} dragMomentum={false} dragElastic={0} dragConstraints={limits}
+      onDragStart={onDragStart} onDrag={onDrag} onDragEnd={onDragEnd}
+      aria-live="polite"
+    >
       <AnimatePresence>
         {open && (
           <motion.div
@@ -198,7 +177,7 @@ const HiveGuide = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.22 }}
-            className="pointer-events-auto mt-6 w-[min(300px,calc(100vw-130px))] rounded-2xl border border-[#FFD700]/30 bg-[#121519]/95 backdrop-blur p-4 text-white shadow-2xl"
+            className={`pointer-events-auto absolute w-[min(300px,calc(100vw-120px))] ${side.left ? 'right-full mr-2' : 'left-full ml-2'} ${side.up ? 'bottom-0' : 'top-0'} rounded-2xl border border-[#FFD700]/30 bg-[#121519]/95 backdrop-blur p-4 text-white shadow-2xl dark`}
             role="dialog"
             aria-label={`${ch.name}, your guide`}
           >
@@ -228,21 +207,13 @@ const HiveGuide = () => {
         )}
       </AnimatePresence>
 
-      {/* Full-body character: roams the page with a 3D tilt, rests at home when talking */}
+      {/* Full-body character: stays in its dock until someone drags it */}
       <motion.div
         className="pointer-events-auto relative shrink-0"
-        style={{ perspective: 600, x: mx, y: my, touchAction: 'none' }}
-        animate={{ scale: action === 'grab' ? 1.12 : depth }}
-        drag
-        dragMomentum
-        dragElastic={0.15}
-        dragTransition={{ power: 0.25, timeConstant: 220 }}
-        dragConstraints={{ left: -10, right: vw - 150, top: -60, bottom: vh - 260 }}
-        onDragStart={onDragStart}
-        onDrag={onDrag}
-        onDragEnd={onDragEnd}
+        style={{ perspective: 600, touchAction: 'none' }}
+        animate={{ scale: action === 'grab' ? 1.12 : 1 }}
+        onPointerDown={(e) => controls.start(e)}
         onDoubleClick={onDouble}
-        whileDrag={{ cursor: 'grabbing' }}
       >
         <AnimatePresence>
           {quip && (
@@ -258,18 +229,18 @@ const HiveGuide = () => {
         <AnimatePresence mode="wait">
           <motion.button
             key={who}
-            onClick={() => { if (dragged.current) return; setMuted(false); store.set('uh_guide_muted', '0'); setOpen((o) => !o); emote(['happy', 'nod', 'spin'][Math.floor(Math.random() * 3)], null, 1200); }}
+            onClick={() => { if (dragged.current) return; setMuted(false); store.set('uh_guide_muted', '0'); settle(); setOpen((o) => !o); emote(['happy', 'nod', 'spin'][Math.floor(Math.random() * 3)], null, 1200); }}
             onHoverStart={onHoverStart}
-            initial={{ x: 160, y: -60, rotateY: -60, opacity: 0 }}
-            animate={{ x: 0, y: 0, rotateY: 0, opacity: 1 }}
-            exit={{ x: 160, y: -80, rotateY: 60, opacity: 0 }}
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.8, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 70, damping: 14 }}
             className="relative cursor-grab bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] rounded-2xl"
             style={{ transformStyle: 'preserve-3d' }}
             aria-label={open ? `Hide ${ch.name}` : `Talk to ${ch.name}, your guide (you can drag me)`}
             title="Click to talk, drag to play, double-click for a trick"
           >
-            {/* banking/turning toward the direction of flight */}
+            {/* leans toward the drag direction */}
             <motion.div
               animate={{ rotateZ: dir * 7 }}
               transition={{ type: 'spring', stiffness: 60, damping: 12 }}
@@ -277,7 +248,7 @@ const HiveGuide = () => {
             >
               {/* idle hover + gentle 3D sway */}
               <motion.div
-                animate={{ y: [0, -10, 0, -6, 0] }}
+                animate={{ y: [0, -4, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
                 whileHover={{ scale: 1.1, rotateY: -18 }}
                 style={{ transformStyle: 'preserve-3d' }}
@@ -286,7 +257,7 @@ const HiveGuide = () => {
                   who={who}
                   turn={dir}
                   action={action}
-                  size={typeof window !== 'undefined' && window.innerWidth < 768 ? 96 : 124}
+                  size={px}
                   fallback={<img src={ch.img} alt="" draggable="false" className="absolute inset-0 h-full w-full object-contain select-none" />}
                   className="drop-shadow-[0_14px_14px_rgba(0,0,0,0.3)]"
                 />
@@ -298,12 +269,12 @@ const HiveGuide = () => {
         </AnimatePresence>
         {/* ground shadow shrinks as the character goes "further" away */}
         <motion.span
-          animate={{ scaleX: [1, 0.8, 1, 0.85, 1], opacity: pos.home ? [0.35, 0.2, 0.35, 0.22, 0.35] : 0 }}
+          animate={{ scaleX: [1, 0.8, 1, 0.85, 1], opacity: [0.35, 0.2, 0.35, 0.22, 0.35] }}
           transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -bottom-2 left-1/2 h-2 w-14 -translate-x-1/2 rounded-full bg-black/40 blur-[3px]"
+          className="absolute -bottom-2 left-1/2 -ml-7 h-2 w-14 rounded-full bg-black/40 blur-[3px]"
         />
       </motion.div>
-    </div>
+    </motion.div>
   );
 };
 

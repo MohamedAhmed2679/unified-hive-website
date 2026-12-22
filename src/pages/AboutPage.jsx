@@ -276,7 +276,7 @@ const AboutPage = () => {
  <div className="space-y-8">
  {milestones.map((milestone, index) => (
  <AnimatedContent type="fade"key={index} delay={index * 0.1} className="flex items-start gap-6">
- <div className="bg-[#FFD700] text-foreground font-bold px-4 py-2 rounded-lg text-lg flex-shrink-0 font-heading">
+ <div className="bg-[#FFD700] text-[#0C0E11] font-bold px-4 py-2 rounded-lg text-lg flex-shrink-0 font-heading">
  {milestone.year}
  </div>
  <div className="flex-1 bg-white/[0.03] dark:bg-white/[0.03] rounded-lg p-4">
@@ -291,7 +291,7 @@ const AboutPage = () => {
  <MeetTheHive />
 
  {/* Culture Section */}
- <section className="bg-[#0C0E11] text-white py-20">
+ <section className="dark bg-[#0C0E11] text-white py-20">
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
  <AnimatedContent type="text"className="text-center mb-12">
  <h2 className="text-3xl md:text-4xl font-bold mb-6 font-heading">
@@ -349,7 +349,7 @@ const AboutPage = () => {
  <div className="flex flex-col sm:flex-row gap-4 justify-center">
  <Button
  asChild
- className="bg-[#FFD700] hover:bg-[#E5C100] text-foreground font-semibold text-lg px-10 py-6 transition-all duration-200 hover:shadow-xl dark:shadow-black/30 tap-target"
+ className="bg-[#FFD700] hover:bg-[#E5C100] text-[#0C0E11] font-semibold text-lg px-10 py-6 transition-all duration-200 hover:shadow-xl dark:shadow-black/30 tap-target"
  onClick={() => UHAnalytics.trackClick('book_demo', 'about_cta')}
  >
  <Link to="/book-demo">

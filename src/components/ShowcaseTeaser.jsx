@@ -17,7 +17,7 @@ const ShowcaseTeaser = () => (
       </div>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {SHOWCASES.map((s) => s.shots[0] && (
-          <Link key={s.id} to={`/showcase#${s.id}`} className="group block overflow-hidden rounded-2xl border border-border bg-[#0C0E11] shadow-xl">
+          <Link key={s.id} to={`/showcase#${s.id}`} className="dark group block overflow-hidden rounded-2xl border border-border bg-[#0C0E11] shadow-xl">
             <div className="overflow-hidden"><img src={s.shots[0].src} alt={s.shots[0].caption} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" /></div>
             <div className="flex items-center justify-between gap-4 p-5 text-white">
               <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-wider text-[#06B6D4]">{s.kicker}</p><h3 className="mt-1 text-xl font-bold font-heading">{s.name}</h3><p className="mt-1 text-sm text-white/60">{s.hook}</p></div>

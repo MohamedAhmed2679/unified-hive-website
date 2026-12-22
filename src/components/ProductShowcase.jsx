@@ -54,7 +54,7 @@ const ProductCard = ({ p }) => (
     <div className="p-6 flex-1 flex flex-col">
       <div className="flex items-center justify-between gap-3">
         <span className="text-xs font-semibold uppercase tracking-wider text-[#06B6D4]">{p.category}</span>
-        <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${p.status === 'Live' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-[#FFD700]/15 text-[#FFD700]'}`}>{p.status}</span>
+        <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${p.status === 'Live' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-[#FFD700]/15 text-[#FFD700]'}`}>{p.status}</span>
       </div>
       <h3 className="mt-3 text-2xl font-bold font-heading text-foreground">{p.name}</h3>
       <p className="mt-1 text-sm font-medium text-foreground/80">{p.tagline}</p>

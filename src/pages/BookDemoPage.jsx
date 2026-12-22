@@ -116,7 +116,7 @@ const BookDemoPage = () => {
         <div className="bg-white dark:bg-[#121519] p-8 rounded-full shadow-inner mb-6 border border-gray-100 dark:border-white/[0.06]">
             <Calendar className="w-16 h-16 text-[#001F3F] dark:text-[#FFD700] opacity-80" />
         </div>
-        <h4 className="text-xl font-bold font-heading mb-4">Ready to align your IT strategy?</h4>
+        <h4 className="text-xl font-bold font-heading mb-4 text-foreground">Ready to align your IT strategy?</h4>
         <p className="text-muted-foreground mb-8 max-w-sm mx-auto">Click the button below to seamlessly open our scheduling portal in a new tab.</p>
         <a 
             href="https://outlook.office.com/book/UnifiedHive4@Unifiedhive.com/" 

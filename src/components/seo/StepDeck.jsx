@@ -140,9 +140,9 @@ const StepDeck = ({ steps, renderText = (t) => t, guide = 'hex', title = 'Steps'
                 key={hasDetail ? i : 'one'} custom={dir}
                 initial={still ? false : { opacity: 0, x: dir * 90, rotateY: dir * 14 }} animate={{ opacity: 1, x: 0, rotateY: 0 }} exit={still ? { opacity: 0 } : { opacity: 0, x: dir * -90, rotateY: dir * -14 }}
                 transition={{ duration: 0.32, ease: 'easeOut' }}
-                drag={still ? false : 'x'} dragSnapToOrigin dragElastic={0.35} dragConstraints={{ left: 0, right: 0 }} style={{ touchAction: 'pan-y' }}
-                onDragEnd={(_, info) => { if (info.offset.x < -70) go(i + 1); else if (info.offset.x > 70) go(i - 1); }}
-                className={`relative grid cursor-grab items-center gap-6 active:cursor-grabbing ${hasDetail ? 'md:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]' : ''}`}
+                style={{ touchAction: 'pan-y' }}
+                onPanEnd={(_, info) => { if (Math.abs(info.offset.x) < Math.abs(info.offset.y)) return; if (info.offset.x < -70) go(i + 1); else if (info.offset.x > 70) go(i - 1); }}
+                className={`deck-slide relative grid items-center gap-6 ${hasDetail ? 'md:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]' : ''}`}
               >
                 {hasDetail && (
                   <div className="min-w-0" aria-live="polite">

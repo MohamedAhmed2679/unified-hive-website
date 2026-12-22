@@ -1,6 +1,8 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Play, Pause, Check, List, Presentation, RotateCcw } from 'lucide-react';
+import PortalBoard from './PortalBoard';
+import { PATH_SHOTS } from '@/content/seo/portalShots';
 
 /*
  * Steps as slides. Hex flies from item to item with an arrow, showing where to click.
@@ -10,11 +12,12 @@ export function parseStep(s) {
   if (typeof s !== 'string') return { title: s.title, detail: s.detail || '', path: [] };
   const m = s.match(/^(.*?)\. Go to (.+?)\.(?:\s+(.*))?$/);
   if (!m) return { title: s, detail: '', path: [] };
-  return { title: m[1], path: m[2].split(' → ').map((x) => x.trim()).filter(Boolean), detail: m[3] || '' };
+  return { title: m[1], path: m[2].split(' → ').map((x) => x.trim()).filter(Boolean), detail: m[3] || '', shots: PATH_SHOTS[m[2]] };
 }
 
 const plain = (t) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 const SEG_MS = 1150;
+const SHOT_MS = 2100; // a portal picture needs longer to look at
 
 /* The list on the right: rows, plus the guide and arrow that move to the active row. */
 const Board = ({ rows, active, label, onPick, still, guide }) => {
@@ -93,9 +96,9 @@ const StepDeck = ({ steps, renderText = (t) => t, guide = 'hex', title = 'Steps'
   useEffect(() => {
     if (!inView || asList || !hasPaths || segDone || held.current) return undefined;
     if (still) { setSeg(rows.length - 1); return undefined; }
-    const t = setTimeout(() => setSeg((x) => x + 1), SEG_MS);
+    const t = setTimeout(() => setSeg((x) => x + 1), s.shots ? SHOT_MS : SEG_MS);
     return () => clearTimeout(t);
-  }, [inView, asList, hasPaths, segDone, seg, i, still, rows.length]);
+  }, [inView, asList, hasPaths, segDone, seg, i, still, rows.length, s]);
 
   useEffect(() => {
     if (!playing || !inView || !segDone) return undefined;
@@ -104,6 +107,7 @@ const StepDeck = ({ steps, renderText = (t) => t, guide = 'hex', title = 'Steps'
     return () => clearTimeout(t);
   }, [playing, inView, segDone, last, i, go, s]);
 
+  const pick = (k) => { if (hasPaths) { held.current = true; setPlaying(false); setSeg(k); } else go(k); };
   const onKey = (e) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
@@ -147,7 +151,9 @@ const StepDeck = ({ steps, renderText = (t) => t, guide = 'hex', title = 'Steps'
                     {s.detail && <motion.p initial={still ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="mt-3 break-words text-base leading-relaxed text-white/80">{renderText(s.detail)}</motion.p>}
                   </div>
                 )}
-                <Board rows={rows} active={active} still={still} guide={guide} label={hasPaths ? 'Follow the arrow' : `Step ${i + 1} of ${list.length}`} onPick={(k) => { if (hasPaths) { held.current = true; setPlaying(false); setSeg(k); } else go(k); }} />
+                {s.shots
+                  ? <PortalBoard rows={rows} shots={s.shots} active={active} still={still} guide={guide} onPick={pick} />
+                  : <Board rows={rows} active={active} still={still} guide={guide} label={hasPaths ? 'Follow the arrow' : `Step ${i + 1} of ${list.length}`} onPick={pick} />}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -160,6 +166,7 @@ const StepDeck = ({ steps, renderText = (t) => t, guide = 'hex', title = 'Steps'
           </div>
         </section>
       )}
+      {!asList && list.some((x) => x.shots) && <p className="mt-3 text-sm text-muted-foreground">Screens are from our own Microsoft 365 tenant, December 2026, with private details hidden. Microsoft changes its portals often, so yours may look a little different.</p>}
     </div>
   );
 };

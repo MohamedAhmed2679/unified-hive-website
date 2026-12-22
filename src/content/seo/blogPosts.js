@@ -8,6 +8,225 @@ import { campaignPosts } from './campaignPosts.js';
 
 const editorialPosts = [
   {
+ "slug": "microsoft-lists-equipment-licence-register",
+ "path": "/blog/microsoft-lists-equipment-licence-register",
+ "category": "Proof of Concept",
+ "date": "2026-12-22",
+ "image": "https://www.unifiedhive.com/og/equipment-register.jpg",
+ "title": "We built an equipment and licence register in Microsoft Lists",
+ "metaTitle": "Equipment and Licence Register in Microsoft Lists | Unified Hive",
+ "metaDescription": "See who has which device, which warranties end soon and which licences nobody uses. What we built in Microsoft Lists, and how to set up your own.",
+ "excerpt": "One place to see who has which laptop, which warranties end soon, and which software seats you pay for but don't use.",
+ "keywords": [
+  "Microsoft Lists asset register",
+  "IT equipment register",
+  "software licence tracker",
+  "Microsoft 365 asset management"
+ ],
+ "body": [
+  {
+   "chat": [
+    {
+     "who": "buzz",
+     "text": "I keep our laptop list in a spreadsheet. And a notebook. And my head."
+    },
+    {
+     "who": "hex",
+     "text": "Which one is right?"
+    },
+    {
+     "who": "buzz",
+     "text": "Depends on the day."
+    },
+    {
+     "who": "hex",
+     "text": "One list. One owner. Dates that change colour."
+    }
+   ]
+  },
+  {
+   "p": "Most small teams can't say straight away who has which laptop, or which subscriptions renew next month. We built a register for a fictional company, Atlas Trading, to show how far Microsoft Lists can take you before you need an asset system."
+  },
+  {
+   "img": "/showcase/atlas/equipment.webp",
+   "w": 1000,
+   "h": 494,
+   "alt": "Microsoft Lists register showing asset tag, item, type, holder, department, status and warranty end date",
+   "caption": "The equipment list: 32 devices, who holds each one, and when the warranty ends. All names are made up."
+  },
+  {
+   "h2": "What we built"
+  },
+  {
+   "ul": [
+    "Equipment: asset tag, item, who holds it, status and warranty end date.",
+    "Software licences: seats bought, seats used, cost per seat and renewal date.",
+    "Colours that warn you: green is fine, amber is due within 60 days and red is past.",
+    "Ready-made views: warranties ending, and equipment grouped by person for when somebody leaves."
+   ]
+  },
+  {
+   "h2": "The part that saves money"
+  },
+  {
+   "p": "The licence list compares seats bought with seats used. In our sample data, one product has 25 seats and only 13 in use. You'd want to know that before the renewal date, not after."
+  },
+  {
+   "img": "/showcase/atlas/licences.webp",
+   "w": 1000,
+   "h": 397,
+   "alt": "Microsoft Lists licence register with bars for seats used and coloured renewal dates",
+   "caption": "Amber bars show products where fewer than 70% of the seats are used. Vendors and costs are sample data."
+  },
+  {
+   "h2": "Build your own first version"
+  },
+  {
+   "ol": [
+    "Create the list. Go to Microsoft Lists → New list → Blank list → Create. Name it Equipment and save it to a team site, not to your own lists.",
+    "Add the date that matters. Go to Equipment → Add column → Date and time → Name: Warranty ends → Save. Add text columns for the asset tag and the person who holds the device.",
+    "Add a status. Go to Add column → Choice → In use, In stock, In repair, Retire → Save. Four choices are enough to start.",
+    "Colour the date. Go to Warranty ends → Column settings → Format this column → Format dates → Edit template → Save. Pick a warning colour for dates that are past or close.",
+    "Save a view for renewals. Go to Filter → Warranty ends → View menu → Save view as → Warranty ending. Now the useful question is one click away."
+   ]
+  },
+  {
+   "h2": "What it doesn't do"
+  },
+  {
+   "p": "It doesn't discover devices by itself. Somebody has to add and update the rows. If you already use Intune, that's a better source for managed laptops and phones, and a list like this suits the things Intune can't see: monitors, scanners, docks and subscriptions."
+  },
+  {
+   "p": "It also doesn't send renewal reminders yet. That needs a small Power Automate flow."
+  },
+  {
+   "h2": "Would this help your team?"
+  },
+  {
+   "p": "Try one question today: who has your oldest laptop? If it takes more than a minute, [book a short call](/book-demo) and we'll show you the working demo, or [see more screens](/showcase#atlas)."
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Do I need an extra licence for Microsoft Lists?",
+   "a": "Usually not. Microsoft Lists is included in most Microsoft 365 business plans. Check yours before you plan a rollout."
+  },
+  {
+   "q": "Can I import my current spreadsheet?",
+   "a": "Yes. When you create a list you can start from an Excel file. Tidy the column names first, and format the data as a table."
+  }
+ ],
+ "related": [
+  "/services/microsoft-365-support",
+  "/services/managed-intune",
+  "/blog/microsoft-lists-purchase-approvals"
+ ]
+},
+  {
+ "slug": "microsoft-lists-purchase-approvals",
+ "path": "/blog/microsoft-lists-purchase-approvals",
+ "category": "Proof of Concept",
+ "date": "2026-12-22",
+ "image": "https://www.unifiedhive.com/og/purchase-approvals.jpg",
+ "title": "Purchase approvals without a flow: Microsoft Lists and Approvals",
+ "metaTitle": "Purchase Approvals in Microsoft Lists | Unified Hive",
+ "metaDescription": "Ask for a purchase, get a decision and keep the record in one list. How we set up Microsoft Lists approvals, what we tested, and where it stops.",
+ "excerpt": "Ask for something, get a decision and keep the record in one list. No Power Automate flow needed for the first version.",
+ "keywords": [
+  "Microsoft Lists approvals",
+  "purchase approval Microsoft 365",
+  "Teams Approvals",
+  "approval workflow small business"
+ ],
+ "body": [
+  {
+   "chat": [
+    {
+     "who": "buzz",
+     "text": "I asked for new monitors in the group chat. Somebody sent a thumbs-up!"
+    },
+    {
+     "who": "hex",
+     "text": "Who? For how much?"
+    },
+    {
+     "who": "buzz",
+     "text": "The thumb didn't say."
+    },
+    {
+     "who": "hex",
+     "text": "Ask in the list. Decide in the list. The record keeps itself."
+    }
+   ]
+  },
+  {
+   "p": "Many small companies approve purchases in chats and corridors. It works until someone asks who agreed to what. We built a purchase request list for a fictional company, Atlas Trading, using the approvals feature that's built into Microsoft Lists."
+  },
+  {
+   "img": "/showcase/atlas/approvals.webp",
+   "w": 900,
+   "h": 176,
+   "alt": "Purchase requests list with approval status showing approved, requested and rejected",
+   "caption": "Three test requests: one approved, one waiting and one rejected. Companies and amounts are sample data."
+  },
+  {
+   "h2": "What we tested"
+  },
+  {
+   "ul": [
+    "We submitted three requests and named an approver for each.",
+    "We approved one and rejected one, straight from the list.",
+    "The third stays marked as Requested until someone decides.",
+    "The list records who answered. Opening a request shows when it was sent and who it is waiting for."
+   ]
+  },
+  {
+   "h2": "Set it up yourself"
+  },
+  {
+   "ol": [
+    "Turn approvals on. Go to Your list → Integrate → Approvals → Enable Approvals → Apply. The list gets an approval status column.",
+    "Ask for a decision. Go to Your request → Not submitted → Name → Approver(s) → Submit. The approver is notified through the Approvals app in Teams.",
+    "Decide. Go to Your request → Requested → Comments → Approve or Reject. Add a short comment so the reason is kept.",
+    "Keep a view for the approver. Go to Filter → Approval status → View menu → Save view as → Waiting for a decision. It gives the approver one place to start."
+   ]
+  },
+  {
+   "h2": "One thing that surprised us"
+  },
+  {
+   "p": "The built-in approval has its own status column. It doesn't update a Status column you made yourself. In our test, a request showed Approved in one column and still said Waiting in ours. Use one or the other, or add a small flow that keeps them in step."
+  },
+  {
+   "h2": "When you need more"
+  },
+  {
+   "p": "The person who asks picks the approver, so there's no rule such as 'over 1,000 goes to finance'. For amounts, departments or a second approver by rule, use a Power Automate flow. Our guide shows [how to build an approval flow](/blog/power-automate-workflows-small-business)."
+  },
+  {
+   "h2": "Would this help your team?"
+  },
+  {
+   "p": "Think of the last purchase you approved. Can you find it now? If not, [book a short call](/book-demo) and we'll show you the working demo, or [see more screens](/showcase#atlas)."
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Do I need Power Automate for this?",
+   "a": "Not for the first version. Approvals are built into Microsoft Lists. You need Power Automate for rules, reminders or updates to other columns."
+  },
+  {
+   "q": "Where does the approver respond?",
+   "a": "We answered in the list itself. The request panel also says the approver is notified through the Approvals app in Teams."
+  }
+ ],
+ "related": [
+  "/services/power-platform-development",
+  "/services/microsoft-365-support",
+  "/blog/microsoft-lists-equipment-licence-register"
+ ]
+},
+  {
     slug: 'sharepoint-policy-library-proof-of-concept',
     path: '/blog/sharepoint-policy-library-proof-of-concept',
     category: 'Proof of Concept',

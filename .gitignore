@@ -3,3 +3,4 @@ public/llms.txt
 dist/login/
 # Generated route pages in dist/ are committed, because the live server serves dist/ as is.
 dist/llms.txt
+__pycache__/

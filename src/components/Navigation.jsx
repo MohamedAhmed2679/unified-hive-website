@@ -126,7 +126,7 @@ const Navigation = () => {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center space-x-1">
+          <div className="hidden xl:flex items-center space-x-1">
             {navLinks.map((link) => (
               link.children ? (
                 <DropdownMenu key={link.name}>
@@ -164,7 +164,7 @@ const Navigation = () => {
           </div>
 
           {/* Desktop Utilities */}
-          <div className="hidden lg:flex items-center space-x-3">
+          <div className="hidden xl:flex items-center space-x-3">
             <button
               onClick={toggleTheme}
               className="relative p-2.5 rounded-full text-[#001F3F]/60 dark:text-white/60 hover:text-[#FFD700] transition-all duration-300 hover:bg-black/[0.04] dark:hover:bg-white/[0.04] tap-target overflow-hidden"
@@ -212,7 +212,7 @@ const Navigation = () => {
           </div>
 
           {/* Mobile */}
-          <div className="lg:hidden flex items-center gap-1">
+          <div className="xl:hidden flex items-center gap-1">
             <button
               onClick={toggleTheme}
               className="p-2.5 rounded-full text-[#001F3F]/60 dark:text-white/60 hover:text-[#FFD700] transition-all duration-300 tap-target relative z-50"
@@ -236,7 +236,7 @@ const Navigation = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed inset-0 bg-white/98 dark:bg-[#0C0E11]/98 backdrop-blur-2xl z-40 lg:hidden pt-24 px-6 overflow-y-auto"
+            className="fixed inset-0 bg-white/98 dark:bg-[#0C0E11]/98 backdrop-blur-2xl z-40 xl:hidden pt-24 px-6 overflow-y-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

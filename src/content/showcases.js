@@ -70,4 +70,27 @@ export const SHOWCASES = [
       { src: '/showcase/policies/home.webp', caption: 'Staff home page for the fictional Cedar Health Clinic' },
     ],
   },
+  {
+    id: 'atlas',
+    name: 'Equipment, Licences and Approvals',
+    kicker: 'Operations · Microsoft Lists and Approvals',
+    hook: 'Know what you have, what renews and who said yes.',
+    summary: 'A small operations hub for a fictional trading company. One list tracks devices and warranties, one tracks software seats and renewals, and one handles purchase requests with built-in approvals. All names, vendors and amounts are sample data.',
+    features: [
+      'Who holds each device, and when its warranty ends',
+      'Seats bought against seats used, with renewal dates',
+      'Purchase requests with approve and reject in the list',
+      'Colours that point out what needs attention',
+    ],
+    stack: ['Microsoft Lists', 'Approvals', 'SharePoint'],
+    url: '',
+    urlLabel: 'Runs in Microsoft Lists · Sample data',
+    article: '/blog/microsoft-lists-equipment-licence-register',
+    shots: [
+      { src: '/showcase/atlas/equipment.webp', caption: 'Equipment register: holder, status and warranty end date' },
+      { src: '/showcase/atlas/licences.webp', caption: 'Licence register: seats used, cost per seat and renewal date' },
+      { src: '/showcase/atlas/approvals.webp', caption: 'Purchase approvals: approved, requested and rejected' },
+      { src: '/showcase/atlas/requests.webp', caption: 'Purchase requests: who asked, how much and the decision' },
+    ],
+  },
 ];

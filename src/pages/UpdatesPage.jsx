@@ -6,6 +6,12 @@ import NewsletterSignup from '@/components/NewsletterSignup';
 
 /* Newest first. Keep entries factual; link to the page where people can see the thing. */
 export const UPDATES = [
+  { date: '2026-12-22', tag: 'Proof of concept', icon: Boxes, title: 'Equipment register and purchase approvals in Microsoft Lists',
+    text: 'Two more working demos: one shows who has which device and what renews next, the other handles purchase requests from question to decision.',
+    link: { to: '/showcase#atlas', label: 'See the screens' } },
+  { date: '2026-12-22', tag: 'Website', icon: Bot, title: 'Our guides are now animated',
+    text: 'Every step-by-step guide plays like slides. Hex moves through the menus and points at what to click. Prefer reading? Switch any guide to a list.',
+    link: { to: '/blog/mfa-for-everyone-with-conditional-access', label: 'Try one' } },
   { date: '2026-12-22', tag: 'Proof of concept', icon: Boxes, title: 'A policy library built in SharePoint',
     text: "See how we handle drafts, approvals and review dates in one SharePoint library, how we tested it and what's still missing.",
     link: { to: '/blog/sharepoint-policy-library-proof-of-concept', label: 'Read how we built it' } },

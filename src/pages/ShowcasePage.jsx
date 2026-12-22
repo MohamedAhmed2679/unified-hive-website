@@ -79,12 +79,12 @@ const Showcase = ({ item, flip }) => {
 
 const ShowcasePage = () => (
   <>
-    <SeoHead title="Product previews: ERP, Help Desk and Policy Library | Unified Hive" description="Real screens from three Unified Hive builds: Nexus ERP, a help desk that runs inside Microsoft 365, and a SharePoint policy library." path="/showcase" />
+    <SeoHead title="Product previews: ERP, Help Desk, Lists and More | Unified Hive" description="Real screens from Unified Hive builds: Nexus ERP, a help desk inside Microsoft 365, a SharePoint policy library, and an equipment and approvals hub." path="/showcase" />
     <div className="pt-20">
       <section className="px-4 pt-16 text-center sm:px-6 lg:px-8">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#06B6D4]">Proof of concept</p>
         <h1 className="mx-auto mt-3 max-w-4xl text-4xl font-extrabold font-heading text-foreground md:text-6xl">Built in the hive, <span className="text-gradient">running today</span></h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">Three things we are building on Microsoft 365 and the cloud. These are real screens from working previews.</p>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">Four things we are building on Microsoft 365 and the cloud. These are real screens from working previews.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           {SHOWCASES.map((s) => <a key={s.id} href={`#${s.id}`} className="rounded-full border border-border px-5 py-2 text-sm font-semibold text-foreground hover:border-[#FFD700]">{s.name}</a>)}
         </div>

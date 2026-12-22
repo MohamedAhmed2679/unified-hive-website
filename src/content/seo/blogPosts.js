@@ -4,6 +4,7 @@
 
 const BOOK = 'Want help with this? [Book a free call](/book-demo) with Unified Hive.';
 
+import { platformPosts } from './platformPosts.js';
 import { campaignPosts } from './campaignPosts.js';
 
 const editorialPosts = [
@@ -777,6 +778,6 @@ const editorialPosts = [
 ];
 
 // Editorial posts first, then the Hex & Buzz technical guides.
-export const blogPosts = [...editorialPosts, ...campaignPosts];
+export const blogPosts = [...platformPosts, ...editorialPosts, ...campaignPosts];
 
 export const findPost = (slug) => blogPosts.find((p) => p.slug === slug);

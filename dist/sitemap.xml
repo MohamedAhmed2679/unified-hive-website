@@ -277,6 +277,48 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.unifiedhive.com/blog/configuration-manager-upgrade-2609</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.unifiedhive.com/blog/configuration-manager-sql-server-windows-server-upgrade</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.unifiedhive.com/blog/configuration-manager-intune-co-management</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.unifiedhive.com/blog/configuration-manager-monthly-patching</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.unifiedhive.com/blog/windows-11-upgrade-configuration-manager</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.unifiedhive.com/blog/stop-automatic-email-forwarding-microsoft-365</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.unifiedhive.com/blog/sharepoint-onedrive-external-sharing-settings</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.unifiedhive.com/blog/microsoft-lists-equipment-licence-register</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>

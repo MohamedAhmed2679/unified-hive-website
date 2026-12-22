@@ -4,6 +4,9 @@ import { ArrowLeft, ArrowRight, Play, Pause, Check, List, Presentation, RotateCc
 import PortalBoard from './PortalBoard';
 import TerminalBoard, { isCommand } from './TerminalBoard';
 import { PATH_SHOTS } from '@/content/seo/portalShots';
+import { CM_SHOTS } from '@/content/seo/cmShots';
+
+const drawn = (x) => x.shots?.some((s) => s && s[0].startsWith('cm-'));
 
 /*
  * Steps as slides. Hex flies from item to item with an arrow, showing where to click.
@@ -13,7 +16,7 @@ export function parseStep(s) {
   if (typeof s !== 'string') return { title: s.title, detail: s.detail || '', path: [] };
   const m = s.match(/^(.*?)\. Go to (.+?)\.(?:\s+(.*))?$/);
   if (!m) return { title: s, detail: '', path: [] };
-  return { title: m[1], path: m[2].split(' → ').map((x) => x.trim()).filter(Boolean), detail: m[3] || '', shots: PATH_SHOTS[m[2]] };
+  return { title: m[1], path: m[2].split(' → ').map((x) => x.trim()).filter(Boolean), detail: m[3] || '', shots: CM_SHOTS[m[2]] || PATH_SHOTS[m[2]] };
 }
 
 const plain = (t) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
@@ -168,7 +171,8 @@ const StepDeck = ({ steps, renderText = (t) => t, guide = 'hex', title = 'Steps'
           </div>
         </section>
       )}
-      {!asList && list.some((x) => x.shots) && <p className="mt-3 text-sm text-muted-foreground">Screens are from our own Microsoft 365 tenant, December 2026, with private details hidden. Microsoft changes its portals often, so yours may look a little different.</p>}
+      {!asList && list.some(drawn) && <p className="mt-3 text-sm text-muted-foreground">The Configuration Manager pictures are drawings made for this guide, not screenshots.</p>}
+      {!asList && list.some((x) => x.shots && !drawn(x)) && <p className="mt-3 text-sm text-muted-foreground">Screens are from our own Microsoft 365 tenant, December 2026, with private details hidden. Microsoft changes its portals often, so yours may look a little different.</p>}
     </div>
   );
 };

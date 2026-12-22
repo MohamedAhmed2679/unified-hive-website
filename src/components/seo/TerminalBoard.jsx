@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
 /* A command window for steps that are typed, not clicked. It types the command. It never shows made-up output. */
-const CMD = /^(?:(?:Get|Set|Add|Test|Request|Import|Connect|New|Start|Enable|Disable)-[A-Z]\w+|\.\\\S+\.ps1|(?:reagentc|slmgr|dsregcmd|winver|manage-bde)\b)/;
+const CMD = /^(?:(?:Get|Set|Add|Test|Request|Import|Connect|New|Start|Stop|Enable|Disable|Install|Uninstall|Update|Invoke)-[A-Z]\w+|\.\\\S+\.ps1|(?:reagentc|slmgr|dsregcmd|winver|manage-bde)\b|CMUpdateReset\.exe|cmd \/c|(?:SELECT|USE|EXEC|RESTORE)\s)/;
 export const isCommand = (t = '') => CMD.test(t);
 
 const Typed = ({ text, live, still }) => {
@@ -20,7 +20,7 @@ const Typed = ({ text, live, still }) => {
 const TerminalBoard = ({ rows, active, onPick, still, guide }) => {
   const box = useRef(null);
   const named = !isCommand(rows[0]);
-  const prompt = rows.some((r) => /^(reagentc|slmgr|winver|manage-bde|dsregcmd)/.test(r)) ? 'C:\\>' : 'PS C:\\>';
+  const prompt = rows.some((r) => /^(SELECT|USE|EXEC|RESTORE)\s/.test(r)) ? 'SQL>' : rows.some((r) => /^(CMUpdateReset|cmd |reagentc|slmgr|winver|manage-bde|dsregcmd)/.test(r)) ? 'C:\\>' : 'PS C:\\>';
   useEffect(() => { const b = box.current; const el = b && b.querySelector('[aria-current]'); if (el) b.scrollTop = Math.max(0, el.offsetTop - 110); }, [active]);
   return (
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0A0D12] shadow-2xl">

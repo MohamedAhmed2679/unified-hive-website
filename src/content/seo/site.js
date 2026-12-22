@@ -39,7 +39,7 @@ export const stripLinks = (text) => text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '
 
 export function wordCount(blocks = []) {
   return blocks.reduce((n, b) => {
-    const parts = b.p || b.h2 || b.h3 || b.caption || (b.chat || []).map((l) => l.text).join(' ') || (b.ul || b.ol || []).join(' ');
+    const parts = b.p || b.h2 || b.h3 || b.caption || (b.chat || []).map((l) => l.text).join(' ') || (b.table ? b.table.rows.flat().join(' ') : '') || (b.ul || b.ol || []).join(' ');
     return n + stripLinks(String(parts)).split(/\s+/).filter(Boolean).length;
   }, 0);
 }

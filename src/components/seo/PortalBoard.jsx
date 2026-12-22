@@ -1,6 +1,9 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { SHOT_ALT } from '@/content/seo/portalShots';
+import { SHOT_ALT as PORTAL_ALT } from '@/content/seo/portalShots';
+import { CM_ALT } from '@/content/seo/cmShots';
+
+const SHOT_ALT = { ...PORTAL_ALT, ...CM_ALT };
 
 /* A real portal screen that pans and zooms to the item to click. Hex and the arrow point at it.
  * shots: one entry per row, [picture, x, y, width, note] in a 1280x800 picture, or null. */

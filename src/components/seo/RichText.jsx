@@ -77,6 +77,18 @@ const RichText = ({ blocks = [] }) => (
       if (b.h3) return <h3 key={i} className="text-xl font-bold text-foreground font-heading pt-2">{b.h3}</h3>;
       if (b.p) return <p key={i}><InlineText text={b.p} /></p>;
       if (b.chat) return <GuideChat key={i} lines={b.chat} />;
+      if (b.table) {
+        return (
+          <div key={i} className="lg:-mx-16">
+            <div className="overflow-x-auto rounded-2xl border border-border bg-white dark:bg-white/[0.04]">
+              <table className="w-full border-collapse text-left text-sm max-sm:block md:text-base">
+                <thead className="bg-[#0C0E11] text-white max-sm:sr-only"><tr>{b.table.head.map((h) => <th key={h} scope="col" className="px-4 py-3 font-semibold">{h}</th>)}</tr></thead>
+                <tbody className="max-sm:block">{b.table.rows.map((r, j) => <tr key={j} className="border-t border-border align-top max-sm:block max-sm:px-4 max-sm:py-3 max-sm:first:border-t-0">{r.map((c, k) => (k === 0 ? <th key={k} scope="row" className="px-4 py-3 font-semibold text-foreground max-sm:block max-sm:p-0 max-sm:text-base">{c}</th> : <td key={k} className={`break-words px-4 py-3 max-sm:block max-sm:p-0 max-sm:pt-1.5 ${c ? '' : 'max-sm:hidden'}`}><span className="font-semibold text-muted-foreground sm:hidden">{b.table.head[k]}: </span><InlineText text={c} /></td>))}</tr>)}</tbody>
+              </table>
+            </div>
+          </div>
+        );
+      }
       if (b.img) {
         return (
           <figure key={i} className="py-2">

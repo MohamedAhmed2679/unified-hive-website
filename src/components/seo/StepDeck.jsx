@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Play, Pause, Check, List, Presentation, RotateCcw } from 'lucide-react';
 import PortalBoard from './PortalBoard';
+import TerminalBoard, { isCommand } from './TerminalBoard';
 import { PATH_SHOTS } from '@/content/seo/portalShots';
 
 /*
@@ -96,7 +97,7 @@ const StepDeck = ({ steps, renderText = (t) => t, guide = 'hex', title = 'Steps'
   useEffect(() => {
     if (!inView || asList || !hasPaths || segDone || held.current) return undefined;
     if (still) { setSeg(rows.length - 1); return undefined; }
-    const t = setTimeout(() => setSeg((x) => x + 1), s.shots ? SHOT_MS : SEG_MS);
+    const t = setTimeout(() => setSeg((x) => x + 1), s.shots || isCommand(rows[seg]) ? SHOT_MS : SEG_MS);
     return () => clearTimeout(t);
   }, [inView, asList, hasPaths, segDone, seg, i, still, rows.length, s]);
 
@@ -153,6 +154,7 @@ const StepDeck = ({ steps, renderText = (t) => t, guide = 'hex', title = 'Steps'
                 )}
                 {s.shots
                   ? <PortalBoard rows={rows} shots={s.shots} active={active} still={still} guide={guide} onPick={pick} />
+                  : rows.some(isCommand) ? <TerminalBoard key={i} rows={rows} active={active} still={still} guide={guide} onPick={pick} />
                   : <Board rows={rows} active={active} still={still} guide={guide} label={hasPaths ? 'Follow the arrow' : `Step ${i + 1} of ${list.length}`} onPick={pick} />}
               </motion.div>
             </AnimatePresence>

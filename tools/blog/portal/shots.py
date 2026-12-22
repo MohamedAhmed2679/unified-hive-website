@@ -11,7 +11,7 @@ S={
 'entra-policy-resources':('entra','ux64rt','Choosing target resources in a new Conditional Access policy',[],[('^All resources',662,383,250),('^Resources \\(formerly',662,223,220)]),
 'entra-policy-conditions':('entra','t81fto','Conditions in a new Conditional Access policy',[],[('^User risk',585,398,150),('^Sign-in risk',585,490,150)]),
 'entra-policy-grant':('entra','qu1wev','The Grant panel in a new Conditional Access policy',[],[('^Block access',1062,363,120),('^Grant access',1062,386,120),('^Require multifactor',1090,423,190),('^Require authentication strength',1090,467,190),('^Require device to be marked',1090,510,190),('^Select$',1053,771,90)]),
-'entra-auth-methods':('entra','wjvds3','Authentication methods in the Microsoft Entra admin center',[(268,95,500,110,0,'#fff'),(500,162,1250,212,0,'#fff'),(500,300,900,338,0,'#fff'),(770,512,1245,800,0,'#fff')],[('^(Security → )?Authentication methods$',99,699,150),('^Passkey',585,527,160)]),
+'entra-auth-methods':('entra','wjvds3','Authentication methods in the Microsoft Entra admin center',[(268,95,500,110,0,'#fff'),(500,162,1250,212,0,'#fff'),(500,300,900,338,0,'#fff'),(770,512,1245,800,0,'#fff')],[('^(Security → )?Authentication methods$',99,699,150),('^Policies$',304,196,85),('^Passkey',585,527,160)]),
 'entra-governance':('entra','qblrzo','Access reviews in the Microsoft Entra admin center',[],[('^Access Reviews$',312,747,110),('^New access review$',578,134,130),('^Catalogs$',311,276),('^(Entitlement management)$',334,311,170),('^Access packages?$',331,341),('^Control configurations$',346,427)]),
 'entra-new-review':('entra','r8qlin','Starting a new access review',[],[('^Review access to a resource type',298,436,60)]),
 'entra-sign-ins':('entra','6v2gjy','Sign-in logs in the Microsoft Entra admin center',[],[('^Columns',743,134,80),('^Add filters',618,219,100)]),
@@ -41,6 +41,16 @@ S={
 'sharepoint-governance':('sharepoint','gzpiiq','Data access governance in the SharePoint admin center',[(249,452,390,488)],[('^Reports$',63,438),('^Data access governance$',108,470,150),('^Sharing links$',311,562,90),('^View reports$',328,678,108),('^Policies$',63,296),('^Migration Manager$',69,403,80)]),
 'sharepoint-sites':('sharepoint','fm381y','Active sites in the SharePoint admin center',[(1056,140,1245,176),(270,146,640,186,0,'#fff'),(262,296,1228,785,10),(1228,296,1266,660,0)],[('^Sites$',55,132),('^Active sites$',73,165)]),
 }
+from more import *
+def after(k,d):
+    global S
+    o={}
+    for a,b in S.items():
+        o[a]=b
+        if a==k: o.update(d)
+    S=o
+after('entra-pim',EXTRA_ENTRA);after('intune-apps',EXTRA_INTUNE);after('purview-dlp-template',EXTRA_PURVIEW)
+S={**{k:v for k,v in S.items() if v[0]!='defender'},'defender-settings':EXTRA_DEFENDER['defender-settings'],**{k:v for k,v in S.items() if v[0]=='defender'},'defender-menu':EXTRA_DEFENDER['defender-menu'],'defender-assets':EXTRA_DEFENDER['defender-assets'],**MORE}
 def load(tag):
     f=glob.glob(D+f'*{tag}*');assert len(f)==1,(tag,f);im=Image.open(f[0]).convert('RGB');assert im.size==(1280,800),(tag,im.size);return im
 def mask(im,m):
@@ -56,13 +66,14 @@ def mask(im,m):
             for a,b in((.02,.28),(.38,.55),(.68,.8)):
                 d.rounded_rectangle((x0+(x1-x0)*a,cy-5,x0+(x1-x0)*b,cy+5),5,fill=(226,229,234))
 def account(im,portal):
-    d=ImageDraw.Draw(im);x=1080 if portal in('entra','intune') else 1134
+    d=ImageDraw.Draw(im);x={'entra':1080,'intune':1080,'m365':1000}.get(portal,1134)
     d.rectangle((x,0,1279,34 if portal in('entra','intune') else 41),fill=im.getpixel((x-2,3)))
 if __name__=='__main__':
     import os;os.makedirs('out',exist_ok=True);os.makedirs('dbg',exist_ok=True)
     for k,(p,t,alt,ms,hs) in S.items():
         im=load(t)
         account(im,p)
+        if p=='pauto': ImageDraw.Draw(im).rectangle((800,2,990,40),fill=im.getpixel((795,5)))
         for m in ms: mask(im,m)
         im.save(f'out/{k}.png')
         d=ImageDraw.Draw(im)

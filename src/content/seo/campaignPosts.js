@@ -9,7 +9,7 @@ export const campaignPosts = [
   "code": "G-01",
   "title": "MFA for Everyone with Conditional Access",
   "metaTitle": "MFA for Everyone with Conditional Access | Unified Hive",
-  "metaDescription": "One Conditional Access policy, every sign-in verified. All users, all resources, MFA strength, two break-glass exclusions, Report-only for 7 days, then",
+  "metaDescription": "One Conditional Access policy, every sign-in verified. All users, all resources, MFA strength, two break-glass exclusions, Report-only for 7 days…",
   "excerpt": "Buzz wants to trust everyone; Hex builds one Conditional Access policy that verifies every sign-in — two break-glass accounts excluded and a week in Report-only before it goes On.",
   "keywords": [
    "Microsoft365",
@@ -50,7 +50,7 @@ export const campaignPosts = [
      "Create a new Conditional Access policy. Go to Microsoft Entra admin center → Entra ID → Conditional Access → Policies → New policy. Sign in as at least Conditional Access Administrator. Name it with the house convention, e.g. CA001-Global-RequireMFA-AllUsers.",
      "Include all users; exclude break-glass. Go to Assignments → Users → Include: All users → Exclude: Users and groups → select the 2 emergency-access accounts. Two cloud-only break-glass accounts, excluded from this policy and monitored with sign-in alerts.",
      "Target all resources. Go to Target resources → Resources (formerly cloud apps) → Include → All resources. No app exclusions — Microsoft’s baseline recommendation for every organisation.",
-     "Require MFA through an authentication strength. Go to Access controls → Grant → Grant access → Require authentication strength → Multifactor authentication → Select. Use the built-in Multifactor authentication strength. Admins get the phishing-resistant strength in a separate policy (G-03).",
+     "Require MFA through an authentication strength. Go to Access controls → Grant → Grant access → Require authentication strength → Multifactor authentication → Select. Use the built-in Multifactor authentication strength. Admins get the phishing-resistant strength in a separate policy (see our Passkeys for Admins guide).",
      "Start in Report-only, then switch On. Go to Enable policy → Report-only → Create; after 7 days: open the policy → Enable policy → On → Save. Review impact in Conditional Access → Insights and reporting (needs a Log Analytics workspace) or the Report-only tab in sign-in logs before enforcing."
     ]
    },
@@ -103,8 +103,8 @@ export const campaignPosts = [
   "code": "G-02",
   "title": "Block Legacy Authentication in Microsoft 365",
   "metaTitle": "Block Legacy Authentication in Microsoft 365 | Unified Hive",
-  "metaDescription": "Old mail apps can’t do MFA, and password spray loves them. Hex blocks legacy authentication with one Conditional Access policy: break-glass excluded",
-  "excerpt": "Buzz wants to keep his 2009 mail app; Hex shuts the old-protocol door with one Conditional Access policy — break-glass excluded, Exchange ActiveSync and Other clients blocked, Report-only and the sign-in logs first, then",
+  "metaDescription": "Old mail apps can’t do MFA, and password spray loves them. Hex blocks legacy authentication with one Conditional Access policy: break-glass…",
+  "excerpt": "Buzz wants to keep his 2009 mail app; Hex shuts the old-protocol door with one Conditional Access policy — break-glass excluded, Exchange ActiveSync and Other clients blocked, Report-only and the sign-in logs first…",
   "keywords": [
    "Microsoft365",
    "ConditionalAccess",
@@ -148,7 +148,7 @@ export const campaignPosts = [
      "Target all users, exclude break-glass. Go to Assignments → Users or workload identities → Include: All users → Exclude: Users and groups. Exclude the two emergency access accounts, bg-admin-01 and bg-admin-02. Review service accounts too: calls made by service principals aren’t blocked by user-scoped Conditional Access policies.",
      "Pick the legacy client apps. Go to Target resources → Resources (formerly cloud apps) → Include → All resources; Conditions → Client apps → Configure: Yes → Exchange ActiveSync clients + Other clients → Done. Tick only those two boxes. Other clients covers basic authentication with IMAP, MAPI, POP, SMTP and older Office apps that don’t use modern authentication. The Configure toggle doesn’t appear in policies created before August 2020.",
      "Block access in Report-only. Go to Access controls → Grant → Block access → Select; Enable policy: Report-only → Create. Report-only records what the policy would do (Report-only: Success, Failure, User action required or Not applied) without blocking anyone. Leave it for at least 7 days. When the policy blocks Exchange ActiveSync, the user receives a single quarantine email with remediation steps.",
-     "Check the sign-in logs, then switch On. Go to Entra ID → Monitoring & health → Sign-in logs → Columns → Client App; Add filters → Client App → legacy protocols → Apply; then CA002 → Enable policy: On → Save. Sign in as at least Reports Reader. The Client App field on the Basic Info tab names the legacy protocol. Move each straggler (in the demo, scanner-01 on IMAP) to modern authentication, then switch CA002 from Report-only to On. Filter values."
+     "Check the sign-in logs, then switch On. Go to Entra ID → Monitoring & health → Sign-in logs → Columns → Client App; Add filters → Client App → legacy protocols → Apply; then CA002 → Enable policy: On → Save. Sign in as at least Reports Reader. The Client App field on the Basic Info tab names the legacy protocol. Move each straggler (in the demo, scanner-01 on IMAP) to modern authentication, then switch CA002 from Report-only to On."
     ]
    },
    {
@@ -202,7 +202,7 @@ export const campaignPosts = [
   "code": "G-03",
   "title": "Passkeys for Admins in Microsoft Entra ID",
   "metaTitle": "Passkeys for Admins in Microsoft Entra ID | Unified Hive",
-  "metaDescription": "SMS codes can be phished, and admins hold the keys. Hex moves every admin to passkeys: Passkey (FIDO2) on, every admin registered, one Conditional Access",
+  "metaDescription": "SMS codes can be phished, and admins hold the keys. Hex moves every admin to passkeys: Passkey (FIDO2) on, every admin registered, one Conditional…",
   "excerpt": "Buzz is about to read an SMS code to a ‘support’ caller; Hex moves every admin to phishing-resistant MFA instead — passkeys on for the admins group, a passkey registered by every admin, CA003 in Report-only, then On.",
   "keywords": [
    "Microsoft365",
@@ -304,7 +304,7 @@ export const campaignPosts = [
   "code": "G-04",
   "title": "Windows Compliance Policy in Microsoft Intune",
   "metaTitle": "Windows Compliance Policy in Microsoft Intune",
-  "metaDescription": "No BitLocker, no access. Hex builds a Windows compliance policy in Intune (BitLocker, Secure Boot, firewall, Defender, a 3-day grace period), then",
+  "metaDescription": "No BitLocker, no access. Hex builds a Windows compliance policy in Intune (BitLocker, Secure Boot, firewall, Defender, a 3-day grace period)…",
   "excerpt": "Buzz wants his unencrypted laptop waved into the hive; Hex builds a Windows compliance policy in Intune, then makes Conditional Access require it, report-only first.",
   "keywords": [
    "Microsoft365",
@@ -385,7 +385,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "Yes. Every feature shown is generally available as of 1 December 2026; the Software Compliance Policy (preview) is out of scope (see G-06)."
+    "a": "Yes. Every feature shown is generally available as of 1 December 2026; the Software Compliance Policy (preview) is out of scope here and has its own guide."
    }
   ],
   "related": [
@@ -404,7 +404,7 @@ export const campaignPosts = [
   "code": "G-05",
   "title": "Autopilot Device Preparation in Microsoft Intune",
   "metaTitle": "Autopilot Device Preparation in Microsoft Intune",
-  "metaDescription": "Unbox, sign in, work. Hex sets up Windows Autopilot device preparation in Intune: an assigned device group owned by the Intune Provisioning Client, a",
+  "metaDescription": "Unbox, sign in, work. Hex sets up Windows Autopilot device preparation in Intune: an assigned device group owned by the Intune Provisioning Client…",
   "excerpt": "Buzz wants to image a new laptop from his 2016 USB stick; Hex sets up Windows Autopilot device preparation in Intune so it configures itself at sign-in.",
   "keywords": [
    "Microsoft365",
@@ -448,7 +448,7 @@ export const campaignPosts = [
      "Create an assigned device group owned by the Intune Provisioning Client. Go to Microsoft Intune admin center → Groups → All groups → New group → Group type: Security → Microsoft Entra roles can be assigned to the group: No → Membership type: Assigned → Owners → Intune Provisioning Client → Create. Name: UH-APDP-Devices. The Intune Provisioning Client has AppID f1346770-5b25-470b-88bd-d5744ab7952c and can display as Intune Autopilot ConfidentialClient. If it isn’t listed, run Connect-MgGraph -Scopes Application.ReadWrite.All, then New-MgServicePrincipal -AppID f1346770-5b25-470b-88bd-d5744ab7952c. Don’t add members: devices join the group during deployment. If devices aren’t added, check the owner first (Learn troubleshooting FAQ); if the owner is removed later, updates might fail (Known issues).",
      "Create a user group and assign apps and scripts to the device group. Go to Groups → New group → Group type: Security → UH-APDP-Users; Apps → By platform: Windows → the app → Properties → Assignments: Edit → Required: Add group → UH-APDP-Devices → Review + save → Save; Devices → Manage devices → Scripts and remediations → Platform scripts → the script → Assignments. The user group can use assigned or dynamic membership; use a dedicated group for device preparation. Check Group mode: Included and, where shown, Install Context: Device context. Apps and scripts must run in System context because OOBE runs with no user signed in; for scripts, set Run this script using the logged on credentials to No. Only the apps and scripts selected in the policy install during OOBE; other apps assigned to the device group install afterwards. An app or script selected in the policy but not assigned to the device group usually shows as Skipped in the report.",
      "Create a user-driven device preparation policy and pick the device group. Go to Devices → Windows → Enrollment → Device preparation policies → Create → User Driven → Introduction → Basics → Device group. Name: UH-APDP-UserDriven. On the Device group page select the device group from step 1, not the user group. The wizard continues with Configuration settings, Scope tags, Assignments and Review + create.",
-     "Configure the settings, assign the user group and save. Go to Configuration settings → User account type: Standard User → Minutes allowed before showing installation error: 60 → Allowed Applications → Add → Allowed Scripts → Add → Scope tags → Assignments: UH-APDP-Users → Review + create → Save. Deployment mode User-driven, Deployment type Single user, Join type Microsoft Entra joined. Microsoft Entra join adds the user to the local Administrators group by default; Standard User removes them before the deployment completes. Timeout 60 minutes (15–720). Up to 25 apps and 10 PowerShell scripts. Optional: Custom error message, Allow users to skip setup after multiple attempts, Show link to diagnostics, Automatically configure keyboard (associated devices only). With several policies on one user, the highest priority (smallest number in the Priority column) wins; a device-based assignment takes precedence over a user-based one. On a device also registered for classic Windows Autopilot, which deployment runs depends on device association. Security updates don’t install during device preparation yet (What’s new, delayed 9 September 2025); patch through update rings (G-15).",
+     "Configure the settings, assign the user group and save. Go to Configuration settings → User account type: Standard User → Minutes allowed before showing installation error: 60 → Allowed Applications → Add → Allowed Scripts → Add → Scope tags → Assignments: UH-APDP-Users → Review + create → Save. Deployment mode User-driven, Deployment type Single user, Join type Microsoft Entra joined. Microsoft Entra join adds the user to the local Administrators group by default; Standard User removes them before the deployment completes. Timeout 60 minutes (15–720). Up to 25 apps and 10 PowerShell scripts. Optional: Custom error message, Allow users to skip setup after multiple attempts, Show link to diagnostics, Automatically configure keyboard (associated devices only). With several policies on one user, the highest priority (smallest number in the Priority column) wins; a device-based assignment takes precedence over a user-based one. On a device also registered for classic Windows Autopilot, which deployment runs depends on device association. Security updates don’t install during device preparation yet (What’s new, delayed 9 September 2025); patch through update rings instead.",
      "Monitor each deployment. Go to Devices → Monitor → Windows Autopilot device preparation deployments → select a device → Device deployment details. The report shows each device’s deployment status (In progress, then Success or Failed), phase (Policy installation, Script installation, App installation), serial number, deployment time and UPN. App and script statuses: Installed, In progress, Skipped, Failed; Skipped usually means it was selected in the policy but isn’t assigned to the device group. Policies sync during deployment but aren’t tracked here."
     ]
    },
@@ -489,7 +489,7 @@ export const campaignPosts = [
    },
    {
     "q": "Is everything shown generally available?",
-    "a": "Yes. Every feature shown is generally available as of 1 December 2026. Monthly security updates during device preparation aren’t available yet (What’s new, delayed 9 September 2025); G-15 covers update rings."
+    "a": "Yes. Every feature shown is generally available as of 1 December 2026. Monthly security updates during device preparation aren’t available yet (What’s new, delayed 9 September 2025); our update rings guide covers patching."
    }
   ],
   "related": [
@@ -508,8 +508,8 @@ export const campaignPosts = [
   "code": "G-06",
   "title": "Shadow AI on Work Laptops? Intune Software Compliance Policy in 5 Steps",
   "metaTitle": "Shadow AI on Work Laptops? Intune Software Compliance",
-  "metaDescription": "Shadow AI on work laptops? Intune’s Software Compliance Policy (public preview) marks a device noncompliant when a restricted app is installed, and",
-  "excerpt": "Buzz installs ‘TotallySafeAgent.exe’ and his access pauses; Hex shows why — Intune’s new Software Compliance Policy marks any Windows device with a restricted app installed as noncompliant, and Conditional Access does th",
+  "metaDescription": "Shadow AI on work laptops? Intune’s Software Compliance Policy (public preview) marks a device noncompliant when a restricted app is installed, so Conditional Access can block it.",
+  "excerpt": "Buzz installs ‘TotallySafeAgent.exe’ and his access pauses; Hex shows why — Intune’s new Software Compliance Policy marks any Windows device with a restricted app installed as noncompliant, and Conditional Access…",
   "keywords": [
    "Microsoft365",
    "Intune",
@@ -614,8 +614,8 @@ export const campaignPosts = [
   "code": "G-07",
   "title": "Sensitivity Labels in Microsoft Purview: 4 Labels, Encryption, Auto-labelling",
   "metaTitle": "Sensitivity Labels in Microsoft Purview: 4 Labels",
-  "metaDescription": "Label everything Public? Hex creates 4 sensitivity labels in Microsoft Purview, encrypts Highly Confidential, publishes with default Internal and runs",
-  "excerpt": "Buzz labels every file Public to save time; Hex shows the proper way in Microsoft Purview — four sensitivity labels, encryption on Highly Confidential, a label policy with Internal as the default, and credit-card auto-la",
+  "metaDescription": "Label everything Public? Hex creates 4 sensitivity labels in Microsoft Purview, encrypts Highly Confidential, publishes with default Internal…",
+  "excerpt": "Buzz labels every file Public to save time; Hex shows the proper way in Microsoft Purview — four sensitivity labels, encryption on Highly Confidential, a label policy with Internal as the default, and credit-card…",
   "keywords": [
    "Microsoft365",
    "Purview",
@@ -713,8 +713,8 @@ export const campaignPosts = [
   "code": "G-08",
   "title": "DLP for Copilot & Cowork in Microsoft Purview: Keep Highly Confidential Out of Copilot",
   "metaTitle": "DLP for Copilot & Cowork in Microsoft Purview: Keep",
-  "metaDescription": "Copilot, summarise all salaries? No. Hex builds a Purview DLP policy on the Copilot, Copilot Chat and Cowork location so Highly Confidential content isn’t",
-  "excerpt": "Buzz asks Copilot to summarise all salaries; Hex shows the proper way in Microsoft Purview — a custom DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location, a rule so Copilot doesn’t process High",
+  "metaDescription": "Copilot, summarise all salaries? No. Hex builds a Purview DLP policy on the Copilot, Copilot Chat and Cowork location so Highly Confidential content…",
+  "excerpt": "Buzz asks Copilot to summarise all salaries; Hex shows the proper way in Microsoft Purview — a custom DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location, a rule so Copilot doesn’t process…",
   "keywords": [
    "Microsoft365",
    "Copilot",
@@ -819,7 +819,7 @@ export const campaignPosts = [
   "code": "G-09",
   "title": "Find Oversharing Before Copilot",
   "metaTitle": "Find Oversharing Before Copilot | Unified Hive",
-  "metaDescription": "Copilot respects existing permissions, so find the oversharing first. Hex does it with SharePoint Advanced Management: site permissions",
+  "metaDescription": "Copilot respects existing permissions, so find the oversharing first. Hex does it with SharePoint Advanced Management: site…",
   "excerpt": "Buzz reads ‘Everyone except external users’ as nobody; Hex shows it means every internal user — and that Copilot can find whatever they can open — then reports, restricts and reviews the oversharing in four steps.",
   "keywords": [
    "Microsoft365",
@@ -919,7 +919,7 @@ export const campaignPosts = [
   "code": "G-10",
   "title": "Secure Score in 60 Seconds — 4 Steps to Read and Raise It",
   "metaTitle": "Secure Score in 60 Seconds | Unified Hive",
-  "metaDescription": "Can you buy Secure Score points? No. It measures configuration. Hex reads Microsoft Secure Score: open it, read the breakdown, work the",
+  "metaDescription": "Can you buy Secure Score points? No. It measures configuration. Hex reads Microsoft Secure Score: open it, read the breakdown, work…",
   "excerpt": "Buzz tries to buy Secure Score points; Hex explains that the score measures configuration, then opens it, reads the breakdown, works the ranked recommended actions and tracks the trend in four steps.",
   "keywords": [
    "Microsoft365",
@@ -1015,8 +1015,8 @@ export const campaignPosts = [
   "code": "G-11",
   "title": "Onboard Defender for Business",
   "metaTitle": "Onboard Defender for Business | Unified Hive",
-  "metaDescription": "Business Premium already includes EDR, but devices still need onboarding. Hex switches it on: Intune connected, devices onboarded, ASR in",
-  "excerpt": "Buzz wants to assume Defender is already on; Hex connects Intune, onboards every Windows device, runs attack surface reduction in Audit first and checks the Action center — the EDR the business already pays for, switched",
+  "metaDescription": "Business Premium already includes EDR, but devices still need onboarding. Hex switches it on: Intune connected, devices onboarded, ASR…",
+  "excerpt": "Buzz wants to assume Defender is already on; Hex connects Intune, onboards every Windows device, runs attack surface reduction in Audit first and checks the Action center — the EDR the business already pays for, switched on.",
   "keywords": [
    "Microsoft365",
    "MicrosoftDefender",
@@ -1118,7 +1118,7 @@ export const campaignPosts = [
   "code": "G-12",
   "title": "Edge for Business downloads → OneDrive",
   "metaTitle": "Edge for Business downloads → OneDrive | Unified Hive",
-  "metaDescription": "Personal laptops, client files: where do work downloads go? Hex sends Edge for Business downloads to OneDrive with an Intune app protection",
+  "metaDescription": "Personal laptops, client files: where do work downloads go? Hex sends Edge for Business downloads to OneDrive with an Intune app…",
   "excerpt": "Buzz wants to save client files to the desktop; Hex builds a Windows app protection policy for Microsoft Edge that sends work downloads to OneDrive for Business — even on personal laptops — and tests it.",
   "keywords": [
    "Microsoft365",
@@ -1162,7 +1162,7 @@ export const campaignPosts = [
      "Create a Windows app protection policy for Microsoft Edge. Go to Microsoft Intune admin center → Apps → Managed apps → Protection → Create → Windows → Basics: Name → Next → Apps: + Select apps → Microsoft Edge → Select → Next. Windows app protection policies work without device enrolment, which suits BYOD and unmanaged PCs. Microsoft Learn prerequisites: Windows, Company Portal installed, an appropriate Intune licence and Microsoft Edge signed in with a Microsoft Entra ID account.",
      "Set Send org data to: Selected apps. Go to Data protection tab → Send org data to → Selected apps. All destinations lets org users send org data anywhere; No destinations blocks file downloads (and file sharing between sites or tabs) in Microsoft Edge; Selected apps sends org data only to the allowed data destinations. Receive data from is not changed in this guide.",
      "Allow OneDrive for Business as the data destination. Go to Data protection tab → Allowed data destinations → OneDrive for Business → Next → Health checks → Next. Requires Microsoft Edge version 158 or later. Downloads from the Edge work profile then go to OneDrive for Business instead of the local disk (new in Intune service release 2611, week of 16 November 2026). Left at No destinations, Edge blocks file downloads instead.",
-     "Assign to BYOD users and test a download. Go to Assignments tab → → Next → review → Create. Test on a personal PC: sign in to Microsoft Edge with a work account (Ava Patel (demo)), open the work profile, download a test file (Ledgerly (demo) invoice) and confirm it lands in OneDrive for Business, not in Downloads on the local disk."
+     "Assign to BYOD users and test a download. Go to Assignments tab → add your BYOD user group → Next → review → Create. Test on a personal PC: sign in to Microsoft Edge with a work account (Ava Patel (demo)), open the work profile, download a test file (Ledgerly (demo) invoice) and confirm it lands in OneDrive for Business, not in Downloads on the local disk."
     ]
    },
    {
@@ -1216,7 +1216,7 @@ export const campaignPosts = [
   "code": "G-13",
   "title": "Remote Help with Diagnostics",
   "metaTitle": "Remote Help with Diagnostics | Unified Hive",
-  "metaDescription": "‘It’s probably cosmic rays.’ Or check the facts. Hex enables Remote Help, starts a session and reads diagnostic data — only with the user’s consent — in",
+  "metaDescription": "‘It’s probably cosmic rays.’ Or check the facts. Hex enables Remote Help, starts a session and reads diagnostic data — only with the user’s consent…",
   "excerpt": "Buzz blames cosmic rays — again; Hex enables Remote Help, starts an attended session with a security code and, with the user’s consent, reads the diagnostic data report that shows the real cause.",
   "keywords": [
    "Microsoft365",
@@ -1410,7 +1410,7 @@ export const campaignPosts = [
   "code": "G-15",
   "title": "Intune Update Rings for the 3-Day Patch Standard",
   "metaTitle": "Intune Update Rings for the 3-Day Patch Standard",
-  "metaDescription": "Patch fast, patch safely. Hex builds three Intune update rings for the three-day standard: quality deferral 0/1/2 days, deadline 1, grace 1, auto reboot",
+  "metaDescription": "Patch fast, patch safely. Hex builds three Intune update rings for the three-day standard: quality deferral 0/1/2 days, deadline 1, grace 1, auto…",
   "excerpt": "Buzz wants to defer Windows updates for 365 days ‘for stability’; Hex builds three Intune update rings with one-day deadlines so every device is patched in about three days.",
   "keywords": [
    "Microsoft365",
@@ -1512,7 +1512,7 @@ export const campaignPosts = [
   "code": "G-16",
   "title": "Teams Phone Auto Attendant",
   "metaTitle": "Teams Phone Auto Attendant | Unified Hive",
-  "metaDescription": "One menu that routes every call. Hex builds a Teams Phone auto attendant: resource account, zero-cost licence, number, hours, menu",
+  "metaDescription": "One menu that routes every call. Hex builds a Teams Phone auto attendant: resource account, zero-cost licence, number, hours…",
   "excerpt": "Buzz wants to play jazz until someone picks up; Hex builds one Teams Phone auto attendant that routes every call — business hours, after hours and holidays — on a resource account with its own number.",
   "keywords": [
    "TeamsPhone",
@@ -1552,7 +1552,7 @@ export const campaignPosts = [
     "ol": [
      "Create the resource account. Go to Teams admin center → Voice → Resource accounts → Add → Resource account type: Auto attendant → Save. Display name ‘Main Line’ (demo). Roles: Teams Telephony Administrator, plus User Administrator for licensing.",
      "License it and assign a number. Go to Microsoft 365 admin center → Users → Active users → Main Line → Licenses and Apps → Microsoft Teams Phone Resource Account → Save changes; then Teams admin center → Voice → Resource accounts → Assign/unassign. The resource account licence is zero-cost but must be acquired first (Billing → Purchase services → Add-ons). Use a toll or toll-free service number from a Calling Plan, Operator Connect or Direct Routing.",
-     "Create the auto attendant and set hours. Go to Teams admin center → Voice → Auto attendants → Add → Advanced setup → General info → Call handling hours. Choose ‘Through a resource account’ and add Main Line. Set the time zone; default hours are 9:00 AM–5:00 PM and everything else is after hours. Setup labels.",
+     "Create the auto attendant and set hours. Go to Teams admin center → Voice → Auto attendants → Add → Advanced setup → General info → Call handling hours. Choose ‘Through a resource account’ and add Main Line. Set the time zone; default hours are 9:00 AM–5:00 PM and everything else is after hours.",
      "Add a greeting and the menu. Go to Business-hours call flow → Add a greeting message → Play menu options → Set menu options. Keep the greeting short (up to 1,000 characters). Demo keys: 1 Reception call queue, 0 Operator.",
      "Route after hours, add holidays, submit. Go to After-hours call flow → Redirect call → Voicemail; Holiday call settings → Add → Review & submit → Submit. Voicemail goes to a Microsoft 365 group mailbox. Check the Call Flow visualizer before Submit, then test from a mobile; the ‘Run Tests: Teams Auto Attendant’ diagnostic helps if a call fails."
     ]
@@ -1606,7 +1606,7 @@ export const campaignPosts = [
   "code": "G-17",
   "title": "Approval Flow in Power Automate",
   "metaTitle": "Approval Flow in Power Automate | Unified Hive",
-  "metaDescription": "Every request tracked, every answer on record. Hex builds a Power Automate approval flow: SharePoint trigger, approval, condition, test and",
+  "metaDescription": "Every request tracked, every answer on record. Hex builds a Power Automate approval flow: SharePoint trigger, approval, condition, test…",
   "excerpt": "Buzz wants to approve purchases with a thumbs-up in the group chat; Hex builds one Power Automate approval flow that routes every request to the manager, records every answer and has a co-owner.",
   "keywords": [
    "PowerAutomate",
@@ -1701,7 +1701,7 @@ export const campaignPosts = [
   "code": "G-18",
   "title": "Access Review for a Sensitive Group in Microsoft Entra",
   "metaTitle": "Access Review for a Sensitive Group in Microsoft Entra",
-  "metaDescription": "Who still needs access to Finance? Hex sets up a quarterly Microsoft Entra access review: group owners review, results auto-apply, CSV",
+  "metaDescription": "Who still needs access to Finance? Hex sets up a quarterly Microsoft Entra access review: group owners review, results auto-apply…",
   "excerpt": "Buzz wants to stamp ‘Keep forever’ on the Finance group; Hex sets up a quarterly access review in Microsoft Entra where the group owners decide who stays, the results apply themselves and the auditor gets a CSV.",
   "keywords": [
    "MicrosoftEntra",
@@ -1800,8 +1800,8 @@ export const campaignPosts = [
   "code": "G-19",
   "title": "Find Unused Licences in Microsoft 365",
   "metaTitle": "Find Unused Licences in Microsoft 365 | Unified Hive",
-  "metaDescription": "About to buy more Microsoft 365 licences? Hex finds the unused ones first: a 90-day usage report, leavers converted to shared mailboxes, licences",
-  "excerpt": "Buzz wants to buy fifteen more licences; Hex finds fifteen unused ones instead — a 90-day usage report, a leaver’s mailbox converted to shared, licences unassigned and joiners licensed by group, all in the Microsoft 365",
+  "metaDescription": "About to buy more Microsoft 365 licences? Hex finds the unused ones first: a 90-day usage report, leavers converted to shared mailboxes…",
+  "excerpt": "Buzz wants to buy fifteen more licences; Hex finds fifteen unused ones instead — a 90-day usage report, a leaver’s mailbox converted to shared, licences unassigned and joiners licensed by group, all in the Microsoft…",
   "keywords": [
    "Microsoft365",
    "LicenceOptimisation",
@@ -1841,7 +1841,7 @@ export const campaignPosts = [
    },
    {
     "ol": [
-     "Compare assigned and available licences. Go to Microsoft 365 admin center → Billing → Licenses → select a product → product details page. Sign in as at least a License Administrator. The list can show one aggregate total per product name; the product page lists every assigned user and group. Count column labels.",
+     "Compare assigned and available licences. Go to Microsoft 365 admin center → Billing → Licenses → select a product → product details page. Sign in as at least a License Administrator. The list can show one aggregate total per product name; the product page lists every assigned user and group.",
      "Find users with no activity. Go to Reports → Usage → Microsoft 365 apps → Active users → 90 days → Choose columns → Export. Export downloads every user’s usage data as a .csv file, with a Last active date column per workload. Names are concealed by default: a Global Administrator clears ‘Conceal user, group, and site names in all reports’ once (Settings → Org settings → Services → Reports). Reports Reader is the least-privileged role that can view it.",
      "Convert leavers’ mailboxes to shared. Go to Users → Active users → select the user → Mail tab → Convert to shared mailbox → Convert. Convert while the licence is still assigned. Under 50 GB the shared mailbox then needs no licence (Exchange Online Plan 2 raises the limit to 100 GB). Keep the account (it anchors the mailbox); reset the password and block sign-in. Role: an Exchange admin.",
      "Unassign the unused licences. Go to Billing → Licenses → select the product → tick the users → Unassign licenses. For one user: Users → Active users → the user → Licenses and Apps → clear the box → Save changes. Exchange Online data is kept for 30 days after unassigning, then deleted; OneDrive files stay until the user is deleted. To stop paying, a Billing Administrator lowers the count: Billing → Your products → subscription → Remove licenses → New quantity → Save (on a Microsoft Customer Agreement, only within seven days of buying or renewing).",
@@ -1898,8 +1898,8 @@ export const campaignPosts = [
   "code": "G-20",
   "title": "Start a Google Workspace Migration Batch",
   "metaTitle": "Start a Google Workspace Migration Batch | Unified Hive",
-  "metaDescription": "Moving from Google Workspace? Hex starts an automated migration batch in the Exchange admin center: MRM and archive policies off, Gmail migration type",
-  "excerpt": "Buzz wants to forward everyone’s Gmail; Hex starts a proper migration batch instead — MRM and archive policies off, Google Workspace (Gmail) migration, automated prerequisites, a migration endpoint and a CSV of pilot use",
+  "metaDescription": "Moving from Google Workspace? Hex starts an automated migration batch in the Exchange admin center: MRM and archive policies off, Gmail migration…",
+  "excerpt": "Buzz wants to forward everyone’s Gmail; Hex starts a proper migration batch instead — MRM and archive policies off, Google Workspace (Gmail) migration, automated prerequisites, a migration endpoint and a CSV of pilot…",
   "keywords": [
    "Microsoft365",
    "GoogleWorkspace",
@@ -2033,7 +2033,7 @@ export const campaignPosts = [
      "Admin roles: Conditional Access Administrator; User Administrator and Privileged Role Administrator for the break-glass accounts; Authentication Policy Administrator for passkeys; Global Administrator or Security Administrator to turn off security defaults; Monitoring Contributor for the alert rule.",
      "Log Analytics workspace: Entra sign-in logs sent to a workspace for the insights workbook and the break-glass alert.",
      "Two FIDO2 hardware security keys: One per break-glass account, stored in different safes.",
-     "Enrolled devices: Company laptops enrolled in Intune with a compliance policy assigned before CA004 goes On (see S-02).",
+     "Enrolled devices: Company laptops enrolled in Intune with a compliance policy assigned before CA004 goes On (see our Intune From Zero guide).",
      "Change window: A planned window on day eight to turn security defaults off and switch CA001 and CA002 On."
     ]
    },
@@ -2048,10 +2048,10 @@ export const campaignPosts = [
    },
    {
     "ol": [
-     "Create two cloud-only accounts. Go to Entra ID → Users → New user → Create new user. bg-admin-01 and bg-admin-02 on the onmicrosoft.com domain, not synchronised or federated; long random passwords sealed offline. Needs at least User Administrator. New user label.",
+     "Create two cloud-only accounts. Go to Entra ID → Users → New user → Create new user. bg-admin-01 and bg-admin-02 on the onmicrosoft.com domain, not synchronised or federated; long random passwords sealed offline. Needs at least User Administrator.",
      "Assign Global Administrator. Go to Entra ID → Roles & admins → Global Administrator → Add assignments. Permanent, active assignment for both accounts. Needs Privileged Role Administrator.",
-     "Create the EmergencyAccess group. Go to Entra ID → Groups → All groups → New group. Security group, assigned membership, both accounts as members; every policy in this guide excludes it. New group label.",
-     "Register a passkey on a hardware key for each account. Go to Entra ID → Authentication methods → Policies → Passkey (FIDO2) → Enable and Target; then Security info → add a passkey. One FIDO2 security key per account, stored in different safes. Security info add-method label.",
+     "Create the EmergencyAccess group. Go to Entra ID → Groups → All groups → New group. Security group, assigned membership, both accounts as members; every policy in this guide excludes it.",
+     "Register a passkey on a hardware key for each account. Go to Entra ID → Authentication methods → Policies → Passkey (FIDO2) → Enable and Target; then Security info → add a passkey. One FIDO2 security key per account, stored in different safes.",
      "Alert on every break-glass sign-in. Go to Azure portal → Alerts → + Create → Alert rule → Scope: Log Analytics workspace → Condition: Aggregated logs. Search query on both accounts’ object IDs; the action group emails; frequency. Needs Monitoring Contributor. Test once and record the date."
     ]
    },
@@ -2126,7 +2126,7 @@ export const campaignPosts = [
    {
     "ol": [
      "Enable passkeys for admins. Go to Entra ID → Authentication methods → Policies → Passkey (FIDO2) → Enable and Target. Target the admins group. Needs Authentication Policy Administrator.",
-     "Admins register a passkey. Go to Security info → add a passkey on a hardware key. Demo admin Priya Shah registers hers; anyone without one goes on the chase list. Add-method label.",
+     "Admins register a passkey. Go to Security info → add a passkey on a hardware key. Demo admin Priya Shah registers hers; anyone without one goes on the chase list.",
      "Create CA003. Go to Entra ID → Conditional Access → Policies → New policy → Users → Select users and groups → Directory roles → Grant → Require authentication strength → Phishing-resistant MFA. Name CA003-Global-RequirePhishResistantMFA-Admins; Exclude EmergencyAccess; Enable policy: Report-only → Create."
     ]
    },
@@ -2150,7 +2150,7 @@ export const campaignPosts = [
    },
    {
     "ol": [
-     "Check Intune first. Go to Microsoft Intune admin center → Devices → All devices. Every company laptop enrolled with a compliance policy assigned (see S-02); demo Liam O’Connor’s laptop is still enrolling.",
+     "Check Intune first. Go to Microsoft Intune admin center → Devices → All devices. Every company laptop enrolled with a compliance policy assigned (see our Intune From Zero guide); demo Liam O’Connor’s laptop is still enrolling.",
      "Create CA004. Go to Entra ID → Conditional Access → Policies → New policy → Conditions → Device platforms → Grant → Require device to be marked as compliant. Name CA004-Global-RequireCompliantDevice-AllUsers; All users excluding EmergencyAccess; All resources; Windows and macOS; Enable policy: Report-only → Create. Phones get a separate app protection policy, out of scope today."
     ]
    },
@@ -2199,7 +2199,7 @@ export const campaignPosts = [
    {
     "ol": [
      "Name every policy to one pattern. Go to Entra ID → Conditional Access → Policies → New policy → Name. Number · Scope · Action · Target, for example CA001-Global-RequireMFA-AllUsers.",
-     "Keep an exclusion register. Go to Exclusion register → Who · Policy · Why · Owner · Expiry. Stored at; reviewed every quarter; every change logged."
+     "Keep an exclusion register. Go to Exclusion register → Who · Policy · Why · Owner · Expiry. Keep it somewhere only admins can edit, review it every quarter and log every change."
     ]
    },
    {
@@ -2228,7 +2228,7 @@ export const campaignPosts = [
      "Report-only results on real sign-ins: Entra ID → Monitoring & health → Sign-in logs → open a sign-in → Report-only tab, daily for at least 7 days. Expected: Each policy shows Success, Failure, User action required or Not applied; every Failure has a named cause (the demo shows Liam O’Connor’s still-enrolling laptop failing CA004).",
      "Impact across all users: Entra ID → Conditional Access → Insights and reporting; select each policy in turn. Expected: The workbook totals match the sign-in samples and no unexplained Failure group remains before day eight.",
      "What If for a normal user and a break-glass account: Entra ID → Conditional Access → Policies → What If: Liam O’Connor (browser, Windows), then bg-admin-01. Expected: Liam gets CA001 and CA004; bg-admin-01 matches no policy. How What If lists Report-only policies.",
-     "Break-glass alert fires: Sign in once as bg-admin-01 with its passkey in a recorded test. Expected: The security mailbox receives the alert within; log the test date in the register."
+     "Break-glass alert fires: Sign in once as bg-admin-01 with its passkey in a recorded test. Expected: The security mailbox receives the alert; log how long it took and the test date in the register."
     ]
    },
    {
@@ -2313,8 +2313,8 @@ export const campaignPosts = [
   "code": "S-02",
   "title": "Intune From Zero: Enrol, Comply, Protect (6 Parts, Pilot First)",
   "metaTitle": "Intune From Zero: Enrol, Comply, Protect | Unified Hive",
-  "metaDescription": "Intune from zero, the safe way: set the MDM authority, enrol a pilot group, require compliance with a 3-day grace period, add a security baseline and",
-  "excerpt": "Buzz wants to let every device in at once; Hex sets the MDM authority, keeps the default restrictions untouched, enrols a three-person pilot, then adds compliance, a security baseline and Defender — and only then widens",
+  "metaDescription": "Intune from zero, the safe way: set the MDM authority, enrol a pilot group, require compliance with a 3-day grace period, add a security baseline…",
+  "excerpt": "Buzz wants to let every device in at once; Hex sets the MDM authority, keeps the default restrictions untouched, enrols a three-person pilot, then adds compliance, a security baseline and Defender…",
   "keywords": [
    "MicrosoftIntune",
    "Intune",
@@ -2349,7 +2349,7 @@ export const campaignPosts = [
     "ul": [
      "Licence: Microsoft Intune Plan 1 for every user (included in Microsoft 365 Business Premium, E3 and E5); Microsoft Entra ID P1 for automatic enrolment and Conditional Access; Microsoft Defender for Business (Business Premium) or Defender for Endpoint Plan 2 (E5) for Part 6.",
      "Admin roles: Intune Administrator or Global Administrator in the Microsoft Intune admin center; Security Administrator in the Microsoft Defender portal for Advanced features.",
-     "Identity baseline: S-01 finished first: Conditional Access in place, with the compliant-device policy kept in Report-only until the pilot laptops show Compliant.",
+     "Identity baseline: Our Secure 365 Baseline guide finished first: Conditional Access in place, with the compliant-device policy kept in Report-only until the pilot laptops show Compliant.",
      "Test laptops: Two Windows 11 Pro or Enterprise laptops that aren’t enrolled anywhere yet.",
      "Support mailbox: A reply-to address for the noncompliance email.",
      "Change window: An agreed window for widening the scope and for any rollback."
@@ -2391,7 +2391,7 @@ export const campaignPosts = [
    {
     "ol": [
      "Leave both default policies alone. Go to Devices → Device onboarding → Enrollment → Device platform restriction and Device limit restriction. Each restriction type has one default policy that covers all users; it stays exactly as it is.",
-     "Create the pilot platform restriction. Go to Devices → Device onboarding → Enrollment → Device platform restriction → Windows restrictions tab → Create restriction. Windows (MDM) allowed; personally owned Windows devices stay allowed for now, because blocking them waits for S-03 Autopilot. Assign UH-Intune-Pilot. Tab name.",
+     "Create the pilot platform restriction. Go to Devices → Device onboarding → Enrollment → Device platform restriction → Windows restrictions tab → Create restriction. Windows (MDM) allowed; personally owned Windows devices stay allowed for now, because blocking them waits until Autopilot is in place. Assign UH-Intune-Pilot.",
      "Create the pilot device limit restriction. Go to Devices → Device onboarding → Enrollment → Device limit restriction → Create restriction. Device limit 5; assign UH-Intune-Pilot. Entra-joined, Autopilot, co-managed and GPO enrolments don’t count towards it. Allow about 15 minutes before testing."
     ]
    },
@@ -2440,7 +2440,7 @@ export const campaignPosts = [
    },
    {
     "ol": [
-     "Create the notification template. Go to Endpoint security → Device compliance → Notifications → Create notification. Plain-English subject and body: what failed, how to fix it, who to contact; reply-to. Send preview email to check it.",
+     "Create the notification template. Go to Endpoint security → Device compliance → Notifications → Create notification. Plain-English subject and body: what failed, how to fix it, who to contact. Set a reply-to address your team reads. Send preview email to check it.",
      "Create the Windows compliance policy. Go to Devices → Manage devices → Compliance → Create policy → Windows 10 and later. Device Health: Require BitLocker and Require Secure Boot to be enabled on the device. System Security: Microsoft Defender Antimalware set to Require. Minimum OS version.",
      "Set the grace period, email and assignment. Go to Create policy → Actions for noncompliance → Assignments → Review + create. Mark device noncompliant: change the default 0 days to 3; add Send email to end user with the template; assign UH-Intune-Pilot."
     ]
@@ -2493,7 +2493,7 @@ export const campaignPosts = [
      "Connect Defender to Intune. Go to Microsoft Defender portal → System → Settings → Endpoints → General → Advanced features. Microsoft Intune connection: On → Save preferences. Needs Security Administrator. Business Premium tenants run Microsoft Defender for Business.",
      "Turn on the Windows connection for compliance. Go to Intune → Endpoint security → Microsoft Defender for Endpoint → Compliance policy evaluation. Turn on ‘Connect Windows devices version 10.0.15063 and above to Microsoft Defender for Endpoint’ and save. Connection status reads Enabled within about 15 minutes.",
      "Onboard the pilot laptops. Go to Endpoint security → Endpoint detection and response → Create Policy → Windows. Microsoft Defender for Endpoint client configuration package type: Auto from connector; assign UH-Intune-Pilot.",
-     "Start attack surface reduction in Audit. Go to Endpoint security → Attack surface reduction → Create policy. Rules in Audit for; read the results, then move rules to Block one at a time."
+     "Start attack surface reduction in Audit. Go to Endpoint security → Attack surface reduction → Create policy. Keep the rules in Audit while people work as normal; read the results, then move rules to Block one at a time."
     ]
    },
    {
@@ -2522,7 +2522,7 @@ export const campaignPosts = [
      "Pilot laptop enrolled and compliant: Intune → Devices → All devices → Ava’s laptop → Device compliance. Expected: Managed by Intune and Compliant once BitLocker, Secure Boot, Defender Antimalware and the OS version pass; restart once if Device Health still shows a failure.",
      "Baseline applied: Endpoint security → Security baselines → Security Baseline for Windows 10 and later → UH-WIN-Baseline-Pilot → Device status. Expected: Succeeded for both pilot laptops; any conflict or error has a named owner and a fix in the change log.",
      "Defender onboarding: Intune → Endpoint security → Endpoint detection and response → EDR Onboarding Status tab; then Microsoft Defender portal → Assets → Devices. Expected: Both pilot laptops show as onboarded and appear in the device inventory; Connection status under Microsoft Defender for Endpoint reads Enabled.",
-     "Noncompliance path: Turn BitLocker off on Liam O’Connor’s test laptop, sync, then check the device’s compliance and Liam’s inbox. Expected: In grace period first, the email arrives, and after 3 days the laptop shows Not compliant; the S-01 compliant-device policy logs the failure in Report-only and blocks only once switched On.",
+     "Noncompliance path: Turn BitLocker off on Liam O’Connor’s test laptop, sync, then check the device’s compliance and Liam’s inbox. Expected: In grace period first, the email arrives, and after 3 days the laptop shows Not compliant; the compliant-device policy logs the failure in Report-only and blocks only once switched On.",
      "Secure Score trend: Microsoft Defender portal → Exposure management → Secure Score → History. Expected: Completed actions show after about 24 hours; any figures shown in the video are illustrative lab values."
     ]
    },
@@ -2608,8 +2608,8 @@ export const campaignPosts = [
   "code": "S-03",
   "title": "Autopilot Device Preparation End-to-End (6 Parts, No Imaging)",
   "metaTitle": "Autopilot Device Preparation End-to-End | Unified Hive",
-  "metaDescription": "New Windows laptops, no imaging: an assigned device group, one user-driven policy with its apps, an update ring and device association. Unbox, sign in",
-  "excerpt": "Buzz wants to reimage every new laptop by hand; Hex builds an assigned device group owned by the Intune Provisioning Client, a user-driven policy with its apps, an update ring and device association — and a first boot pr",
+  "metaDescription": "New Windows laptops, no imaging: an assigned device group, one user-driven policy with its apps, an update ring and device association.",
+  "excerpt": "Buzz wants to reimage every new laptop by hand; Hex builds an assigned device group owned by the Intune Provisioning Client, a user-driven policy with its apps, an update ring and device association — and a first boot…",
   "keywords": [
    "WindowsAutopilot",
    "MicrosoftIntune",
@@ -2644,7 +2644,7 @@ export const campaignPosts = [
     "ul": [
      "Licence: Microsoft Intune Plan 1 for every pilot user (included in Microsoft 365 Business Premium, E3 and E5); Microsoft Entra ID P1 for automatic enrolment; Enterprise App Management, part of the Intune Suite or available as an add-on, for the catalogue apps in Part 3.",
      "Admin roles: Intune Administrator or Global Administrator in the Microsoft Intune admin center; a custom Intune role with the device preparation permissions listed on Microsoft Learn also works.",
-     "Microsoft Entra settings: Users may join devices to Microsoft Entra ID, at least the pilot users; MDM user scope includes UH-Intune-Pilot, as set in S-02, so the laptops enrol automatically.",
+     "Microsoft Entra settings: Users may join devices to Microsoft Entra ID, at least the pilot users; MDM user scope includes UH-Intune-Pilot, as set in our Intune From Zero guide, so the laptops enrol automatically.",
      "Windows version: Windows 11 24H2 or later, or 23H2 and 22H2 with KB5035942 or later; Pro, Pro Education, Pro for Workstations, Enterprise, Education or Enterprise LTSC.",
      "Test laptop: A new or reset laptop with TPM 2.0 that isn’t registered for classic Autopilot.",
      "Change window: An agreed window for widening the user group and for any rollback."
@@ -2910,7 +2910,7 @@ export const campaignPosts = [
   "code": "S-04",
   "title": "Copilot Readiness Sprint: Oversharing to Pilot",
   "metaTitle": "Copilot Readiness Sprint: Oversharing to Pilot",
-  "metaDescription": "Copilot respects existing permissions, so fix the oversharing first. Hex & Buzz run the Copilot Readiness Sprint: SharePoint reports, Restricted Content",
+  "metaDescription": "Copilot respects existing permissions, so fix the oversharing first. Hex & Buzz run the Copilot Readiness Sprint: SharePoint reports, Restricted…",
   "excerpt": "Buzz wants to buy Copilot for everyone on day one; Hex finds and fences the oversharing, labels and protects the data, then launches a 25-person pilot with a dashboard to prove it.",
   "keywords": [
    "Microsoft365",
@@ -2988,7 +2988,7 @@ export const campaignPosts = [
    {
     "ol": [
      "Fence one site. Go to SharePoint admin center → Sites → Active sites → site → Settings → Restrict content from Microsoft Copilot. The site’s content drops out of Copilot and organisation-wide search; permissions stay the same.",
-     "Fence sites in bulk. Go to SharePoint Online Management Shell → Set-SPOSite -Identity -RestrictContentOrgWideSearch $true. Set it to $false to roll back; treat it as a temporary fence while the site is cleaned."
+     "Fence sites in bulk. Go to SharePoint Online Management Shell → Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true. Set it to $false to roll back; treat it as a temporary fence while the site is cleaned."
     ]
    },
    {
@@ -3145,7 +3145,7 @@ export const campaignPosts = [
    },
    {
     "ul": [
-     "Wrong site fenced: Set-SPOSite -Identity -RestrictContentOrgWideSearch $false, or turn the site toggle off.",
+     "Wrong site fenced: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $false, or turn the site toggle off.",
      "DLP blocking real work: Edit policy → return the policy to simulation while you tune the rule.",
      "Auto-labelling mislabels files: Turn the policy off; labels already applied stay until changed; tune and simulate again.",
      "Users locked out by a label’s encryption: Label → Encryption → Assign permissions → Add users or groups; then reapply the label.",
@@ -3220,8 +3220,8 @@ export const campaignPosts = [
   "code": "S-05",
   "title": "Sensitivity Labels & Auto-Labelling at Scale",
   "metaTitle": "Sensitivity Labels & Auto-Labelling at Scale | Unified Hive",
-  "metaDescription": "If everything is secret, nothing is. Hex & Buzz build four sensitivity labels, encrypt the top one, publish to a pilot, simulate auto-labelling before",
-  "excerpt": "Buzz wants to stamp every file Highly Confidential; Hex builds four clear labels, encrypts only the top one, publishes to a pilot, simulates auto-labelling before turning it on, and sets a default label on a lab library",
+  "metaDescription": "If everything is secret, nothing is. Hex & Buzz build four sensitivity labels, encrypt the top one, publish to a pilot, simulate auto-labelling before turning it on.",
+  "excerpt": "Buzz wants to stamp every file Highly Confidential; Hex builds four clear labels, encrypts only the top one, publishes to a pilot, simulates auto-labelling before turning it on, and sets a default label on a lab…",
   "keywords": [
    "Microsoft365",
    "Purview",
@@ -3270,7 +3270,7 @@ export const campaignPosts = [
    },
    {
     "ol": [
-     "Name four labels. Go to Checklist taxonomy sheet (2D board; no portal yet). Public, Internal, Confidential, Highly Confidential, ordered least to most sensitive; no sublabels in version one.",
+     "Name four labels. Go to Taxonomy sheet → Label name column. Public, Internal, Confidential, Highly Confidential, ordered least to most sensitive; no sublabels in version one.",
      "Map real examples. Go to Taxonomy sheet → one row per label. Lunch menu → Internal; supplier IBANs → Confidential; board pack → Highly Confidential (fictional files).",
      "Write one-line descriptions. Go to Taxonomy sheet → Description column. One line a new starter could follow; these become the label descriptions in Part 2."
     ]
@@ -3492,8 +3492,8 @@ export const campaignPosts = [
   "code": "S-06",
   "title": "DLP Starter Pack for Email & Teams",
   "metaTitle": "DLP Starter Pack for Email & Teams | Unified Hive",
-  "metaDescription": "Block the leak, not the invoice. Hex & Buzz build a Purview DLP starter pack for email and Teams: three info types, policy tips first, block after two",
-  "excerpt": "Buzz wants to block everything that leaves the building; Hex builds a DLP starter pack for email and Teams: three sensitive information types, one policy piloted in simulation, clear policy tips, blocking after two weeks",
+  "metaDescription": "Block the leak, not the invoice. Hex & Buzz build a Purview DLP starter pack for email and Teams: three info types, policy tips first, block after…",
+  "excerpt": "Buzz wants to block everything that leaves the building; Hex builds a DLP starter pack for email and Teams: three sensitive information types, one policy piloted in simulation, clear policy tips, blocking after two…",
   "keywords": [
    "Microsoft365",
    "Purview",
@@ -3756,7 +3756,7 @@ export const campaignPosts = [
   "code": "S-07",
   "title": "Defender for Business: SOC-in-a-Box — Full Setup in 6 Parts",
   "metaTitle": "Defender for Business: SOC-in-a-Box | Unified Hive",
-  "metaDescription": "If you have Microsoft 365 Business Premium, you already own Defender for Business. This Hex and Buzz guide switches it on in six tested parts, from",
+  "metaDescription": "If you have Microsoft 365 Business Premium, you already own Defender for Business. This Hex and Buzz guide switches it on in six tested parts…",
   "excerpt": "Buzz is about to hire a security team; Hex unpacks the one already inside Business Premium and switches it on in six tested parts.",
   "keywords": [
    "DefenderForBusiness",
@@ -3834,7 +3834,7 @@ export const campaignPosts = [
    {
     "ol": [
      "Create the ASR policy in Audit. Go to Microsoft Intune admin center → Endpoint security → Attack surface reduction → Create policy. Platform Windows; profile Attack Surface Reduction Rules; every rule you plan to use set to Audit, starting with the rules the deployment guide recommends; assign to SG-MDB-Pilot.",
-     "Review the audit evidence. Go to Microsoft Defender portal →. Let Audit run for while people work as normal; add narrow per-rule exclusions for trusted apps, never whole folders.",
+     "Review the audit evidence. Go to Microsoft Defender portal → Reports → Attack surface reduction rules. Let Audit run while people work as normal; add narrow per-rule exclusions for trusted apps, never whole folders.",
      "Switch to Block ring by ring. Go to Microsoft Intune admin center → Endpoint security → Attack surface reduction → policy → Properties → Edit. Move rules from Audit to Block for the pilot, then IT, then everyone, testing after each ring."
     ]
    },
@@ -3931,8 +3931,8 @@ export const campaignPosts = [
    },
    {
     "ol": [
-     "Open the AI-agent inventory. Go to Microsoft Defender portal →. Filter to pilot devices and review which agents run where and the MCP servers they connect to; confirm availability in Defender for Business.",
-     "Export and hand over. Go to AI-agent inventory → Export. Export to the asset register; deciding which agents are allowed is the next Setup, S-08 Governing Local AI Agents."
+     "Open the AI-agent inventory. Go to Microsoft Defender portal → Assets → AI agents. Filter to pilot devices and review which agents run where and the MCP servers they connect to; confirm availability in Defender for Business.",
+     "Export and hand over. Go to AI-agent inventory → Export. Export to the asset register; deciding which agents are allowed is covered in our Governing Local AI Agents guide."
     ]
    },
    {
@@ -4030,7 +4030,7 @@ export const campaignPosts = [
   "code": "S-08",
   "title": "Governing Local AI Agents — Full Setup in 5 Parts",
   "metaTitle": "Governing Local AI Agents | Unified Hive",
-  "metaDescription": "Your laptops may already run AI agents nobody approved. This Hex and Buzz guide finds them with Defender, contains them with baselines and governs them",
+  "metaDescription": "Your laptops may already run AI agents nobody approved. This Hex and Buzz guide finds them with Defender, contains them with baselines and governs…",
   "excerpt": "Buzz wants to block every AI agent on the fleet; Hex finds them, contains them and governs them in five tested parts, and gives people an approved path.",
   "keywords": [
    "ShadowAI",
@@ -4081,7 +4081,7 @@ export const campaignPosts = [
    },
    {
     "ol": [
-     "Open the Local agents tab. Go to Microsoft Defender portal → Assets → AI agents → Local agents. Lists every local agent Defender has found on onboarded devices, with vendor and device; tab and column names.",
+     "Open the Local agents tab. Go to Microsoft Defender portal → Assets → AI agents → Local agents. Lists every local agent Defender has found on onboarded devices, with vendor and device.",
      "Review the details and export. Go to Local agents → select an agent → details pane → Export. Vendor, model, device and account, and the MCP servers it uses; Export downloads the list for the asset register. Windows and macOS are covered; risk levels need Microsoft 365 E7 or Microsoft Agent 365."
     ]
    },
@@ -4105,7 +4105,7 @@ export const campaignPosts = [
    },
    {
     "ol": [
-     "Assign the MXC baseline. Go to . Microsoft Execution Containers run local agents inside least-privilege boundaries over files, network and processes (companion Blog08); assign to SG-AI-Pilot; no Learn page yet.",
+     "Assign the MXC baseline. Go to Microsoft Intune admin center → Endpoint security → Security baselines. Microsoft Execution Containers run local agents inside least-privilege boundaries over files, network and processes; assign to SG-AI-Pilot; no Learn page yet.",
      "Create the OpenClaw baseline policy. Go to Microsoft Intune admin center → Endpoint security → Security baselines → Local AI Agent Baseline - OpenClaw (Preview) → Create policy. Version 1 (preview); restricts runtimes such as WSL and Node.js and adds two outbound firewall rules: block nodejs in LOCALAPPDATA folder and block nodejs in ProgramFiles folder; Allow WSL1 shows Enabled by default. Learn notes the settings might not block every execution path and might block other processes, so assign to SG-AI-Pilot only."
     ]
    },
@@ -4129,9 +4129,9 @@ export const campaignPosts = [
    },
    {
     "ol": [
-     "Collect the inventory and copy the identifier. Go to Microsoft Intune admin center → Apps → Monitor → Discovered apps. Make sure the Windows app inventory is collected; copy the MSI product code for Win32 apps or the package full name for Store apps; identifier column.",
+     "Collect the inventory and copy the identifier. Go to Microsoft Intune admin center → Apps → Monitor → Discovered apps. Make sure the Windows app inventory is collected; copy the MSI product code for Win32 apps or the package full name for Store apps.",
      "Write the notification. Go to Microsoft Intune admin center → Endpoint security → Device compliance → Notifications → Create notification. Say what to remove, why and what to use instead; send a preview email before you assign.",
-     "Create the Software Compliance Policy. Go to Microsoft Intune admin center → Devices → Compliance → Software Compliance Policy (Windows) → Restricted software. Preview. Paste the identifier; actions: email the user, then mark the device noncompliant after 1 day; assign to SG-AI-Pilot. The policy checks installed state, not running state; labels."
+     "Create the Software Compliance Policy. Go to Microsoft Intune admin center → Devices → Compliance → Software Compliance Policy (Windows) → Restricted software. Preview. Paste the identifier; actions: email the user, then mark the device noncompliant after 1 day; assign to SG-AI-Pilot. The policy checks installed state, not running state."
     ]
    },
    {
@@ -4178,7 +4178,7 @@ export const campaignPosts = [
    },
    {
     "ol": [
-     "Publish the approved list. Go to Intranet page or Teams announcement. Microsoft 365 Copilot, Copilot Chat and; never name or criticise third-party tools.",
+     "Publish the approved list. Go to Intranet page or Teams announcement. List Microsoft 365 Copilot, Copilot Chat and any other tools you have approved; never name or criticise third-party tools.",
      "Protect sensitive data in Copilot. Go to Microsoft Purview portal → Data Loss Prevention → Policies → + Create policy → Custom → Custom policy. Location: Microsoft Copilot, Copilot Chat, and Copilot Cowork (preview, rolling out); rule Content contains → Sensitive information types.",
      "Tell people before you enforce. Go to Outlook → announcement to all staff. What’s restricted, why, what to use instead and how to request a new tool; send it before the policy leaves the pilot."
     ]
@@ -4283,7 +4283,7 @@ export const campaignPosts = [
   "code": "S-09",
   "title": "Google Workspace to Microsoft 365 Migration: Mail, Drive, DNS and Cutover",
   "metaTitle": "Google Workspace to Microsoft 365 Migration: Mail, Drive",
-  "metaDescription": "Leaving Google Workspace? Move mail first, MX last. Hex and Buzz run a full migration in a lab tenant: identities, Gmail batches, Drive, DNS",
+  "metaDescription": "Leaving Google Workspace? Move mail first, MX last. Hex and Buzz run a full migration in a lab tenant: identities, Gmail batches, Drive…",
   "excerpt": "Buzz switches the production MX while the pilot batch is still syncing; Hex restores the old record, lets every batch complete and runs the cutover in ten tested parts, with a rollback plan ready.",
   "keywords": [
    "Microsoft365",
@@ -4591,9 +4591,9 @@ export const campaignPosts = [
     "ul": [
      "Three mail paths: Send Google→Microsoft 365, Microsoft 365→Google and external→Microsoft 365 test messages, then open message trace (Exchange admin center → Mail flow → Message trace). Expected: spf=pass, dkim=pass and dmarc=pass in the headers; each message Delivered in message trace.",
      "Calendar delegates: Sign in as the delegate in the pilot pair and open the manager’s calendar in Outlook on the web. Expected: The delegate can view and respond to meetings.",
-     "DKIM and DMARC: Defender → Email & collaboration → Policies & rules → Threat policies → Email authentication settings → DKIM; then check the DMARC report mailbox. Expected: DKIM signing Enabled for the domain; aggregate reports arrive at.",
+     "DKIM and DMARC: Defender → Email & collaboration → Policies & rules → Threat policies → Email authentication settings → DKIM; then check the DMARC report mailbox. Expected: DKIM signing Enabled for the domain; aggregate reports arrive in your DMARC mailbox.",
      "Migration Manager task report: SharePoint admin center → Migration Manager → Google Workspace → open each task report. Expected: No unexplained skipped or failed files; every exception logged with an owner.",
-     "Rollback rehearsal: In the lab, restore the old MX from the Rollback column with a stopwatch running. Expected: Rollback timed within; pilot feedback logged with owners."
+     "Rollback rehearsal: In the lab, restore the old MX from the Rollback column with a stopwatch running. Expected: Rollback time recorded; pilot feedback logged with owners."
     ]
    },
    {
@@ -4663,7 +4663,7 @@ export const campaignPosts = [
   "code": "S-10",
   "title": "Exchange 2019 → Exchange SE In-Place Upgrade (and When to Go Cloud)",
   "metaTitle": "Exchange 2019 → Exchange SE In-Place Upgrade (and When to",
-  "metaDescription": "Exchange 2019 left support in October 2025. Staying on premises? Exchange SE installs in place from CU14 or CU15. Hex and Buzz cover prerequisites",
+  "metaDescription": "Exchange 2019 left support in October 2025. Staying on premises? Exchange SE installs in place from CU14 or CU15.",
   "excerpt": "Buzz wants to leave Exchange 2019 running forever; Hex upgrades it to Exchange SE in place — checked, backed up, verified — and shows the one server you keep if you move to Microsoft 365.",
   "keywords": [
    "ExchangeServer",
@@ -4741,7 +4741,7 @@ export const campaignPosts = [
    },
    {
     "ol": [
-     "Back up every database and prove it. Go to → full Exchange-aware job → restore to a recovery database. Restore Ava Patel (demo) and open a message.",
+     "Back up every database and prove it. Go to Backup software → full Exchange-aware job → restore to a recovery database. Restore Ava Patel (demo) and open a message.",
      "Export configuration. Go to Exchange Management Shell → Get-ExchangeCertificate | Format-List; Get-OwaVirtualDirectory | Format-List. Copy customised web.config files off the server; store everything with the change ticket."
     ]
    },
@@ -4914,7 +4914,7 @@ export const campaignPosts = [
   "code": "S-11",
   "title": "Teams Phone From Zero: Set Up Business Calling in 9 Parts",
   "metaTitle": "Teams Phone From Zero: Set Up Business Calling in 9 Parts",
-  "metaDescription": "Still paying for an old PBX? Teams Phone moves calling into Teams. Hex and Buzz cover PSTN choice, numbers, emergency addresses, Shared Calling, queues",
+  "metaDescription": "Still paying for an old PBX? Teams Phone moves calling into Teams. Hex and Buzz cover PSTN choice, numbers, emergency addresses, Shared Calling…",
   "excerpt": "Buzz wants to keep the old PBX forever; Hex moves the office to Teams Phone in nine parts and stops Buzz cancelling the old contract before the port completes.",
   "keywords": [
    "TeamsPhone",
@@ -5197,7 +5197,7 @@ export const campaignPosts = [
      "Devices signed in: Teams admin center → Teams devices → Phones Expected: Every desk and common-area phone shows online with the right account.",
      "Shared Calling: A warehouse team member (demo) calls a mobile Expected: The mobile shows the shared number.",
      "Port complete: Voice → Phone numbers → Order history → Status on the FOC date Expected: The order shows completed and every ported number is listed with an emergency location.",
-     "Queues meet targets: Monthly voice applications historical report Expected: Answer rate and wait times within.",
+     "Queues meet targets: Monthly voice applications historical report Expected: Answer rate and wait times meet the targets you set.",
      "Emergency calling: Test only as local rules and the provider allow Expected: The provider confirms the right address for each office; no live emergency call is placed as a test without permission."
     ]
    },
@@ -5284,7 +5284,7 @@ export const campaignPosts = [
   "code": "S-12",
   "title": "PIM for Small Teams: Eligible, Not Permanent Admin Roles",
   "metaTitle": "PIM for Small Teams: Eligible, Not Permanent Admin Roles",
-  "metaDescription": "Too many Global Admins? PIM makes admin roles eligible, not permanent: activated on demand with MFA, a reason and approval. Hex and Buzz cover admin",
+  "metaDescription": "Too many Global Admins? PIM makes admin roles eligible, not permanent: activated on demand with MFA, a reason and approval.",
   "excerpt": "Buzz wants to make everyone Global Admin; Hex makes admin roles eligible on demand — with approval, quarterly reviews, weekly alerts and two watched break-glass accounts.",
   "keywords": [
    "MicrosoftEntra",
@@ -5458,7 +5458,7 @@ export const campaignPosts = [
    {
     "ol": [
      "Protect them and exclude them. Go to Security info → FIDO2 security key; Entra ID → Groups → EmergencyAccess; Conditional Access → Policies → Users → Exclude → EmergencyAccess. Keys stored in two separate secure places; exclude the group from policies that block or restrict sign-in.",
-     "Alert on every sign-in, then test. Go to Azure portal → Alerts → + Create → Alert rule (scope: Log Analytics workspace). Sign-in logs sent to; test both accounts every 90 days and after staff changes."
+     "Alert on every sign-in, then test. Go to Azure portal → Alerts → + Create → Alert rule (scope: Log Analytics workspace). Send the sign-in logs to a Log Analytics workspace first; test both accounts every 90 days and after staff changes."
     ]
    },
    {
@@ -5487,7 +5487,7 @@ export const campaignPosts = [
      "Activation audit log: Ava Patel (demo) activates Global Administrator; Liam O’Connor (demo) approves; open Privileged Identity Management → Microsoft Entra roles → Resource audit Expected: The activation shows with its reason, approver and start time.",
      "Eligible for people, Active for break-glass only: Global Administrator → Assignments → Eligible assignments and Active assignments Expected: Every person is eligible with an end date; only bg-admin-01 and bg-admin-02 are permanent active.",
      "Alerts clear: Privileged Identity Management → Microsoft Entra roles → Alerts Expected: No open alerts, or each one has a documented reason.",
-     "Break-glass sign-in alert: Sign in as bg-admin-01 with its FIDO2 security key Expected: The alert email reaches the team within.",
+     "Break-glass sign-in alert: Sign in as bg-admin-01 with its FIDO2 security key Expected: The alert email reaches the team; log how long it took.",
      "Role expiry: Four hours after activation, check adm-ava’s active assignments Expected: Global Administrator is no longer active for adm-ava."
     ]
    },
@@ -5568,8 +5568,8 @@ export const campaignPosts = [
   "code": "S-13",
   "title": "Guest Access That Expires on Schedule — Entitlement Management Setup",
   "metaTitle": "Guest Access That Expires on Schedule — Entitlement",
-  "metaDescription": "Partner projects end; guest access often lingers. Hex and Buzz set up Microsoft Entra entitlement management: a partner catalogue, an approved access",
-  "excerpt": "Buzz would let partners keep access forever; Hex builds a partner catalogue, an approved access package, external-user lifecycle rules, 30-day expiry, a drift check (preview) and quarterly reviews, then proves it with a",
+  "metaDescription": "Partner projects end; guest access often lingers. Hex and Buzz set up Microsoft Entra entitlement management: a partner catalogue, an approved…",
+  "excerpt": "Buzz would let partners keep access forever; Hex builds a partner catalogue, an approved access package, external-user lifecycle rules, 30-day expiry, a drift check (preview) and quarterly reviews, then proves it…",
   "keywords": [
    "MicrosoftEntra",
    "EntitlementManagement",
@@ -5717,7 +5717,7 @@ export const campaignPosts = [
    },
    {
     "ol": [
-     "Open the drift report (preview). Go to → filter ‘Project Falcon partners (demo)’. Compares actual access with what packages and policies intend and flags over-granted or missing assignments; refreshes daily. Preview: features may change before general availability.",
+     "Open the drift report (preview). Go to Microsoft Entra admin center → ID Governance → Entitlement management → filter ‘Project Falcon partners (demo)’. Compares actual access with what packages and policies intend and flags over-granted or missing assignments; refreshes daily. Preview: features may change before general availability.",
      "Fix a flagged item. Go to Flagged item → evidence panel → Realign. If the policy itself was wrong, fix the package instead. Access reviews stay the formal check."
     ]
    },
@@ -5837,8 +5837,8 @@ export const campaignPosts = [
   "code": "S-14",
   "title": "Power Platform Governance Lite — Environments, DLP and Managed Environments",
   "metaTitle": "Power Platform Governance Lite — Environments, DLP and",
-  "metaDescription": "Governance doesn’t have to slow makers down. Hex and Buzz set up Power Platform Governance Lite: Dev and Prod environments, a baseline data",
-  "excerpt": "Buzz wants to tick every connector and call it Business; Hex builds tidy environments, a baseline data policy, solution flows run by a service account and Managed Environments instead, then proves a blocked connector can",
+  "metaDescription": "Governance doesn’t have to slow makers down. Hex and Buzz set up Power Platform Governance Lite: Dev and Prod environments, a baseline…",
+  "excerpt": "Buzz wants to tick every connector and call it Business; Hex builds tidy environments, a baseline data policy, solution flows run by a service account and Managed Environments instead, then proves a blocked connector…",
   "keywords": [
    "PowerPlatform",
    "PowerAutomate",
@@ -6111,8 +6111,8 @@ export const campaignPosts = [
   "code": "S-15",
   "title": "Employee Onboarding Flow End-to-End — Forms, Graph, Planner, Teams, Autopilot",
   "metaTitle": "Employee Onboarding Flow End-to-End — Forms, Graph",
-  "metaDescription": "New starter on Monday? Hex and Buzz build one Power Automate flow that turns an HR form into a Microsoft Entra account, groups, a licence",
-  "excerpt": "Buzz wants to tick every Microsoft Graph permission; Hex grants two, then builds one flow that turns an HR form into an account, groups, a licence, Planner tasks, a Teams welcome and an Autopilot-ready laptop, and proves",
+  "metaDescription": "New starter on Monday? Hex and Buzz build one Power Automate flow that turns an HR form into a Microsoft Entra account, groups…",
+  "excerpt": "Buzz wants to tick every Microsoft Graph permission; Hex grants two, then builds one flow that turns an HR form into an account, groups, a licence, Planner tasks, a Teams welcome and an Autopilot-ready laptop…",
   "keywords": [
    "PowerAutomate",
    "MicrosoftEntra",
@@ -6418,7 +6418,7 @@ export const campaignPosts = [
   "code": "S-16",
   "title": "Windows Update Rings, Autopatch & Recovery — Full Setup in 5 Parts",
   "metaTitle": "Windows Update Rings, Autopatch & Recovery | Unified Hive",
-  "metaDescription": "Update rings, deadlines, Autopatch approvals, maintenance windows and a Quick Machine Recovery test, in five parts. Hex sets deadline one, grace one; Buzz",
+  "metaDescription": "Update rings, deadlines, Autopatch approvals, maintenance windows and a Quick Machine Recovery test, in five parts.",
   "excerpt": "Buzz wants every PC patched by lunch; Hex builds update rings, polite deadlines, Autopatch approvals and a remote recovery test instead.",
   "keywords": [
    "WindowsAutopatch",
@@ -6677,7 +6677,7 @@ export const campaignPosts = [
   "code": "S-17",
   "title": "Endpoint Privilege Management — Remove Local Admin in 5 Parts",
   "metaTitle": "Endpoint Privilege Management — Remove Local Admin in 5",
-  "metaDescription": "Remove local admin without stopping work. Hex and Buzz set up Intune Endpoint Privilege Management in five parts: local admin removal, EPM policies",
+  "metaDescription": "Remove local admin without stopping work. Hex and Buzz set up Intune Endpoint Privilege Management in five parts: local admin removal, EPM…",
   "excerpt": "Buzz wants admin on everything; Hex removes local admin, sets EPM to ask for support approval, writes one elevation rule per app and reads the reports.",
   "keywords": [
    "Intune",
@@ -6732,7 +6732,7 @@ export const campaignPosts = [
    {
     "ol": [
      "Create the Local user group membership policy. Go to Microsoft Intune admin center → Endpoint security → Account protection → Create Policy → Platform: Windows → Profile: Local user group membership. Name ‘Remove local admin rights (pilot)’ with a description that names the pilot.",
-     "Set the group, action and members. Go to Configuration settings → Local Users And Groups → Add. Local group Administrators; Group and user action Add (Replace); User selection type Manual; paste the two Entra role SIDs (each starts S-1-12-1-). Add (Replace) removes every member not listed; the built-in Administrator handling is.",
+     "Set the group, action and members. Go to Configuration settings → Local Users And Groups → Add. Local group Administrators; Group and user action Add (Replace); User selection type Manual; paste the two Entra role SIDs (each starts with S-1-12-1). Add (Replace) removes every member not listed; the built-in Administrator handling is.",
      "Assign to the pilot. Go to Assignments → Add groups → UH-EPM-Pilot-Devices → Review + create. Device group only. Replace beats Update and Intune doesn’t report it as a conflict; Entra groups added this way don’t apply to Remote Desktop sign-ins."
     ]
    },
@@ -6940,7 +6940,7 @@ export const campaignPosts = [
   "code": "S-18",
   "title": "Microsoft 365 Licence Audit: Find Unused Licences and Reinvest the Savings",
   "metaTitle": "Microsoft 365 Licence Audit: Find Unused Licences and",
-  "metaDescription": "Most tenants pay for seats nobody opens. Hex and Buzz export licence counts, read 90 days of usage, convert leavers, fit plans and license by",
+  "metaDescription": "Most tenants pay for seats nobody opens. Hex and Buzz export licence counts, read 90 days of usage, convert leavers, fit plans and license…",
   "excerpt": "Buzz licenses a group of groups and nobody gets a licence; Hex measures ninety days of usage, licenses people-only groups and turns the savings into a reinvestment plan.",
   "keywords": [
    "Microsoft365",
@@ -7240,7 +7240,7 @@ export const campaignPosts = [
   "code": "S-19",
   "title": "Managed IT Services Report: The Monthly Microsoft 365 Governance Review, Live",
   "metaTitle": "Managed IT Services Report: The Monthly Microsoft 365",
-  "metaDescription": "What should a managed-services report show? One page a month. Hex and Buzz run a review of identity, devices, data and licences, then",
+  "metaDescription": "What should a managed-services report show? One page a month. Hex and Buzz run a review of identity, devices, data and licences…",
   "excerpt": "Buzz marks five Secure Score actions as resolved through a third party and the score jumps while the tenant stays the same; Hex runs four review weeks and reports the change, not the score.",
   "keywords": [
    "Microsoft365",
@@ -7372,7 +7372,7 @@ export const campaignPosts = [
     "ol": [
      "Read 90-day usage. Go to Microsoft 365 admin center → Reports → Usage → Active users, 90 days. List licensed users with no activity in 90 days; confirm each with the manager before acting.",
      "Compare assigned and available. Go to Microsoft 365 admin center → Billing → Licenses. Note assigned versus available per product; reclaim after the owner signs off and record the saving.",
-     "Hand off the deep audit. Go to S-18 Licence Optimisation Workshop. The monthly review flags; the S-18 workshop runs the full audit before renewal."
+     "Hand off the deep audit. Go to Microsoft 365 admin center → Billing → Licenses. The monthly review flags what looks unused. Our licence audit guide covers the full check before renewal."
     ]
    },
    {
@@ -7423,7 +7423,7 @@ export const campaignPosts = [
     "ol": [
      "Read upcoming changes. Go to Microsoft 365 admin center → Health → Message center → Category: Plan for change. Keep the posts that need a decision; Status for your org shows whether each change has reached the tenant. Log each decision in the QBR plan.",
      "Name the top three risks. Go to Monthly review log. Each risk gets an owner, a date and the screen its evidence came from.",
-     "Set the next-quarter plan. Go to QBR deck. One decision per quarter, with cost and effort; schedule quarterly access reviews (G-18) for guests and admin roles."
+     "Set the next-quarter plan. Go to QBR deck. One decision per quarter, with cost and effort; schedule quarterly access reviews for guests and admin roles."
     ]
    },
    {
@@ -7522,7 +7522,7 @@ export const campaignPosts = [
   "code": "S-20",
   "title": "Microsoft 365 Backup & Recovery Drill — Restore Before the Attack in 5 Parts",
   "metaTitle": "Microsoft 365 Backup & Recovery Drill — Restore Before",
-  "metaDescription": "Retention is not backup. Hex and Buzz set up Microsoft 365 Backup, survive a lab ransomware scenario and time every restore. Buzz picks the",
+  "metaDescription": "Retention is not backup. Hex and Buzz set up Microsoft 365 Backup, survive a lab ransomware scenario and time every restore.",
   "excerpt": "Buzz restores the newest point and gets the locked files back; Hex restores from before the attack, times every restore and proves the backup works.",
   "keywords": [
    "Microsoft365",
@@ -7579,8 +7579,8 @@ export const campaignPosts = [
    {
     "ol": [
      "Open the existing retention policy. Go to Microsoft Purview portal → Data lifecycle management → Policies → Retention policies → UH-Lab-Retain-7y. Retention keeps content for compliance and eDiscovery and lets you recover items one by one; it does not roll a whole site back to an earlier point in time.",
-     "Compare the two restore models. Go to Comparison inset (GFX-INSET 1:40–2:00). Microsoft 365 Backup restores whole SharePoint sites, OneDrive accounts and mailboxes to a chosen restore point, at scale.",
-     "Keep both. Go to No change to the retention policy. Retention stays for compliance; Backup is added for recovery."
+     "Compare the two restore models. Go to Microsoft 365 admin center → Settings → Microsoft 365 Backup. A retention policy keeps content for compliance. Microsoft 365 Backup restores whole SharePoint sites, OneDrive accounts and mailboxes to a chosen restore point, at scale.",
+     "Keep both. Go to Microsoft Purview portal → Data lifecycle management → Policies → Retention policies. Retention stays for compliance; Backup is added for recovery."
     ]
    },
    {

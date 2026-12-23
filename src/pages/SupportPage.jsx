@@ -4,13 +4,13 @@ import { Link, useLocation } from 'react-router-dom';
 import SupportTicketForm from '@/components/SupportTicketForm';
 import { FileText, Mail, Phone, Bot, AlertTriangle, Clock, ShieldCheck, ArrowRight, Headphones } from 'lucide-react';
 
-const openBot = () => document.querySelector('button[aria-label="Open Unified Hive Bot"]')?.click();
+const openBot = () => window.dispatchEvent(new Event('uh:open-ai'));
 
 const channels = [
   { icon: FileText, title: 'Submit a ticket', text: 'Best for most issues. You get a reference number and we reply by email.', action: { label: 'Open the form', href: '#ticket' } },
   { icon: Mail, title: 'Email support', text: 'Send screenshots or details to support@unifiedhive.com.', action: { label: 'Send an email', href: 'mailto:support@unifiedhive.com' } },
   { icon: Phone, title: 'Call us', text: 'For urgent problems that stop people working.', action: { label: '+1 903 500 5770', href: 'tel:+19035005770' } },
-  { icon: Bot, title: 'Ask Unified Hive Bot', text: 'Instant answers and step-by-step troubleshooting, any time.', action: { label: 'Start a chat', onClick: openBot } },
+  { icon: Bot, title: 'Ask Buzz, our AI assistant', text: 'Instant answers and step-by-step troubleshooting, any time.', action: { label: 'Start a chat', onClick: openBot } },
 ];
 
 const priorities = [

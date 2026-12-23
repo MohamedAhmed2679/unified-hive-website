@@ -17,7 +17,7 @@ export default async function handler(req, res) {
   const source = String(b.source || '').replace(/[^\w/-]/g, '').slice(0, 80);
   const ok = await deliver(
     { to: TO, subject: `Hive Brief sign-up: ${email}`, intro: 'New Hive Brief newsletter subscriber from www.unifiedhive.com', fields: { Email: email, Topics: topics || 'All', Page: source, Time: new Date().toISOString() } },
-    { name: 'Newsletter subscriber', email, company: null, message: `[Newsletter] Topics: ${topics || 'All'} | Page: ${source || '-'}` },
+    { kind: 'newsletter', email, details: { topics: topics || 'All' }, page: source || null },
   );
   if (!ok) return res.status(502).json({ error: 'We could not save your sign-up. Please try again or email info@unifiedhive.com.' });
   return res.status(200).json({ ok: true });

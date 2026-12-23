@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageSquare, X, Send, Minus, Bot, User, Sparkles, Calendar, Loader2 } from 'lucide-react';
+import { X, Send, User, Calendar, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { UHAnalytics } from '@/lib/analytics';
@@ -38,11 +38,19 @@ const AIChatWidget = () => {
         }
     }, [messages, isOpen]);
 
-    const toggleChat = () => {
-        const newState = !isOpen;
-        setIsOpen(newState);
-        UHAnalytics.trackClick(newState ? 'open_chat' : 'close_chat', 'ai_widget');
-    };
+    // Opened from the character's menu (HiveGuide) or the support page
+    useEffect(() => {
+        const open = () => { setIsOpen(true); UHAnalytics.trackClick('open_chat', 'ai_widget'); };
+        window.addEventListener('uh:open-ai', open);
+        return () => window.removeEventListener('uh:open-ai', open);
+    }, []);
+
+    useEffect(() => {
+        if (!isOpen) return undefined;
+        const onKey = (e) => { if (e.key === 'Escape') setIsOpen(false); };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [isOpen]);
 
     // Helper to detect intent for booking/contact
     const checkIntent = (text) => {
@@ -163,20 +171,6 @@ const AIChatWidget = () => {
 
     return (
         <>
-            {/* Toggle Button */}
-            <motion.button
-                className={cn(
-                    "fixed bottom-4 left-4 z-[999] p-3 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 border-2 border-[#FFD700]/70 shadow-[#FFD700]/20",
-                    isOpen ? "bg-red-500 hover:bg-red-600 text-white" : "bg-[#121519] text-white hover:scale-105"
-                )}
-                onClick={toggleChat}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                aria-label={isOpen ? "Close Chat" : "Chat with Buzz, our AI assistant"}
-            >
-                {isOpen ? <X size={24} /> : <span className="relative block w-11 h-11 -m-1 overflow-hidden rounded-full"><img src="/characters/buzz-sm.webp" alt="" className="w-11 h-11 object-cover" width="44" height="44" /></span>}
-            </motion.button>
-
             {/* Chat Window */}
             <AnimatePresence>
                 {isOpen && (
@@ -185,7 +179,9 @@ const AIChatWidget = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 20, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        className="fixed bottom-24 left-4 z-[999] w-[calc(100vw-2rem)] md:w-[400px] h-[600px] max-h-[75vh] bg-white dark:bg-[#121519] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-200 dark:border-white/[0.06] ring-1 ring-black/5"
+                        role="dialog"
+                        aria-label="Chat with Buzz, our AI assistant"
+                        className="fixed bottom-4 right-4 z-[1300] w-[calc(100vw-2rem)] md:w-[400px] h-[600px] max-h-[calc(100svh-6.5rem)] bg-white dark:bg-[#121519] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-200 dark:border-white/[0.06] ring-1 ring-black/5"
                     >
                         {/* Header */}
                         <div className="bg-[#001F3F] p-4 flex items-center justify-between text-white shrink-0 shadow-md relative overflow-hidden">
@@ -201,16 +197,16 @@ const AIChatWidget = () => {
                                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                                             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                                         </span>
-                                        <span className="text-[10px] text-gray-300 font-medium">Online • Always on, always working</span>
+                                        <span className="text-[10px] text-gray-300 font-medium">AI assistant</span>
                                     </div>
                                 </div>
                             </div>
                             <button
                                 onClick={() => setIsOpen(false)}
                                 className="hover:bg-white/10 p-1.5 rounded-lg transition-colors relative z-10"
-                                aria-label="Minimize chat"
+                                aria-label="Close chat"
                             >
-                                <Minus size={20} />
+                                <X size={20} />
                             </button>
                         </div>
 
@@ -312,7 +308,7 @@ const AIChatWidget = () => {
                                             handleSendMessage(e);
                                         }
                                     }}
-                                    placeholder="Ask about pricing, services, or support..."
+                                    placeholder="Ask Buzz anything"
                                     aria-label="Message to Buzz"
                                     className="flex-1 bg-gray-50 dark:bg-[#0C0E11] border border-gray-200 dark:border-white/[0.06] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#FFD700]/50 transition-all resize-none max-h-24 min-h-[44px]"
                                     rows={1}

@@ -1,8 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useMotionValue, useDragControls } from 'framer-motion';
-import { X, ArrowRight, ArrowLeft, Map } from 'lucide-react';
+import { X, ArrowRight, ArrowLeft, Map, Sparkles, MessageCircle, Link2, Check } from 'lucide-react';
 import Bee3D from '@/components/Bee3D';
+import { openTeamChat } from '@/components/HexChat';
+
+const WHATSAPP = 'https://wa.me/201011019117';
 
 export const CHARACTERS = {
   hex: {
@@ -65,6 +68,19 @@ const HiveGuide = () => {
   const [open, setOpen] = useState(false);
   const [muted, setMuted] = useState(() => store.get('uh_guide_muted') === '1');
 
+  const [auto, setAuto] = useState(false); // opened by itself, so show the page tip rather than the plain menu
+  const [unread, setUnread] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const h = (e) => setUnread(e.detail || '');
+    window.addEventListener('uh:team-unread', h);
+    return () => window.removeEventListener('uh:team-unread', h);
+  }, []);
+  const askBuzz = () => { store.set('uh_tour_offered', '1'); setOpen(false); window.dispatchEvent(new Event('uh:open-ai')); };
+  const askTeam = () => { store.set('uh_tour_offered', '1'); setOpen(false); if (!openTeamChat()) navigate('/contact'); };
+  const copyLink = async () => { try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard blocked */ } };
+
   // First visit: Hex introduces himself and offers the tour
   useEffect(() => {
     if (step !== null || muted) return undefined;
@@ -75,8 +91,8 @@ const HiveGuide = () => {
       // Wait until the visitor has answered the cookie banner
       if (!store.get('cookie-consent')) { t = setTimeout(tryOpen, 1500); return; }
       const seen = store.sget(`uh_tip_${path}`);
-      if (path === '/' && !store.get('uh_tour_offered')) { setOpen(true); return; }
-      if (TIPS[path] && !seen) { setOpen(true); store.sset(`uh_tip_${path}`, '1'); }
+      if (path === '/' && !store.get('uh_tour_offered')) { setAuto(true); setOpen(true); return; }
+      if (TIPS[path] && !seen) { setAuto(true); setOpen(true); store.sset(`uh_tip_${path}`, '1'); }
     };
     // Waits until the visitor has started reading further down
     const onScroll = () => { if (window.scrollY > window.innerHeight * 0.6) { window.removeEventListener('scroll', onScroll); t = setTimeout(tryOpen, 600); } };
@@ -152,23 +168,24 @@ const HiveGuide = () => {
     setTimeout(() => { dragged.current = false; }, 50);
   };
   const emote = (name, line, ms = 1300) => { setAction(name); if (line) say(line); clearTimeout(emote.t); emote.t = setTimeout(() => setAction(null), ms); };
-  const HELLO = ['Hi there!', 'Need a hand?', 'Click me for a tour!', 'Psst, try dragging me.', 'Bzz bzz!'];
+  const HELLO = ['Hi there!', 'Need a hand?', 'Ask me anything!', 'Psst, try dragging me.', 'Bzz bzz!'];
   const onHoverStart = () => { if (!dragged.current && !action) emote(Math.random() < 0.5 ? 'hop' : 'wave', pick(HELLO), 900); };
   const onDouble = () => { setAction('flip'); say(pick(LAND)); setTimeout(() => setAction(null), 1100); };
   const body = useMemo(() => {
     if (tourStep) return { title: tourStep.title, text: tourStep.text };
-    if (intro) return { title: "Hi, I'm Hex", text: "Welcome to Unified Hive. Build, Automate, Secure, Manage: all in one hive. Want a one-minute tour of the site?" };
-    return tip ? { title: `${ch.name} says`, text: tip.text } : { title: `${ch.name} here`, text: 'Want a quick tour of the site?' };
-  }, [tourStep, intro, tip, ch.name]);
+    if (auto && intro) return { title: "Hi, I'm Hex", text: 'Welcome to Unified Hive. Ask us anything, or let me show you around.' };
+    if (auto && tip) return { title: `${ch.name} says`, text: tip.text };
+    return { title: 'How can we help?', text: '' };
+  }, [tourStep, intro, tip, ch.name, auto]);
 
-  // On phones the step slides have their own guide, so the docked one would only cover them
-  if (step === null && /^\/(blog|solutions|approach)(\/|$)/.test(path) && typeof window !== 'undefined' && window.innerWidth < 768) return null;
-
-  const px = typeof window !== 'undefined' && window.innerWidth < 768 ? 60 : 104;
+  // Phones: small enough not to cover the text. On pages with step slides it becomes a round button.
+  const phone = typeof window !== 'undefined' && window.innerWidth < 768;
+  const round = phone && step === null && /^\/(blog|solutions|approach)(\/|$)/.test(path);
+  const px = phone ? 60 : 104;
   return (
     <motion.div
       ref={box}
-      className="pointer-events-none fixed bottom-24 right-3 z-[1200] md:bottom-28 md:right-5"
+      className="pointer-events-none fixed bottom-4 right-3 z-[1200] md:bottom-6 md:right-6"
       style={{ x: mx, y: my }}
       drag dragListener={false} dragControls={controls} dragMomentum={false} dragElastic={0} dragConstraints={limits}
       onDragStart={onDragStart} onDrag={onDrag} onDragEnd={onDragEnd}
@@ -182,18 +199,18 @@ const HiveGuide = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.22 }}
-            className={`pointer-events-auto absolute w-[min(300px,calc(100vw-120px))] ${side.left ? 'right-full mr-2' : 'left-full ml-2'} ${side.up ? 'bottom-0' : 'top-0'} rounded-2xl border border-[#FFD700]/30 bg-[#121519]/95 backdrop-blur p-4 text-white shadow-2xl dark`}
+            className={`pointer-events-auto absolute w-[min(320px,calc(100vw-100px))] ${side.left ? 'right-full mr-2' : 'left-full ml-2'} ${side.up ? 'bottom-0' : 'top-0'} rounded-2xl border border-[#FFD700]/30 bg-[#121519]/95 backdrop-blur p-4 text-white shadow-2xl dark`}
             role="dialog"
             aria-label={`${ch.name}, your guide`}
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#06B6D4]">{ch.name} · {step !== null ? `Tour ${step + 1} of ${TOUR.length}` : 'Your guide'}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#06B6D4]">{ch.name} · {step !== null ? `Tour ${step + 1} of ${TOUR.length}` : 'Unified Hive'}</p>
                 <p className="mt-1 font-heading text-base font-bold leading-snug">{body.title}</p>
               </div>
-              <button onClick={close} className="rounded-md p-1 text-white/50 hover:bg-white/10 hover:text-white" aria-label="Close guide"><X size={16} /></button>
+              <button onClick={close} className="rounded-md p-1 text-white/50 hover:bg-white/10 hover:text-white" aria-label="Close menu"><X size={16} /></button>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-white/80">{body.text}</p>
+            {body.text && <p className="mt-2 text-sm leading-relaxed text-white/80">{body.text}</p>}
 
             {step !== null ? (
               <div className="mt-3 flex items-center justify-between gap-2">
@@ -202,11 +219,26 @@ const HiveGuide = () => {
                 <button onClick={() => go(step + 1)} className="inline-flex items-center gap-1 rounded-lg bg-[#FFD700] px-3 py-1.5 text-xs font-bold text-[#0C0E11] hover:bg-[#F0C800]">{step === TOUR.length - 1 ? 'Finish' : 'Next'}<ArrowRight size={14} /></button>
               </div>
             ) : (
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <button onClick={startTour} className="inline-flex items-center gap-1.5 rounded-lg bg-[#FFD700] px-3 py-1.5 text-xs font-bold text-[#0C0E11] hover:bg-[#F0C800]"><Map size={14} />Take the tour</button>
-                <button onClick={close} className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white/70 hover:bg-white/10">Not now</button>
-                <button onClick={mute} className="ml-auto text-[11px] text-white/40 underline-offset-2 hover:text-white/70 hover:underline">Don't show tips</button>
-              </div>
+              <>
+                <div className="mt-3 space-y-2">
+                  {[
+                    { icon: <img src="/characters/buzz-sm.webp" alt="" className="h-9 w-9 rounded-full bg-white/10 object-cover" width="36" height="36" />, name: 'Ask Buzz, our AI', sub: 'Instant answers, any time', run: askBuzz, tag: Sparkles },
+                    { icon: <img src="/characters/hex-sm.webp" alt="" className="h-9 w-9 rounded-full bg-white/10 object-cover" width="36" height="36" />, name: 'Chat with our team', sub: unread ? 'You have a new reply' : 'Talk to a person', run: askTeam, tag: MessageCircle, count: unread },
+                    { icon: <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFD700]/15 text-[#FFD700]"><Map size={18} aria-hidden="true" /></span>, name: 'Show me around', sub: 'A one-minute tour', run: startTour, tag: ArrowRight },
+                  ].map((o) => (
+                    <button key={o.name} type="button" onClick={o.run} className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-2.5 text-left transition-colors hover:border-[#FFD700]/60 hover:bg-[#FFD700]/10 focus-visible:border-[#FFD700]">
+                      {o.icon}
+                      <span className="min-w-0 flex-1"><span className="block text-sm font-bold leading-tight">{o.name}</span><span className="mt-0.5 block text-xs text-white/65">{o.sub}</span></span>
+                      {o.count ? <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold">{o.count}</span> : <o.tag size={16} className="shrink-0 text-white/50" aria-hidden="true" />}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-3 flex items-center gap-4 text-xs text-white/65">
+                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="py-1 hover:text-white hover:underline">WhatsApp</a>
+                  <button type="button" onClick={copyLink} className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline">{copied ? <Check size={12} aria-hidden="true" /> : <Link2 size={12} aria-hidden="true" />}{copied ? 'Link copied' : 'Share page'}</button>
+                  {auto && <button type="button" onClick={mute} className="ml-auto py-1 hover:text-white hover:underline">Hide tips</button>}
+                </div>
+              </>
             )}
           </motion.div>
         )}
@@ -234,7 +266,7 @@ const HiveGuide = () => {
         <AnimatePresence mode="wait">
           <motion.button
             key={who}
-            onClick={() => { if (dragged.current) return; setMuted(false); store.set('uh_guide_muted', '0'); settle(); setOpen((o) => !o); emote(['happy', 'nod', 'spin'][Math.floor(Math.random() * 3)], null, 1200); }}
+            onClick={() => { if (dragged.current) return; settle(); setAuto(false); setOpen((o) => !o); emote(['happy', 'nod', 'spin'][Math.floor(Math.random() * 3)], null, 1200); }}
             onHoverStart={onHoverStart}
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -242,8 +274,9 @@ const HiveGuide = () => {
             transition={{ type: 'spring', stiffness: 70, damping: 14 }}
             className="relative cursor-grab bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] rounded-2xl"
             style={{ transformStyle: 'preserve-3d' }}
-            aria-label={open ? `Hide ${ch.name}` : `Talk to ${ch.name}, your guide (you can drag me)`}
-            title="Click to talk, drag to play, double-click for a trick"
+            aria-label={open ? 'Close help menu' : `Get help: ask our AI, chat with our team or take a tour${unread ? `. ${unread} unread` : ''}`}
+            aria-expanded={open}
+            title="Click for help, drag to move me"
           >
             {/* leans toward the drag direction */}
             <motion.div
@@ -258,6 +291,7 @@ const HiveGuide = () => {
                 whileHover={{ scale: 1.1, rotateY: -18 }}
                 style={{ transformStyle: 'preserve-3d' }}
               >
+                {round ? <img src={ch.sm} alt="" draggable="false" width="56" height="56" className="h-14 w-14 rounded-full border-2 border-[#FFD700]/70 bg-[#121519] object-cover shadow-xl select-none" /> : (
                 <Bee3D
                   who={who}
                   turn={dir}
@@ -266,12 +300,15 @@ const HiveGuide = () => {
                   fallback={<img src={ch.img} alt="" draggable="false" className="absolute inset-0 h-full w-full object-contain select-none" />}
                   className="drop-shadow-[0_14px_14px_rgba(0,0,0,0.3)]"
                 />
+                )}
 
               </motion.div>
             </motion.div>
-            {!open && <span className="absolute top-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#06B6D4] animate-pulse" />}
+            {unread && !open && <span className="absolute -right-1 top-0 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-white bg-red-600 px-1 text-xs font-bold text-white">{unread}</span>}
           </motion.button>
         </AnimatePresence>
+        {/* a plain label, so it's clear the character is the way to reach us */}
+        {!open && !round && <span aria-hidden="true" className="pointer-events-none absolute -bottom-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#FFD700] px-3 py-0.5 text-xs font-bold text-[#0C0E11] shadow-md">{phone ? 'Help' : 'Need help?'}</span>}
         {/* ground shadow shrinks as the character goes "further" away */}
         <motion.span
           animate={{ scaleX: [1, 0.8, 1, 0.85, 1], opacity: [0.35, 0.2, 0.35, 0.22, 0.35] }}

@@ -67,15 +67,15 @@ export async function sendMail({ to, subject, intro, fields, replyTo }) {
   if (r.status !== 202) throw new Error(`sendMail ${r.status}`);
 }
 
-// Database copy. This publishable key can only add rows to contact_submissions; row level security blocks reading.
+// Database copy. This publishable key can only add rows to website_submissions; it cannot read, change or delete them.
 const DB_URL = process.env.SUPABASE_URL || 'https://njwkyizelosrvggskawl.supabase.co';
 const DB_KEY = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5qd2t5aXplbG9zcnZnZ3NrYXdsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4NDI2NTAsImV4cCI6MjA3OTQxODY1MH0.5bJOqXCx1wbbuYr6kJBSgXt9GoLPpL-YqA6kMkZFJp8';
-export async function saveEnquiry({ name, email, company, message }) {
-  const r = await fetch(`${DB_URL}/rest/v1/contact_submissions`, {
+export async function saveEnquiry(row) {
+  const r = await fetch(`${DB_URL}/rest/v1/website_submissions`, {
     method: 'POST',
     headers: { apikey: DB_KEY, Authorization: `Bearer ${DB_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
     signal: AbortSignal.timeout(8_000),
-    body: JSON.stringify([{ name, email, company: company || null, message }]),
+    body: JSON.stringify(row),
   });
   if (!r.ok) throw new Error(`database ${r.status}`);
 }

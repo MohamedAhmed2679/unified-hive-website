@@ -1,4 +1,4 @@
--- NOT APPLIED YET. Needs Mohamed's approval (Supabase project "UnifiedHive", njwkyizelosrvggskawl).
+-- Applied 2026-12-23 with Mohamed's approval (Supabase project "UnifiedHive", njwkyizelosrvggskawl).
 -- Part A closes a permission hole. Part B gives website enquiries their own table.
 
 -- Part A: nobody can give themselves a higher role. Admins and server-side code still can.

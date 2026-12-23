@@ -110,12 +110,12 @@ const HomePage = () => {
   ];
 
   const pricingPlans = [
-    { name: "Free Consulting", idealFor: "Initial discovery and audit.", price: "Free", benefits: ["30-min Infrastructure Audit", "High-level Recommendations", "Security Posture Check", "Cost Savings Estimate"], ctaText: "Book Demo", ctaLink: "/book-demo" },
-    { name: "Free Migration", idealFor: "Migrate to Microsoft 365 at no cost.", price: "Free", benefits: ["Email & Calendar Migration", "OneDrive/SharePoint File Transfer", "DNS Cutover & Domain Setup", "Post-Migration Validation", "Team Onboarding Session"], ctaText: "Start Migration", ctaLink: "/contact?plan=Free+Migration" },
-    { name: "Individuals", idealFor: "Consultants and freelancers.", price: "$700/mo", benefits: ["Access to Resource Library", "Community Access", "1 Hour Expert Consultation/mo", "Basic Tool Access"], ctaText: "Join Now", ctaLink: "/book-demo" },
-    { name: "Startups", idealFor: "Ideal for early-stage companies.", price: "$1,000/mo", benefits: ["Cloud Architecture Review", "Basic CI/CD Setup", "Security Essentials", "Email Support", "Monthly Strategy Call"], ctaText: "Start Building", ctaLink: "/contact?plan=Startups" },
-    { name: "SMB", idealFor: "Growing businesses needing robust IT.", price: "$2,500/mo", benefits: ["Advanced Security Monitoring", "Full DevOps Pipeline", "SOC 2 Readiness Review", "Slack & Email Support", "Bi-weekly Strategy Calls", "Cost Optimization"], ctaText: "Scale Up", ctaLink: "/contact?plan=SMB", isPopular: true },
-    { name: "Enterprise", idealFor: "Large organizations with complex needs.", price: "Contact for quote", benefits: ["Zero Trust Implementation", "24/7 Dedicated Support", "Custom SLA & Uptime Guarantees", "On-prem to Cloud Migration", "Dedicated Solutions Architect", "Quarterly Business Reviews"], ctaText: "Contact Sales", ctaLink: "/contact?plan=Enterprise" },
+    { name: "Free Consulting", idealFor: "Find out where you stand.", price: "Free", benefits: ["30-minute call about your setup", "Microsoft 365 security check", "Licence and cost review", "Recommended next steps"], ctaText: "Book your call", ctaLink: "/book-demo" },
+    { name: "Free Migration", idealFor: "Move to Microsoft 365 at no cost.", price: "Free", benefits: ["Email and calendars moved", "OneDrive and SharePoint files moved", "Domain and DNS cutover", "Checks after the move", "Onboarding session for your team"], ctaText: "Start your migration", ctaLink: "/contact?plan=Free+Migration" },
+    { name: "Individuals", idealFor: "Consultants and freelancers.", price: "$700/mo", benefits: ["Full-time support during working hours", "Help with Outlook, Teams and OneDrive", "Sign-in, MFA and account security", "Laptop and phone setup"], ctaText: "Get started", ctaLink: "/contact?plan=Individuals" },
+    { name: "Startups", idealFor: "Young teams without in-house IT.", price: "$1,000/mo", benefits: ["Help desk for your team during working hours", "Microsoft 365 administration", "Security essentials: MFA and Conditional Access", "Setup for joiners, removal for leavers", "Monthly strategy call"], ctaText: "Get started", ctaLink: "/contact?plan=Startups" },
+    { name: "SMB", idealFor: "Growing businesses that need managed IT.", price: "$2,500/mo", benefits: ["Everything in Startups", "Devices managed with Intune", "Security monitoring with Microsoft Defender", "Power Automate workflows", "SOC 2 readiness review", "Strategy call every two weeks"], ctaText: "Get started", ctaLink: "/contact?plan=SMB", isPopular: true },
+    { name: "Enterprise", idealFor: "Large organizations with complex needs.", price: "Contact for quote", benefits: ["Everything in SMB", "24/7 dedicated support and custom SLA", "Zero Trust implementation", "Copilot readiness and data protection", "On-premises to cloud migration", "Dedicated architect and quarterly reviews"], ctaText: "Contact sales", ctaLink: "/contact?plan=Enterprise" },
   ];
 
   const faqs = [
@@ -164,7 +164,7 @@ const HomePage = () => {
               "https://www.facebook.com/profile.php?id=61585777135146",
               "https://www.instagram.com/unifiedhive",
               "https://www.tiktok.com/@unifiedhive",
-              "https://github.com/Unified Hive",
+              "https://github.com/Unifiedhive",
               "https://www.reddit.com/u/unifiedhive"
             ]
           })}
@@ -322,8 +322,8 @@ const HomePage = () => {
         <div className="absolute inset-0 bg-white/60 backdrop-blur-sm dark:opacity-0 opacity-100 pointer-events-none z-0" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div className="text-center mb-16" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <h2 className="text-display-sm font-heading text-foreground mb-4">Transparent Pricing</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">Choose the plan that fits your stage of growth.</p>
+            <h2 className="text-display-sm font-heading text-foreground mb-4">Plans and pricing</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">Support, security and automation for Microsoft 365, sized to your team. Working hours are Monday to Friday, 9am to 6pm US Eastern.</p>
 
             <div className="inline-flex rounded-full border border-border bg-background p-1" role="group" aria-label="Billing period">
               {[['monthly', 'Monthly'], ['annual', 'Annual, save 20%']].map(([id, label]) => (

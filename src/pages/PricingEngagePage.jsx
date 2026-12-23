@@ -45,12 +45,14 @@ const PricingEngagePage = () => {
  };
 
  const comparisonData = [
- { feature:"Security Assessment", startup:"Basic", smb:"Advanced", enterprise:"Zero Trust Audit"},
- { feature:"Automation Scripts", startup:"5/mo", smb:"20/mo", enterprise:"Unlimited"},
- { feature:"Observability", startup:"Standard Metrics", smb:"Full Stack", enterprise:"AI-Driven"},
- { feature:"Compliance", startup:"-", smb:"SOC 2 readiness", enterprise:"SOC 2, ISO 27001 and HIPAA readiness"},
- { feature:"Support SLA", startup:"48h Response", smb:"24h Response", enterprise:"1h Critical"},
- { feature:"Time-to-Value", startup:"< 2 Weeks", smb:"< 1 Month", enterprise:"Custom"},
+ { feature:"Support hours", individual:"Working hours", startup:"Working hours", smb:"Working hours", enterprise:"24/7 dedicated"},
+ { feature:"Response guarantee", individual:"24 hours", startup:"24 hours", smb:"24 hours", enterprise:"1 hour for critical issues"},
+ { feature:"Microsoft 365", individual:"Help with your account", startup:"Administration", smb:"Administration and governance", enterprise:"Governance and Copilot readiness"},
+ { feature:"Security", individual:"MFA and account security", startup:"MFA and Conditional Access", smb:"Defender monitoring", enterprise:"Zero Trust implementation"},
+ { feature:"Devices", individual:"Your laptop and phone", startup:"Setup for new starters", smb:"Managed with Intune", enterprise:"Managed with Intune"},
+ { feature:"Automations", individual:"-", startup:"5 a month", smb:"20 a month", enterprise:"Unlimited"},
+ { feature:"Compliance", individual:"-", startup:"-", smb:"SOC 2 readiness", enterprise:"SOC 2, ISO 27001 and HIPAA readiness"},
+ { feature:"Strategy calls", individual:"-", startup:"Monthly", smb:"Every two weeks", enterprise:"Quarterly business reviews"},
  ];
 
  return (
@@ -63,20 +65,21 @@ const PricingEngagePage = () => {
  <div className="pt-20">
  <section className="bg-[#001F3F] text-white py-12 md:py-20 text-center">
  <div className="max-w-4xl mx-auto px-4">
- <h1 className="text-3xl md:text-5xl font-bold font-heading mb-6">Pricing & Engagement Models</h1>
- <p className="text-lg md:text-xl text-gray-300">Transparent, value-driven pricing designed for scale.</p>
+ <h1 className="text-3xl md:text-5xl font-bold font-heading mb-6">Plans and pricing</h1>
+ <p className="text-lg md:text-xl text-gray-300">Support, security and automation for Microsoft 365. Working hours are Monday to Friday, 9am to 6pm US Eastern.</p>
  </div>
  </section>
 
  <section className="py-12 md:py-20 bg-white dark:bg-[#121519]">
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
- <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 md:mb-12 text-center font-heading">Feature Comparison</h2>
+ <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 md:mb-12 text-center font-heading">Compare plans</h2>
  {/* Responsive table wrapper */}
  <div className="overflow-x-auto border rounded-lg shadow-sm">
- <table className="w-full border-collapse min-w-[600px]">
+ <table className="w-full border-collapse min-w-[820px]">
  <thead>
  <tr className="bg-gray-50 dark:bg-[#0C0E11]">
  <th className="p-4 text-left font-bold text-foreground font-heading border-b-2 border-gray-200 dark:border-white/[0.06]">Feature</th>
+ <th className="p-4 text-center font-bold text-foreground font-heading border-b-2 border-gray-200 dark:border-white/[0.06]">Individuals</th>
  <th className="p-4 text-center font-bold text-foreground font-heading border-b-2 border-gray-200 dark:border-white/[0.06]">Startups</th>
  <th className="p-4 text-center font-bold text-foreground font-heading border-b-2 border-gray-200 dark:border-white/[0.06]">SMB</th>
  <th className="p-4 text-center font-bold text-foreground font-heading border-b-2 border-gray-200 dark:border-white/[0.06] bg-[#FFD700]/10">Enterprise</th>
@@ -86,6 +89,7 @@ const PricingEngagePage = () => {
  {comparisonData.map((row, i) => (
  <tr key={i} className="hover:bg-gray-50 transition-colors">
  <td className="p-4 border-b border-gray-100 font-medium text-muted-foreground">{row.feature}</td>
+ <td className="p-4 border-b border-gray-100 text-center text-muted-foreground">{row.individual}</td>
  <td className="p-4 border-b border-gray-100 text-center text-muted-foreground">{row.startup}</td>
  <td className="p-4 border-b border-gray-100 text-center text-muted-foreground">{row.smb}</td>
  <td className="p-4 border-b border-gray-100 text-center text-foreground font-bold bg-[#FFD700]/5">{row.enterprise}</td>

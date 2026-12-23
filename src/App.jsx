@@ -6,7 +6,6 @@ import Footer from '@/components/Footer';
 import CookieNotice from '@/components/CookieNotice';
 import HexChat from '@/components/HexChat';
 import AIChatWidget from '@/components/AIChatWidget';
-import MagicShareMenu from '@/components/MagicShareMenu';
 import HiveGuide from '@/components/HiveGuide';
 import { Toaster } from '@/components/ui/toaster';
 import ScrollToTop from '@/components/ScrollToTop';
@@ -46,7 +45,6 @@ function App() {
               </div>
               <HexChat />
               <AIChatWidget />
-              <MagicShareMenu />
               <HiveGuide />
               <Toaster />
             </div>

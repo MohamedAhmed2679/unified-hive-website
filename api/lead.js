@@ -24,13 +24,12 @@ export default async function handler(req, res) {
 
   const ref = makeRef();
   const label = KINDS[l.kind];
-  const extras = [l.phone && `Phone: ${l.phone}`, l.region && `Region: ${l.region}`, l.plan && `Plan: ${l.plan}`].filter(Boolean).join(' | ');
   const ok = await deliver(
     {
       to: TO, replyTo: l.email, subject: `${label}: ${l.name}${l.company ? `, ${l.company}` : ''} (${ref})`, intro: `New enquiry from www.unifiedhive.com (${label})`,
       fields: { Reference: ref, Name: l.name, Email: l.email, Phone: l.phone, Company: l.company, ...(l.region ? { Region: l.region } : {}), ...(l.plan ? { Plan: l.plan } : {}), Message: l.message, Page: l.page },
     },
-    { name: l.name, email: l.email, company: l.company, message: `[${label}] ${ref}${extras ? ` | ${extras}` : ''}\n${l.message}` },
+    { kind: l.kind, ref, name: l.name, email: l.email, phone: l.phone || null, company: l.company || null, message: l.message, details: { ...(l.region && { region: l.region }), ...(l.plan && { plan: l.plan }) }, page: l.page || null },
   );
   if (!ok) return res.status(502).json({ error: 'We could not send your message just now. Please email info@unifiedhive.com and we will reply from there.' });
   return res.status(200).json({ ok: true, ref });

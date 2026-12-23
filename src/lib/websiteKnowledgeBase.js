@@ -20,7 +20,7 @@ export const websiteContent = {
       facebook: "https://www.facebook.com/profile.php?id=61585777135146",
       instagram: "https://www.instagram.com/unifiedhive?igsh=MTJpYzBnYzdib2J3Yg%3D%3D&utm_source=qr",
       linkedin: "https://www.linkedin.com/company/unifiedhive",
-      github: "https://github.com/Unified Hive",
+      github: "https://github.com/Unifiedhive",
       twitter: "https://x.com/UnifiedHive",
       youtube: "https://www.youtube.com/channel/UCuOzD6hbJpcaRqgswo37CzA",
       tiktok: "https://www.tiktok.com/@unifiedhive?_r=1&_t=ZS-92WVvdL70nw",

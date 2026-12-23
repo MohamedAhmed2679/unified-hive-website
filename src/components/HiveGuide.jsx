@@ -254,7 +254,7 @@ const HiveGuide = () => {
                 <div className="space-y-2">
                   <Option lead disc="bg-[#0C0E11]" icon={<img src="/characters/buzz-sm.webp" alt="" width="44" height="44" className="h-full w-full object-cover" />} name="Ask Buzz, our AI" sub="Instant answers, 24/7" onClick={askBuzz} />
                   <Option disc="bg-[#0B4A85]" icon={<img src="/characters/hex-sm.webp" alt="" width="44" height="44" className="h-full w-full object-cover" />} name="Chat with our team" sub={teamLine} count={unread} onClick={askTeam} />
-                  <Option disc="bg-[#25D366] text-white" icon={<WhatsAppIcon />} name="WhatsApp" sub="+20 10 1101 9117" href={WHATSAPP} onClick={() => setOpen(false)} />
+                  <Option disc="bg-[#25D366] text-white" icon={<WhatsAppIcon />} name="WhatsApp" sub="Answers within 24 hours" href={WHATSAPP} onClick={() => setOpen(false)} />
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-[13px] font-semibold">
                   <button type="button" onClick={startTour} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-black/5 px-2 py-2.5 hover:bg-black/10 dark:bg-white/[0.07] dark:hover:bg-white/[0.13]"><Map size={15} aria-hidden="true" />Take the tour</button>

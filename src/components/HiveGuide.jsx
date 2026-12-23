@@ -1,11 +1,25 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useMotionValue, useDragControls } from 'framer-motion';
-import { X, ArrowRight, ArrowLeft, Map, Sparkles, MessageCircle, Link2, Check } from 'lucide-react';
+import { X, ArrowRight, ArrowLeft, Map, Link2, Check } from 'lucide-react';
 import Bee3D from '@/components/Bee3D';
-import { openTeamChat } from '@/components/HexChat';
+import { openTeamChat, teamStatus } from '@/components/HexChat';
 
 const WHATSAPP = 'https://wa.me/201011019117';
+const WhatsAppIcon = () => <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>;
+
+// One way to reach us: a button, or a link when `href` is set
+const Option = ({ disc, icon, name, sub, count, lead, href, onClick }) => {
+  const Tag = href ? 'a' : 'button';
+  return (
+    <Tag {...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : { type: 'button' })} onClick={onClick}
+      className={`group flex w-full items-center gap-3 rounded-xl border p-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] ${lead ? 'border-[#FFD700] bg-[#FFD700]/15 hover:bg-[#FFD700]/30' : 'border-black/10 hover:border-[#FFD700] hover:bg-[#FFD700]/10 dark:border-white/10'}`}>
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full ${disc}`}>{icon}</span>
+      <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold leading-tight">{name}</span><span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{sub}</span></span>
+      {count ? <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">{count}</span> : <ArrowRight size={16} className="shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />}
+    </Tag>
+  );
+};
 
 export const CHARACTERS = {
   hex: {
@@ -77,6 +91,20 @@ const HiveGuide = () => {
     window.addEventListener('uh:team-unread', h);
     return () => window.removeEventListener('uh:team-unread', h);
   }, []);
+  // Is someone from the team online right now? Asked each time the menu opens.
+  const [team, setTeam] = useState(null); // 'online' | 'away' | 'closed' | null (not known)
+  useEffect(() => {
+    if (!open || step !== null) return undefined;
+    let live = true;
+    teamStatus().then((v) => live && setTeam(v));
+    return () => { live = false; };
+  }, [open, step]);
+  const teamLine = unread ? 'You have a new reply' : {
+    online: <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-green-500" />Online now</span>,
+    away: 'Leave us a message',
+    closed: 'Closed now, email us',
+  }[team] || 'Talk to a person';
+
   const askBuzz = () => { store.set('uh_tour_offered', '1'); setOpen(false); window.dispatchEvent(new Event('uh:open-ai')); };
   const askTeam = () => { store.set('uh_tour_offered', '1'); setOpen(false); if (!openTeamChat()) navigate('/contact'); };
   const copyLink = async () => { try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard blocked */ } };
@@ -174,9 +202,9 @@ const HiveGuide = () => {
   const onDouble = () => { setAction('flip'); say(pick(LAND)); setTimeout(() => setAction(null), 1100); };
   const body = useMemo(() => {
     if (tourStep) return { title: tourStep.title, text: tourStep.text };
-    if (auto && intro) return { title: "Hi, I'm Hex", text: 'Welcome to Unified Hive. Ask us anything, or let me show you around.' };
-    if (auto && tip) return { title: `${ch.name} says`, text: tip.text };
-    return { title: 'How can we help?', text: '' };
+    if (auto && intro) return { title: "Hi, I'm Hex", sub: 'Welcome to Unified Hive', text: 'Ask us anything, or let me show you around.' };
+    if (auto && tip) return { title: `${ch.name} says`, sub: 'Unified Hive', text: tip.text };
+    return { title: `Hi, I'm ${ch.name}`, sub: 'How can we help today?', text: '' };
   }, [tourStep, intro, tip, ch.name, auto]);
 
   // Phones: small enough not to cover the text. On pages with step slides it becomes a round button.
@@ -200,47 +228,42 @@ const HiveGuide = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.22 }}
-            className={`pointer-events-auto absolute w-[min(320px,calc(100vw-100px))] ${side.left ? 'right-full mr-2' : 'left-full ml-2'} ${side.up ? 'bottom-0' : 'top-0'} rounded-2xl border border-[#FFD700]/30 bg-[#121519]/95 backdrop-blur p-4 text-white shadow-2xl dark`}
+            className={`pointer-events-auto absolute w-[min(340px,calc(100vw-96px))] ${side.left ? 'right-full mr-2' : 'left-full ml-2'} ${side.up ? 'bottom-0' : 'top-0'} overflow-hidden rounded-2xl border border-black/10 bg-white text-foreground shadow-2xl dark:border-white/15 dark:bg-[#15191E]`}
             role="dialog"
             aria-label={`${ch.name}, your guide`}
           >
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#06B6D4]">{ch.name} · {step !== null ? `Tour ${step + 1} of ${TOUR.length}` : 'Unified Hive'}</p>
-                <p className="mt-1 font-heading text-base font-bold leading-snug">{body.title}</p>
+            <div className="flex items-center gap-3 bg-gradient-to-r from-[#001F3F] to-[#003366] p-3.5 text-white">
+              <img src={ch.sm} alt="" width="44" height="44" className="h-11 w-11 shrink-0 rounded-full border-2 border-[#FFD700] bg-[#0B4A85] object-cover" />
+              <div className="min-w-0 flex-1">
+                <p className="font-heading text-base font-bold leading-snug">{body.title}</p>
+                <p className="mt-0.5 text-[13px] text-white/75">{step !== null ? `${ch.name}, stop ${step + 1} of ${TOUR.length}` : body.sub}</p>
               </div>
-              <button onClick={close} className="rounded-md p-1 text-white/50 hover:bg-white/10 hover:text-white" aria-label="Close menu"><X size={16} /></button>
+              <button type="button" onClick={close} className="-mr-1 shrink-0 self-start rounded-md p-1.5 text-white/70 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700]" aria-label="Close menu"><X size={18} /></button>
             </div>
-            {body.text && <p className="mt-2 text-sm leading-relaxed text-white/80">{body.text}</p>}
+            <div className="p-3.5">
+            {body.text && <p className="mb-3 text-sm leading-relaxed text-muted-foreground">{body.text}</p>}
 
             {step !== null ? (
-              <div className="mt-3 flex items-center justify-between gap-2">
-                <button onClick={() => go(step - 1)} disabled={step === 0} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white/70 hover:bg-white/10 disabled:opacity-30"><ArrowLeft size={14} />Back</button>
-                <div className="flex gap-1">{TOUR.map((_, i) => <span key={i} className={`h-1.5 w-1.5 rounded-full ${i === step ? 'bg-[#FFD700]' : 'bg-white/20'}`} />)}</div>
+              <div className="flex items-center justify-between gap-2">
+                <button onClick={() => go(step - 1)} disabled={step === 0} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30"><ArrowLeft size={14} />Back</button>
+                <div className="flex gap-1">{TOUR.map((_, i) => <span key={i} className={`h-1.5 w-1.5 rounded-full ${i === step ? 'bg-[#FFD700]' : 'bg-black/15 dark:bg-white/20'}`} />)}</div>
                 <button onClick={() => go(step + 1)} className="inline-flex items-center gap-1 rounded-lg bg-[#FFD700] px-3 py-1.5 text-xs font-bold text-[#0C0E11] hover:bg-[#F0C800]">{step === TOUR.length - 1 ? 'Finish' : 'Next'}<ArrowRight size={14} /></button>
               </div>
             ) : (
               <>
-                <div className="mt-3 space-y-2">
-                  {[
-                    { icon: <img src="/characters/buzz-sm.webp" alt="" className="h-9 w-9 rounded-full bg-white/10 object-cover" width="36" height="36" />, name: 'Ask Buzz, our AI', sub: 'Instant answers, any time', run: askBuzz, tag: Sparkles },
-                    { icon: <img src="/characters/hex-sm.webp" alt="" className="h-9 w-9 rounded-full bg-white/10 object-cover" width="36" height="36" />, name: 'Chat with our team', sub: unread ? 'You have a new reply' : 'Talk to a person', run: askTeam, tag: MessageCircle, count: unread },
-                    { icon: <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFD700]/15 text-[#FFD700]"><Map size={18} aria-hidden="true" /></span>, name: 'Show me around', sub: 'A one-minute tour', run: startTour, tag: ArrowRight },
-                  ].map((o) => (
-                    <button key={o.name} type="button" onClick={o.run} className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-2.5 text-left transition-colors hover:border-[#FFD700]/60 hover:bg-[#FFD700]/10 focus-visible:border-[#FFD700]">
-                      {o.icon}
-                      <span className="min-w-0 flex-1"><span className="block text-sm font-bold leading-tight">{o.name}</span><span className="mt-0.5 block text-xs text-white/65">{o.sub}</span></span>
-                      {o.count ? <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold">{o.count}</span> : <o.tag size={16} className="shrink-0 text-white/50" aria-hidden="true" />}
-                    </button>
-                  ))}
+                <div className="space-y-2">
+                  <Option lead disc="bg-[#0C0E11]" icon={<img src="/characters/buzz-sm.webp" alt="" width="44" height="44" className="h-full w-full object-cover" />} name="Ask Buzz, our AI" sub="Instant answers, 24/7" onClick={askBuzz} />
+                  <Option disc="bg-[#0B4A85]" icon={<img src="/characters/hex-sm.webp" alt="" width="44" height="44" className="h-full w-full object-cover" />} name="Chat with our team" sub={teamLine} count={unread} onClick={askTeam} />
+                  <Option disc="bg-[#25D366] text-white" icon={<WhatsAppIcon />} name="WhatsApp" sub="+20 10 1101 9117" href={WHATSAPP} onClick={() => setOpen(false)} />
                 </div>
-                <div className="mt-3 flex items-center gap-4 text-xs text-white/65">
-                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="py-1 hover:text-white hover:underline">WhatsApp</a>
-                  <button type="button" onClick={copyLink} className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline">{copied ? <Check size={12} aria-hidden="true" /> : <Link2 size={12} aria-hidden="true" />}{copied ? 'Link copied' : 'Share page'}</button>
-                  {auto && <button type="button" onClick={mute} className="ml-auto py-1 hover:text-white hover:underline">Hide tips</button>}
+                <div className="mt-3 grid grid-cols-2 gap-2 text-[13px] font-semibold">
+                  <button type="button" onClick={startTour} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-black/5 px-2 py-2.5 hover:bg-black/10 dark:bg-white/[0.07] dark:hover:bg-white/[0.13]"><Map size={15} aria-hidden="true" />Take the tour</button>
+                  <button type="button" onClick={copyLink} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-black/5 px-2 py-2.5 hover:bg-black/10 dark:bg-white/[0.07] dark:hover:bg-white/[0.13]">{copied ? <Check size={15} aria-hidden="true" /> : <Link2 size={15} aria-hidden="true" />}{copied ? 'Link copied' : 'Share page'}</button>
                 </div>
+                {auto && <button type="button" onClick={mute} className="mx-auto mt-2 block px-2 py-1 text-xs text-muted-foreground hover:underline">Don't open by itself again</button>}
               </>
             )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

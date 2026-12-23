@@ -15,6 +15,16 @@ export function openTeamChat() {
   return true;
 }
 
+// 'online', 'away' or 'closed', or null when the chat service can't be reached.
+export async function teamStatus() {
+  try {
+    const r = await fetch(`${HEX_CHAT_URL}/api/hex/status`, { credentials: 'omit', signal: AbortSignal.timeout(6000) });
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d.enabled === false ? 'closed' : d.online ? 'online' : 'away';
+  } catch { return null; }
+}
+
 const HexChat = () => {
   useEffect(() => {
     // Not during pre-rendering (Puppeteer): the widget belongs to the live page only.

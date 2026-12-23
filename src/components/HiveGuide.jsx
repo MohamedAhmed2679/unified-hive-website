@@ -38,17 +38,17 @@ export const TOUR = [
 
 /* A short tip for pages visited outside the tour */
 const TIPS = {
-  '/': { who: 'hex', text: 'Want a quick tour of the site? It takes about a minute.' },
-  '/solutions': { who: 'hex', text: 'Not sure which service fits? Book a free consultation and we will tell you honestly.' },
-  '/global-help-desk': { who: 'hex', text: 'Zero Trust, zero drama. Your people get help in their own time zone.' },
-  '/approach': { who: 'buzz', text: 'Every automation we build is secure by design and monitored after go-live.' },
-  '/products': { who: 'buzz', text: 'Click any product to open it live.' },
-  '/outcomes': { who: 'hex', text: 'Every client listed here is real. Ask us for a reference.' },
-  '/support': { who: 'hex', text: 'Pick a priority on the ticket so we can respond in the right time frame.' },
-  '/about': { who: 'buzz', text: "Hex and I are the hive's team mascots. The real team is just as friendly." },
-  '/book-demo': { who: 'buzz', text: 'Pick a time that suits you; the consultation is free.' },
-  '/contact': { who: 'hex', text: 'Prefer email? info@unifiedhive.com reaches the whole team.' },
-  '/trust-center': { who: 'hex', text: 'Security is my favourite subject. Everything here is how we protect your data.' },
+  '/': { text: 'Want a quick tour of the site? It takes about a minute.' },
+  '/solutions': { text: 'Not sure which service fits? Book a free consultation and we will tell you honestly.' },
+  '/global-help-desk': { text: 'Zero Trust, zero drama. Your people get help in their own time zone.' },
+  '/approach': { text: 'Every automation we build is secure by design and monitored after go-live.' },
+  '/products': { text: 'Click any product to open it live.' },
+  '/outcomes': { text: 'Every client listed here is real. Ask us for a reference.' },
+  '/support': { text: 'Pick a priority on the ticket so we can respond in the right time frame.' },
+  '/about': { text: "Buzz and I are the hive's mascots. The real team is just as friendly." },
+  '/book-demo': { text: 'Pick a time that suits you; the consultation is free.' },
+  '/contact': { text: 'Prefer email? info@unifiedhive.com reaches the whole team.' },
+  '/trust-center': { text: 'Security is my favourite subject. Everything here is how we protect your data.' },
 };
 
 const store = {
@@ -103,7 +103,7 @@ const HiveGuide = () => {
   const tourStep = step !== null ? TOUR[step] : null;
   const intro = path === '/' && step === null && !store.get('uh_tour_offered');
   const tip = TIPS[path];
-  const who = tourStep ? tourStep.who : (tip ? tip.who : 'hex');
+  const who = tourStep ? tourStep.who : 'hex'; // Buzz only takes over for his own steps of the tour
   const ch = CHARACTERS[who];
 
   const go = (i) => {
@@ -124,7 +124,8 @@ const HiveGuide = () => {
     return () => window.removeEventListener('uh:start-tour', h);
   });
 
-  /* ── Position: the guide stays where it is. It only moves when a visitor drags it. ── */
+  /* ── Position: Hex starts at the bottom right and only moves when a visitor drags him.
+     A dragged spot lasts for the visit; the next visit starts at the bottom right again. ── */
   const [dir, setDir] = useState(0); // leans toward the drag direction
   const mx = useMotionValue(0), my = useMotionValue(0);
   const controls = useDragControls();
@@ -147,7 +148,7 @@ const HiveGuide = () => {
     setSide({ left: x > w / 2, up: y > h / 2 });
   };
   useEffect(() => {
-    try { const [x, y] = JSON.parse(store.get('uh_guide_pos') || '[0,0]'); mx.set(Number(x) || 0); my.set(Number(y) || 0); } catch { /* ignore */ }
+    try { const [x, y] = JSON.parse(store.sget('uh_guide_pos') || '[0,0]'); mx.set(Number(x) || 0); my.set(Number(y) || 0); } catch { /* ignore */ }
     const t = setTimeout(settle, 60);
     window.addEventListener('resize', settle);
     return () => { clearTimeout(t); window.removeEventListener('resize', settle); };
@@ -163,7 +164,7 @@ const HiveGuide = () => {
     document.body.style.userSelect = '';
     setDir(0); setAction('spin'); say(pick(LAND));
     settle();
-    store.set('uh_guide_pos', JSON.stringify([Math.round(mx.get()), Math.round(my.get())]));
+    store.sset('uh_guide_pos', JSON.stringify([Math.round(mx.get()), Math.round(my.get())]));
     setTimeout(() => setAction(null), 900);
     setTimeout(() => { dragged.current = false; }, 50);
   };

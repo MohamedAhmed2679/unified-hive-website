@@ -7,6 +7,7 @@ import CookieNotice from '@/components/CookieNotice';
 import HexChat from '@/components/HexChat';
 import AIChatWidget from '@/components/AIChatWidget';
 import HiveGuide from '@/components/HiveGuide';
+import SocialMenu from '@/components/SocialMenu';
 import { Toaster } from '@/components/ui/toaster';
 import ScrollToTop from '@/components/ScrollToTop';
 import { ThemeProvider } from '@/contexts/ThemeContext';
@@ -45,6 +46,7 @@ function App() {
               </div>
               <HexChat />
               <AIChatWidget />
+              <SocialMenu />
               <HiveGuide />
               <Toaster />
             </div>

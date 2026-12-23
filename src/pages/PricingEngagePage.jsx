@@ -87,12 +87,12 @@ const PricingEngagePage = () => {
  </thead>
  <tbody>
  {comparisonData.map((row, i) => (
- <tr key={i} className="hover:bg-gray-50 transition-colors">
- <td className="p-4 border-b border-gray-100 font-medium text-muted-foreground">{row.feature}</td>
- <td className="p-4 border-b border-gray-100 text-center text-muted-foreground">{row.individual}</td>
- <td className="p-4 border-b border-gray-100 text-center text-muted-foreground">{row.startup}</td>
- <td className="p-4 border-b border-gray-100 text-center text-muted-foreground">{row.smb}</td>
- <td className="p-4 border-b border-gray-100 text-center text-foreground font-bold bg-[#FFD700]/5">{row.enterprise}</td>
+ <tr key={i} className="hover:bg-gray-50 dark:hover:bg-white/[0.03] transition-colors">
+ <td className="p-4 border-b border-gray-100 dark:border-white/[0.06] font-medium text-muted-foreground">{row.feature}</td>
+ <td className="p-4 border-b border-gray-100 dark:border-white/[0.06] text-center text-muted-foreground">{row.individual}</td>
+ <td className="p-4 border-b border-gray-100 dark:border-white/[0.06] text-center text-muted-foreground">{row.startup}</td>
+ <td className="p-4 border-b border-gray-100 dark:border-white/[0.06] text-center text-muted-foreground">{row.smb}</td>
+ <td className="p-4 border-b border-gray-100 dark:border-white/[0.06] text-center text-foreground font-bold bg-[#FFD700]/5">{row.enterprise}</td>
  </tr>
  ))}
  </tbody>
@@ -127,7 +127,7 @@ const PricingEngagePage = () => {
  </div>
  </div>
 
- <div className="bg-white dark:bg-[#121519] p-6 md:p-8 rounded-xl shadow-lg dark:shadow-black/20 border border-gray-100">
+ <div className="bg-white dark:bg-[#121519] p-6 md:p-8 rounded-xl shadow-lg dark:shadow-black/20 border border-gray-100 dark:border-white/[0.06]">
  <h2 className="text-xl md:text-2xl font-bold text-foreground mb-6 font-heading">Start Your Engagement</h2>
  <form onSubmit={handleSubmit} className="space-y-4">
  <div className="grid md:grid-cols-2 gap-4">

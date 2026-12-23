@@ -33,6 +33,11 @@ const blogPostsPlugin = () => {
 	};
 };
 
+// The host adds its own, looser Content-Security-Policy header. Browsers enforce both, so the strict policy
+// also ships inside every page. Keep it in step with SECURITY in server.js.
+const CSP = "default-src 'self'; script-src 'self' https://unifiedhive-hex-mohamedahmed2679s-projects.vercel.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://unifiedhive-hex-mohamedahmed2679s-projects.vercel.app; media-src 'self' blob:; frame-src https://outlook.office.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'";
+const cspPlugin = { name: 'uh-csp', apply: 'build', transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' }] };
+
 const isDev = process.env.NODE_ENV !== 'production';
 
 const configHorizonsViteErrorHandler = `
@@ -308,6 +313,7 @@ export default defineConfig({
 	customLogger: logger,
 	plugins: [
 		blogPostsPlugin(),
+		cspPlugin,
 		...(isDev ? [inlineEditPlugin(), editModeDevPlugin(), iframeRouteRestorationPlugin(), selectionModePlugin()] : []),
 		react(),
 		...(isDev ? [addTransformIndexHtml] : [])

@@ -37,7 +37,7 @@ const ROUTES = [
   '/privacy',
   '/terms',
   '/cookies',
-  '/login',
+  '/404',
   '/services',
   ...landingPages.map((p) => p.path),
   ...blogPosts.map((p) => p.path),

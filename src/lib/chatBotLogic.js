@@ -4,7 +4,7 @@ export const processUserMessage = (text) => {
   // Greeting
   if (lowerText.match(/^(hi|hello|hey|greetings|start|yo|hola)/)) {
     return {
-      text: "Hello! I'm the Unifiedhive AI assistant. I can help you navigate our services. Are you looking to build something new, secure your infrastructure, or improve your brand?",
+      text: "Hello! I'm Buzz, the Unified Hive AI assistant. I can help you navigate our services. Are you looking to build something new, secure your infrastructure, or improve your brand?",
       relatedLink: null
     };
   }
@@ -48,7 +48,7 @@ export const processUserMessage = (text) => {
   // FinOps
   if (lowerText.match(/(cost|budget|aws bill|azure bill|expensive|save|spend|finance|money)/)) {
     return {
-      text: "Cloud costs adding up? Our FinOps strategies typically save clients 30-50% on their cloud infrastructure spend through optimization.",
+      text: "Cloud costs adding up? Our FinOps work finds unused and oversized resources and keeps spending visible.",
       relatedLink: "/solutions/finops",
       linkText: "Learn About FinOps"
     };

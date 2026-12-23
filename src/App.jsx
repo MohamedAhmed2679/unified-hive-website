@@ -9,7 +9,7 @@ import AIChatWidget from '@/components/AIChatWidget';
 import MagicShareMenu from '@/components/MagicShareMenu';
 import HiveGuide from '@/components/HiveGuide';
 import { Toaster } from '@/components/ui/toaster';
-import { AuthProvider } from '@/contexts/SupabaseAuthContext';
+import ScrollToTop from '@/components/ScrollToTop';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import MeshBackground from '@/components/MeshBackground';
 import AnimatedRoutes from '@/AnimatedRoutes';
@@ -24,19 +24,20 @@ const AnalyticsWrapper = ({ children }) => {
 function App() {
   return (
     <ThemeProvider>
-      <AuthProvider>
         <Router>
           <Helmet>
             <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
           </Helmet>
 
           <AnalyticsWrapper>
+            <ScrollToTop />
             <CanonicalURL />
             <MeshBackground />
 
             <div className="min-h-screen flex flex-col w-full overflow-x-hidden relative" style={{ zIndex: 1 }}>
+              <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-lg focus:bg-[#FFD700] focus:px-4 focus:py-2 focus:font-bold focus:text-[#0C0E11]">Skip to content</a>
               <Navigation />
-              <main className="flex-grow w-full">
+              <main id="main" tabIndex={-1} className="flex-grow w-full focus:outline-none">
                 <AnimatedRoutes />
               </main>
               <Footer />
@@ -52,7 +53,6 @@ function App() {
           </AnalyticsWrapper>
 
         </Router>
-      </AuthProvider>
     </ThemeProvider>
   );
 }

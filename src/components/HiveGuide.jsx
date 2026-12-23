@@ -55,6 +55,8 @@ const store = {
   sset(k, v) { try { window.sessionStorage.setItem(k, v); } catch { /* ignore */ } },
 };
 
+const FORM_PAGES = ['/contact', '/support', '/book-demo', '/pricing-engage'];
+
 const HiveGuide = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -65,7 +67,9 @@ const HiveGuide = () => {
 
   // First visit: Hex introduces himself and offers the tour
   useEffect(() => {
-    if (step !== null || muted) return;
+    if (step !== null || muted) return undefined;
+    // Never opens by itself on phones or on pages with a form, where the card would cover what people came for
+    if (window.innerWidth < 1024 || FORM_PAGES.includes(path)) return undefined;
     let t;
     const tryOpen = () => {
       // Wait until the visitor has answered the cookie banner
@@ -74,8 +78,10 @@ const HiveGuide = () => {
       if (path === '/' && !store.get('uh_tour_offered')) { setOpen(true); return; }
       if (TIPS[path] && !seen) { setOpen(true); store.sset(`uh_tip_${path}`, '1'); }
     };
-    t = setTimeout(tryOpen, 2200);
-    return () => clearTimeout(t);
+    // Waits until the visitor has started reading further down
+    const onScroll = () => { if (window.scrollY > window.innerHeight * 0.6) { window.removeEventListener('scroll', onScroll); t = setTimeout(tryOpen, 600); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { clearTimeout(t); window.removeEventListener('scroll', onScroll); };
   }, [path, step, muted]);
 
   const tourStep = step !== null ? TOUR[step] : null;
@@ -155,11 +161,10 @@ const HiveGuide = () => {
     return tip ? { title: `${ch.name} says`, text: tip.text } : { title: `${ch.name} here`, text: 'Want a quick tour of the site?' };
   }, [tourStep, intro, tip, ch.name]);
 
-  if (['/login', '/signup', '/dashboard'].includes(path)) return null;
   // On phones the step slides have their own guide, so the docked one would only cover them
   if (step === null && /^\/(blog|solutions|approach)(\/|$)/.test(path) && typeof window !== 'undefined' && window.innerWidth < 768) return null;
 
-  const px = typeof window !== 'undefined' && window.innerWidth < 768 ? 72 : 104;
+  const px = typeof window !== 'undefined' && window.innerWidth < 768 ? 60 : 104;
   return (
     <motion.div
       ref={box}

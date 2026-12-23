@@ -105,7 +105,7 @@ const Navigation = () => {
           <Link
             to="/"
             className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-gold rounded-lg p-1 tap-target"
-            aria-label="Unifiedhive Home"
+            aria-label="Unified Hive home"
             onClick={() => { setIsOpen(false); UHAnalytics.trackClick('logo', 'navigation'); }}
           >
             <motion.div
@@ -114,14 +114,14 @@ const Navigation = () => {
               transition={{ duration: 0.8, ease: "easeInOut" }}
             >
               <img
-                src="https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/65a7b1a51649e52a56ad0d3c553b286e.png"
-                alt="Unifiedhive Logo"
+                src="/logo-96.webp"
+                alt=""
                 className="w-full h-full object-contain"
                 width="40" height="40"
               />
             </motion.div>
             <span className="text-lg md:text-xl font-bold font-heading text-[#001F3F] dark:text-white tracking-tight">
-              Unifiedhive
+              Unified Hive
             </span>
           </Link>
 

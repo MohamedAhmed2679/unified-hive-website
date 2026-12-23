@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SeoHead from '@/components/seo/SeoHead';
 import { CtaBox } from '@/pages/LandingPage';
-import { landingPages, breadcrumbSchema, absoluteUrl } from '@/content/seo';
+import { landingPages, breadcrumbSchema, absoluteUrl } from '@/content/seo/app';
 
 export const SERVICES_META = {
   title: 'Microsoft 365, Intune & IT Services | Unified Hive',

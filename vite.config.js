@@ -7,6 +7,32 @@ import iframeRouteRestorationPlugin from './plugins/vite-plugin-iframe-route-res
 import selectionModePlugin from './plugins/selection-mode/vite-plugin-selection-mode.js';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 
+// Blog articles are half a megabyte of text. The site only needs titles and summaries for lists, so
+// `virtual:posts` holds those, and `virtual:post-loaders` has one on-demand import per article.
+const blogPostsPlugin = () => {
+	const load = async () => (await import('./src/content/seo/blogPosts.js')).blogPosts;
+	return {
+		name: 'uh-blog-posts',
+		resolveId: (id) => (id === 'virtual:posts' || id === 'virtual:post-loaders' || id.startsWith('virtual:post/') ? `\0${id}` : null),
+		async load(id) {
+			if (id === '\0virtual:posts') {
+				const posts = await load();
+				const list = posts.map(({ slug, path, category, date, title, excerpt, metaDescription, series }) => ({ slug, path, category, date, title, excerpt, metaDescription, series }));
+				return `export const postList = ${JSON.stringify(list)};`;
+			}
+			if (id === '\0virtual:post-loaders') {
+				const posts = await load();
+				return `export const postLoaders = {${posts.map((p) => `${JSON.stringify(p.slug)}: () => import(${JSON.stringify(`virtual:post/${p.slug}`)})`).join(',')}};`;
+			}
+			if (id.startsWith('\0virtual:post/')) {
+				const post = (await load()).find((p) => p.slug === id.slice('\0virtual:post/'.length));
+				return `export default JSON.parse(${JSON.stringify(JSON.stringify(post))});`;
+			}
+			return null;
+		},
+	};
+};
+
 const isDev = process.env.NODE_ENV !== 'production';
 
 const configHorizonsViteErrorHandler = `
@@ -281,9 +307,10 @@ logger.error = (msg, options) => {
 export default defineConfig({
 	customLogger: logger,
 	plugins: [
+		blogPostsPlugin(),
 		...(isDev ? [inlineEditPlugin(), editModeDevPlugin(), iframeRouteRestorationPlugin(), selectionModePlugin()] : []),
 		react(),
-		addTransformIndexHtml
+		...(isDev ? [addTransformIndexHtml] : [])
 	],
 	server: {
 		cors: true,

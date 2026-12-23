@@ -4,7 +4,7 @@ import { Search, Calendar, ArrowRight, Tag } from 'lucide-react';
 import SeoHead from '@/components/seo/SeoHead';
 import AnimatedContent from '@/components/AnimatedContent';
 import NewsletterSignup from '@/components/NewsletterSignup';
-import { blogPosts, landingPages, blogSchema, breadcrumbSchema, formatDate } from '@/content/seo';
+import { postList, landingPages, blogSchema, breadcrumbSchema, formatDate } from '@/content/seo/app';
 
 export const BLOG_META = {
   title: 'Microsoft 365, Intune & IT Guides for Small Business | Unified Hive Blog',
@@ -15,9 +15,9 @@ const BlogPage = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [cat, setCat] = useState('All');
   const [shown, setShown] = useState(12);
-  const cats = ['All', ...Array.from(new Set(blogPosts.map((p) => p.category)))];
+  const cats = ['All', ...Array.from(new Set(postList.map((p) => p.category)))];
   const q = searchTerm.trim().toLowerCase();
-  const filteredPosts = blogPosts.filter((post) =>
+  const filteredPosts = postList.filter((post) =>
     (cat === 'All' || post.category === cat) &&
     (!q || post.title.toLowerCase().includes(q) || post.category.toLowerCase().includes(q) || post.excerpt.toLowerCase().includes(q)));
 
@@ -29,7 +29,7 @@ const BlogPage = () => {
         path="/blog"
         image="https://www.unifiedhive.com/og/blog.jpg"
         schemas={[
-          blogSchema(blogPosts),
+          blogSchema(postList),
           breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }]),
         ]}
       />

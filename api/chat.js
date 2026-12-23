@@ -1,13 +1,12 @@
-// Unified Hive Bot backend (Vercel serverless function).
+// Unified Hive Bot backend (runs inside server.js on Hostinger).
 // The Gemini key lives only in the server environment variable GEMINI_API_KEY; it never reaches the browser.
+import { limiter, redact } from './_shared.js';
 import { websiteContent } from '../src/lib/websiteKnowledgeBase.js';
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const MAX_MESSAGE = 1500;      // characters per user message
 const MAX_TURNS = 12;          // history sent to the model
-const WINDOW_MS = 60_000;      // rate limit window
-const MAX_PER_WINDOW = 12;     // requests per IP per window (best effort, per instance)
-const hits = new Map();
+const limited = limiter({ windowMs: 60_000, perIp: 12, total: 90 }); // per visitor, and for the whole site
 
 const KNOWLEDGE = JSON.stringify(websiteContent);
 
@@ -31,18 +30,6 @@ Rules:
 Company knowledge (JSON):
 ${KNOWLEDGE}`;
 
-function limited(ip) {
-  const now = Date.now();
-  const list = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
-  list.push(now);
-  hits.set(ip, list);
-  return list.length > MAX_PER_WINDOW;
-}
-
-const redact = (s) => s
-  .replace(/\b(?:\d[ -]?){13,19}\b/g, '[redacted number]')
-  .replace(/\b(password|passcode|pwd)\s*[:=]\s*\S+/gi, '$1: [redacted]');
-
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
@@ -50,8 +37,7 @@ export default async function handler(req, res) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return res.status(503).json({ error: 'not_configured' });
 
-  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
-  if (limited(ip)) return res.status(429).json({ error: 'rate_limited' });
+  if (limited(req)) return res.status(429).json({ error: 'rate_limited' });
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }

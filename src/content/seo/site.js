@@ -4,7 +4,7 @@
 export const SITE = {
   name: 'Unified Hive',
   url: 'https://www.unifiedhive.com',
-  logo: 'https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/65a7b1a51649e52a56ad0d3c553b286e.png',
+  logo: 'https://www.unifiedhive.com/logo-512.png',
   ogImage: 'https://www.unifiedhive.com/og/default.jpg',
   blogImage: 'https://www.unifiedhive.com/og/blog.jpg',
   email: 'info@unifiedhive.com',

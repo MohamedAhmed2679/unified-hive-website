@@ -15,7 +15,7 @@ const AboutPage = () => {
  {
  icon: Users,
  title:"Senior Expertise",
- description:"Our consultants average 12+ years of experience across Fortune 500 and high-growth startups."
+ description:"Our work is led by a cloud solution architect with about 10 years of Microsoft experience."
  },
  {
  icon: Shield,
@@ -24,8 +24,8 @@ const AboutPage = () => {
  },
  {
  icon: Award,
- title:"Vendor-Neutral",
- description:"We recommend the best tools for your needs, not what benefits us. No lock-in, no bias."
+ title:"No Lock-In",
+ description:"Everything we set up lives in a tenant you own. If you leave, it all stays with you."
  },
  {
  icon: Zap,
@@ -67,25 +67,11 @@ const AboutPage = () => {
  }
  ];
 
- const certifications = [
-"AWS Certified Solutions Architect",
-"Microsoft Azure Solutions Architect Expert",
-"Google Cloud Professional Architect",
-"Certified Kubernetes Administrator (CKA)",
-"CISSP - Certified Information Systems Security Professional",
-"ISO 27001 Lead Implementer",
-"ITIL 4 Foundation",
-"Certified ScrumMaster (CSM)"
- ];
-
- const milestones = [
- { year:"2018", event:"Founded with mission to democratize enterprise IT consulting"},
- { year:"2019", event:"Achieved AWS Advanced Consulting Partner status"},
- { year:"2020", event:"Expanded to Microsoft Azure and Google Cloud practices"},
- { year:"2021", event:"Launched dedicated Security & Compliance practice"},
- { year:"2022", event:"Reached 100+ successful client engagements"},
- { year:"2023", event:"Established Modern Workplace and AI Advisory services"},
- { year:"2024", event:"Serving clients across 15+ industries in North America and Europe"}
+ const facts = [
+ { value:"24h", label:"Response guarantee", text:"On every support request, usually picked up in under 30 minutes." },
+ { value:"100%", label:"Microsoft certified", text:"Every team member holds a Microsoft certification." },
+ { value:"3", label:"Apps of our own", text:"Zaylo, Skolza and HALA, designed, built and run by us." },
+ { value:"50+", label:"Free guides", text:"Practical Microsoft 365 guides, open to everyone on our blog." }
  ];
 
  const structuredData = {
@@ -93,11 +79,11 @@ const AboutPage = () => {
 "@type":"AboutPage",
 "mainEntity": {
 "@type":"Organization",
-"name":"Unifiedhive",
+"name":"Unified Hive",
 "description":"Empowering organizations to innovate responsibly and deliver measurable business outcomes through expert IT consulting.",
 "logo":"https://www.unifiedhive.com/logo-512.png",
-"url":"https://unifiedhive.com",
-"foundingDate":"2018"
+"url":"https://www.unifiedhive.com",
+"foundingDate":"2024"
  }
  };
 
@@ -109,13 +95,13 @@ const AboutPage = () => {
 "@type":"ListItem",
 "position": 1,
 "name":"Home",
-"item":"https://unifiedhive.com/"
+"item":"https://www.unifiedhive.com/"
  },
  {
 "@type":"ListItem",
 "position": 2,
 "name":"About",
-"item":"https://unifiedhive.com/about"
+"item":"https://www.unifiedhive.com/about"
  }
  ]
  };
@@ -132,7 +118,6 @@ const AboutPage = () => {
  <script type="application/ld+json">{JSON.stringify(breadcrumbData)}</script>
  </Helmet>
 
- <a href="#about-content"className="skip-link">Skip to main content</a>
 
  <div className="pt-20"id="about-content"data-analytics-view="about_page">
  {/* Hero Section */}
@@ -176,7 +161,7 @@ const AboutPage = () => {
  What Sets Us Apart
  </h2>
  <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
- Six core principles that define our approach to IT consulting
+ How we work, on every engagement
  </p>
  </AnimatedContent>
 
@@ -207,10 +192,10 @@ const AboutPage = () => {
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
  <AnimatedContent type="text"className="text-center mb-16">
  <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-heading">
- Our Expert Team
+ Who you work with
  </h2>
  <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
- Diverse specialists united by a passion for solving complex IT challenges
+ The roles behind every engagement
  </p>
  </AnimatedContent>
 
@@ -236,55 +221,20 @@ const AboutPage = () => {
  </div>
  </section>
 
- {/* Certifications */}
+ {/* Facts we can stand behind */}
  <section className="section-elevated py-20">
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
- <AnimatedContent type="text"className="text-center mb-16">
- <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-heading">
- Certifications & Partnerships
- </h2>
- <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
- Industry-recognized credentials and strategic alliances
- </p>
- </AnimatedContent>
-
- <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
- {certifications.map((cert, index) => (
- <AnimatedContent type="fade"key={index} delay={index * 0.05}>
- <div className="glass-card p-4 text-center">
- <CheckCircle className="text-[#FFD700] mx-auto mb-2"size={24} aria-hidden="true"/>
- <p className="text-sm text-muted-foreground font-medium">{cert}</p>
+ <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-12 font-heading text-center">What you can count on</h2>
+ <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+ {facts.map((f) => (
+ <div key={f.label} className="glass-card p-6 flex flex-col">
+ <dt className="order-2 mt-3 font-semibold text-foreground font-heading">{f.label}</dt>
+ <dd className="order-1 text-4xl font-extrabold font-heading text-gradient">{f.value}</dd>
+ <dd className="order-3 mt-1 text-sm text-muted-foreground">{f.text}</dd>
  </div>
- </AnimatedContent>
  ))}
- </div>
- </div>
- </section>
-
- {/* Timeline */}
- <section className="section-dark py-20">
- <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
- <AnimatedContent type="text"className="text-center mb-16">
- <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 font-heading">
- Our Journey
- </h2>
- <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
- Key milestones in our growth and impact
- </p>
- </AnimatedContent>
-
- <div className="space-y-8">
- {milestones.map((milestone, index) => (
- <AnimatedContent type="fade"key={index} delay={index * 0.1} className="flex items-start gap-6">
- <div className="bg-[#FFD700] text-[#0C0E11] font-bold px-4 py-2 rounded-lg text-lg flex-shrink-0 font-heading">
- {milestone.year}
- </div>
- <div className="flex-1 bg-white/[0.03] dark:bg-white/[0.03] rounded-lg p-4">
- <p className="text-muted-foreground">{milestone.event}</p>
- </div>
- </AnimatedContent>
- ))}
- </div>
+ </dl>
+ <p className="mt-10 text-center text-muted-foreground max-w-2xl mx-auto">We also help organizations get ready for SOC 2, ISO 27001 and HIPAA. <Link to="/trust-center" className="font-semibold text-[#06B6D4] hover:underline">See how we handle security</Link></p>
  </div>
  </section>
 
@@ -344,7 +294,7 @@ const AboutPage = () => {
  Let's Work Together
  </h2>
  <p className="text-xl text-muted-foreground mb-8">
- Ready to transform your IT operations? Connect with our team today.
+ Tell us where you are today and we'll suggest a sensible first step.
  </p>
  <div className="flex flex-col sm:flex-row gap-4 justify-center">
  <Button

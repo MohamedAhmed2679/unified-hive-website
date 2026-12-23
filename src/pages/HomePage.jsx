@@ -1,16 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Shield, Zap, ArrowRight, ChevronDown, Facebook, Instagram, Youtube, Linkedin, CheckCircle, ArrowRightLeft, Sparkles, Headphones, Briefcase, Landmark, HeartPulse, Scale, Calculator, Building2, Store, Cpu } from 'lucide-react';
+import { Shield, Zap, ArrowRight, ChevronDown, CheckCircle, ArrowRightLeft, Sparkles, Headphones, Briefcase, Landmark, HeartPulse, Scale, Building2, Store, Cpu, GraduationCap } from 'lucide-react';
 
-const XLogo = ({ size = 22 }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
-);
-import AnimatedContent from '@/components/AnimatedContent';
+import HiveMap from '@/components/HiveMap';
 import { UHAnalytics } from '@/lib/analytics';
-import { Switch } from "@/components/ui/switch";
 import TrustSignals from '@/components/TrustSignals';
 import Testimonials from '@/components/Testimonials';
 import ProductShowcase from '@/components/ProductShowcase';
@@ -55,6 +51,9 @@ const AnimatedCounter = ({ value, suffix = '', prefix = '' }) => {
 };
 
 /* ── Pricing Card ── */
+// Annual billing takes 20% off the monthly price.
+const priceFor = (price, cycle) => (cycle === 'annual' && price.startsWith('$') ? `$${Math.round(Number(price.replace(/[^0-9]/g, '')) * 0.8).toLocaleString('en-US')}/mo` : price);
+
 const PricingCard = ({ plan, billingCycle, featured }) => (
   <div className={`glass-card p-6 md:p-8 flex flex-col h-full transition-all duration-500 relative group w-full ${featured ? 'ring-1 ring-[#FFD700]/30 popular-card-glow' : ''}`}>
     <div className="absolute top-4 left-4 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider bg-[#001F3F]/[0.04] dark:bg-white/[0.06] text-[#001F3F]/50 dark:text-white/50 border border-[#001F3F]/[0.08] dark:border-white/[0.06]">
@@ -70,9 +69,9 @@ const PricingCard = ({ plan, billingCycle, featured }) => (
     <p className="text-sm text-muted-foreground mb-6">{plan.idealFor}</p>
 
     <div className="mb-6">
-      <span className="text-3xl font-extrabold text-foreground font-heading">{plan.price}</span>
+      <span className="text-3xl font-extrabold text-foreground font-heading">{priceFor(plan.price, billingCycle)}</span>
       {billingCycle === 'annual' && plan.price.includes('$') && (
-        <span className="block text-xs text-cyan font-semibold mt-1">Billed annually (Save 20%)</span>
+        <span className="block text-xs text-[#06B6D4] font-semibold mt-1">Billed annually, normally {plan.price}</span>
       )}
     </div>
 
@@ -102,7 +101,6 @@ const PricingCard = ({ plan, billingCycle, featured }) => (
 
 const HomePage = () => {
   const [billingCycle, setBillingCycle] = useState('monthly');
-  const [openFaqIndex, setOpenFaqIndex] = useState(null);
 
   const stats = [
     { value: '24', suffix: 'h', label: 'Response Guarantee' },
@@ -129,10 +127,7 @@ const HomePage = () => {
     { q: "Do you help with Microsoft Copilot?", a: "Yes. We start with a readiness review of permissions, oversharing and data protection in SharePoint, OneDrive and Teams, then help you pilot Copilot with the right users and measure adoption." },
   ];
 
-  const containerVariants = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
-  const itemVariants = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } };
-
-  const heroWords = ['Microsoft 365', 'Identity & Data Security', 'Copilot Readiness', 'Business Automation'];
+  const heroWords = ['Microsoft 365', 'your devices', 'your data', 'your workflows'];
 
   return (
     <>
@@ -169,7 +164,7 @@ const HomePage = () => {
               "https://www.facebook.com/profile.php?id=61585777135146",
               "https://www.instagram.com/unifiedhive",
               "https://www.tiktok.com/@unifiedhive",
-              "https://github.com/Unifiedhive",
+              "https://github.com/Unified Hive",
               "https://www.reddit.com/u/unifiedhive"
             ]
           })}
@@ -177,76 +172,42 @@ const HomePage = () => {
       </Helmet>
 
       {/* ──── Hero Section ──── */}
-      <section className="relative min-h-screen flex flex-col justify-center items-center text-center px-4 overflow-hidden pt-24 md:pt-20 pb-16">
+      <section className="relative overflow-hidden pb-14 pt-28 lg:pb-20 lg:pt-36">
         <div className="absolute inset-0 bg-gradient-to-b from-[#0C0E11] via-[#0C0E11] to-[#121519] dark:opacity-100 opacity-0 pointer-events-none z-0" />
         <div className="absolute inset-0 bg-gradient-to-b from-white via-white to-[#F1F5F9] dark:opacity-0 opacity-100 pointer-events-none z-0" />
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(36% 46% at 76% 42%, rgba(255,215,0,.13), transparent 70%), radial-gradient(34% 44% at 92% 74%, rgba(6,182,212,.13), transparent 70%)' }} />
 
-        <motion.div
-          className="relative z-10 max-w-5xl mx-auto flex flex-col items-center w-full"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.div variants={itemVariants} className="mb-4">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:px-8 lg:grid-cols-[1.12fr_.88fr] lg:gap-10">
+          <div className="hero-in min-w-0 text-center lg:text-left">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#001F3F]/[0.1] dark:border-white/[0.08] bg-[#001F3F]/[0.03] dark:bg-white/[0.03] text-xs font-medium text-muted-foreground tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4] animate-pulse" />
-              Microsoft 365 · Security · Automation · Global Support
+              <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4]" />
+              All in one hive
             </span>
-          </motion.div>
-
-          <motion.h1 variants={itemVariants} className="text-display font-heading text-foreground mt-4 mb-6 px-2">
-            Secure, Automate &amp; Manage{' '}
-            <TextRotate words={heroWords} interval={3000} className="text-gradient" />
-            <span className="sr-only"> for growing organizations</span>
-          </motion.h1>
-
-          <motion.p variants={itemVariants} className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed mb-10">
-            Unified Hive helps growing businesses migrate to Microsoft 365, strengthen identity and data security, prepare for Microsoft Copilot, automate business processes, and maintain reliable ongoing governance. <Link to="/outcomes" className="text-[#06B6D4] hover:underline text-base">See case studies →</Link>
-          </motion.p>
-
-          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto mb-12">
-            <MagneticButton strength={6}>
-              <Button asChild className="btn-premium text-base px-8 py-6 w-full sm:w-auto gap-2" onClick={() => UHAnalytics.trackClick('get_roadmap', 'hero_cta')}>
-                <Link to="/book-demo" className="w-full sm:w-auto flex items-center justify-center">
-                  Get Your IT Roadmap <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
+            <h1 className="mt-5 mb-6 font-heading font-extrabold text-foreground text-[clamp(2.4rem,5.1vw,4.4rem)] leading-[1.08]">
+              Secure, automate &amp; manage{' '}
+              <span className="block min-h-[1.15em] pb-[.08em]"><TextRotate words={heroWords} interval={3200} className="text-gradient" /></span>
+            </h1>
+            <p className="mx-auto mb-8 max-w-xl text-lg leading-relaxed text-muted-foreground lg:mx-0">
+              Unified Hive moves growing businesses to Microsoft 365, locks down identity and data, automates the busywork, and supports your people wherever they work.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <MagneticButton strength={6}>
+                <Button asChild className="btn-premium rounded-full text-base px-8 py-6 w-full sm:w-auto" onClick={() => UHAnalytics.trackClick('get_roadmap', 'hero_cta')}>
+                  <Link to="/book-demo">Get your IT roadmap <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" /></Link>
+                </Button>
+              </MagneticButton>
+              <Button asChild variant="outline" className="bg-transparent border border-[#001F3F]/[0.18] dark:border-white/[0.16] text-foreground hover:bg-[#001F3F]/[0.04] dark:hover:bg-white/[0.06] text-base px-8 py-6 rounded-full w-full sm:w-auto" onClick={() => UHAnalytics.trackClick('explore_solutions', 'hero_cta')}>
+                <Link to="/solutions">Explore solutions</Link>
               </Button>
-            </MagneticButton>
-            <MagneticButton strength={6}>
-              <Button asChild variant="outline" className="bg-transparent border border-[#001F3F]/[0.15] dark:border-white/[0.1] text-foreground hover:bg-[#001F3F]/[0.04] dark:hover:bg-white/[0.04] text-base px-8 py-6 rounded-full w-full sm:w-auto transition-all duration-300" onClick={() => UHAnalytics.trackClick('explore_solutions', 'hero_cta')}>
-                <Link to="/solutions" className="w-full sm:w-auto flex items-center justify-center">
-                  Explore Solutions
-                </Link>
-              </Button>
-            </MagneticButton>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="flex gap-5 sm:gap-8 justify-center items-center flex-wrap">
-            {[
-              { icon: Linkedin, url: "https://www.linkedin.com/company/unifiedhive", label: "LinkedIn" },
-              { icon: XLogo, url: "https://x.com/UnifiedHive", label: "X" },
-              { icon: Youtube, url: "https://www.youtube.com/channel/UCuOzD6hbJpcaRqgswo37CzA", label: "YouTube" },
-              { icon: Facebook, url: "https://www.facebook.com/profile.php?id=61585777135146", label: "Facebook" },
-              { icon: Instagram, url: "https://www.instagram.com/unifiedhive", label: "Instagram" },
-            ].map(({ icon: Icon, url, label }) => (
-              <a key={label} href={url} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#FFD700] transition-all duration-300 hover:scale-110 p-2 tap-target" aria-label={label}>
-                <Icon size={22} />
-              </a>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground hidden md:block"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ChevronDown size={28} />
-        </motion.div>
+            </div>
+            <p className="mt-6 text-sm text-muted-foreground">Starts with a free 30-minute assessment. <Link to="/outcomes" className="font-semibold text-[#06B6D4] hover:underline">See who we support</Link></p>
+          </div>
+          <HiveMap />
+        </div>
       </section>
 
       {/* ──── Stats Bar ──── */}
-      <section className="relative py-16 border-y border-white/[0.04] dark:border-white/[0.04]">
+      <section className="relative py-10 md:py-12 border-y border-white/[0.04] dark:border-white/[0.04]">
         <div className="absolute inset-0 bg-[#0C0E11]/50 dark:bg-[#0C0E11]/50 backdrop-blur-sm opacity-0 dark:opacity-100" />
         <div className="absolute inset-0 bg-white/50 backdrop-blur-sm dark:opacity-0 opacity-100" />
         <div className="max-w-6xl mx-auto px-4 relative z-10">
@@ -270,20 +231,14 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* ──── Trust Signals ──── */}
-      <TrustSignals />
-      <MeetTheHive />
-      <ShowcaseTeaser />
-      <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8"><NewsletterSignup variant="band" source="/" /></div>
-
       {/* ──── Value Props ──── */}
       <section className="relative py-20 md:py-28">
         <div className="absolute inset-0 bg-[#121519]/50 dark:bg-[#121519]/50 backdrop-blur-sm opacity-0 dark:opacity-100" />
         <div className="absolute inset-0 bg-[#F1F5F9]/70 backdrop-blur-sm dark:opacity-0 opacity-100" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div className="text-center mb-16" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <h2 className="text-display-sm font-heading text-foreground mb-4">Why Unified Hive?</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">One accountable team to migrate, secure, automate and run your Microsoft 365 environment.</p>
+            <h2 className="text-display-sm font-heading text-foreground mb-4">One team for all of Microsoft 365</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Migrate, secure, automate and run it with the same people, start to finish.</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
@@ -300,7 +255,7 @@ const HomePage = () => {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
-                transition={{ delay: i * 0.15, duration: 0.6 }}
+                transition={{ delay: (i % 3) * 0.07, duration: 0.45 }}
               >
                 <Link to={item.to} className="glass-card p-7 md:p-8 h-full group cursor-pointer block">
                   <motion.div
@@ -312,14 +267,25 @@ const HomePage = () => {
                   </motion.div>
                   <h3 className="text-lg md:text-xl font-bold text-foreground font-heading mb-3">{item.title}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed">{item.desc}</p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#06B6D4]">Learn more<ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
                 </Link>
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="mt-16 md:mt-24" />
+      {/* ──── Testimonials ──── */}
+      <Testimonials />
 
-          {/* Industries */}
+      <ShowcaseTeaser />
+      <MeetTheHive />
+
+      {/* ──── Industries ──── */}
+      <section className="relative py-20 md:py-28">
+        <div className="absolute inset-0 bg-[#121519]/50 opacity-0 dark:opacity-100" />
+        <div className="absolute inset-0 bg-[#F1F5F9]/70 dark:opacity-0 opacity-100" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div className="text-center mb-12" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <span className="inline-block text-xs uppercase tracking-widest text-[#FFD700] font-semibold mb-3">Industries</span>
             <h2 className="text-display-sm font-heading text-foreground mb-4">Built for regulated and service-heavy teams</h2>
@@ -329,24 +295,23 @@ const HomePage = () => {
             {[
               { icon: Briefcase, name: "Professional services" },
               { icon: Landmark, name: "Financial services & insurance" },
-              { icon: HeartPulse, name: "Healthcare & health services" },
-              { icon: Scale, name: "Legal firms" },
-              { icon: Calculator, name: "Accounting firms" },
+              { icon: HeartPulse, name: "Healthcare & health services", to: "/industries/healthcare" },
+              { icon: Scale, name: "Legal & accounting firms" },
               { icon: Building2, name: "Property management" },
               { icon: Store, name: "Multi-location service businesses" },
+              { icon: GraduationCap, name: "Education & academies", to: "/industries/education" },
               { icon: Cpu, name: "Technology & SaaS companies" },
-            ].map(({ icon: Icon, name }) => (
-              <div key={name} className="glass-card p-5 md:p-6 flex flex-col gap-3">
-                <Icon size={22} className="text-[#06B6D4]" aria-hidden="true" />
-                <h3 className="text-sm md:text-base font-bold text-foreground font-heading">{name}</h3>
-              </div>
-            ))}
+            ].map(({ icon: Icon, name, to }) => {
+              const body = <><Icon size={22} className="text-[#06B6D4]" aria-hidden="true" /><h3 className="text-sm md:text-base font-bold text-foreground font-heading">{name}{to && <ArrowRight size={15} className="ml-1.5 inline text-[#06B6D4]" aria-hidden="true" />}</h3></>;
+              const cls = 'glass-card p-5 md:p-6 flex flex-col gap-3';
+              return to ? <Link key={name} to={to} className={cls}>{body}</Link> : <div key={name} className={cls}>{body}</div>;
+            })}
           </div>
         </div>
       </section>
 
-      {/* ──── Testimonials ──── */}
-      <Testimonials />
+
+      <TrustSignals />
 
       {/* ──── Products we built ──── */}
       <ProductShowcase />
@@ -360,27 +325,11 @@ const HomePage = () => {
             <h2 className="text-display-sm font-heading text-foreground mb-4">Transparent Pricing</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">Choose the plan that fits your stage of growth.</p>
 
-            <div className="flex items-center justify-center gap-3">
-              <span className={`text-sm font-semibold ${billingCycle === 'monthly' ? 'text-foreground' : 'text-muted-foreground'}`}>Monthly</span>
-              <Switch
-                checked={billingCycle === 'annual'}
-                onCheckedChange={(checked) => setBillingCycle(checked ? 'annual' : 'monthly')}
-                className="data-[state=checked]:bg-[#06B6D4] data-[state=unchecked]:bg-white/10 dark:data-[state=unchecked]:bg-white/10"
-              />
-              <span className={`text-sm font-semibold ${billingCycle === 'annual' ? 'text-foreground' : 'text-muted-foreground'}`}>Annual</span>
-              <AnimatePresence>
-                {billingCycle === 'annual' && (
-                  <motion.span
-                    initial={{ opacity: 0, x: -10, scale: 0.8 }}
-                    animate={{ opacity: 1, x: 0, scale: 1 }}
-                    exit={{ opacity: 0, x: -10, scale: 0.8 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                    className="bg-[#06B6D4]/10 text-[#06B6D4] text-xs font-bold px-2.5 py-1 rounded-full border border-[#06B6D4]/20"
-                  >
-                    Save 20%
-                  </motion.span>
-                )}
-              </AnimatePresence>
+            <div className="inline-flex rounded-full border border-border bg-background p-1" role="group" aria-label="Billing period">
+              {[['monthly', 'Monthly'], ['annual', 'Annual, save 20%']].map(([id, label]) => (
+                <button key={id} type="button" onClick={() => setBillingCycle(id)} aria-pressed={billingCycle === id}
+                  className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${billingCycle === id ? 'bg-[#FFD700] text-[#0C0E11]' : 'text-muted-foreground hover:text-foreground'}`}>{label}</button>
+              ))}
             </div>
           </motion.div>
 
@@ -404,45 +353,21 @@ const HomePage = () => {
           </motion.div>
           <div className="space-y-4">
             {faqs.map((faq, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.5 }}>
-                <div 
-                  className={`glass-card overflow-hidden group cursor-pointer faq-accent-bar ${openFaqIndex === i ? 'faq-open' : ''}`}
-                  onClick={() => setOpenFaqIndex(openFaqIndex === i ? null : i)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setOpenFaqIndex(openFaqIndex === i ? null : i) }}
-                >
-                  <div className="font-bold text-foreground flex justify-between items-center font-heading list-none text-left p-6 select-none tap-target">
-                    <span className="pr-4">{faq.q}</span>
-                    <motion.div
-                      animate={{ rotate: openFaqIndex === i ? 180 : 0 }}
-                      transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-                    >
-                      <ChevronDown className="text-muted-foreground flex-shrink-0" size={18} />
-                    </motion.div>
-                  </div>
-                  
-                  <AnimatePresence initial={false}>
-                    {openFaqIndex === i && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-6 pb-6 -mt-2">
-                          <p className="text-muted-foreground text-sm md:text-base leading-relaxed">{faq.a}</p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05, duration: 0.4 }}>
+                <details className="glass-card faq-accent-bar group" name="home-faq">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 font-heading font-bold text-foreground [&::-webkit-details-marker]:hidden">
+                    {faq.q}
+                    <ChevronDown className="shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180" size={18} aria-hidden="true" />
+                  </summary>
+                  <p className="-mt-2 px-6 pb-6 text-sm leading-relaxed text-muted-foreground md:text-base">{faq.a}</p>
+                </details>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><NewsletterSignup variant="band" source="/" /></div>
 
       {/* ──── CTA Strip ──── */}
       <section className="relative py-16 md:py-20 overflow-hidden">

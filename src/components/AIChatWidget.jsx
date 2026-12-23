@@ -1,14 +1,14 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageSquare, X, Send, Minus, Bot, User, Sparkles, Calendar, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { UHAnalytics } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
-import { supabase } from '@/lib/customSupabaseClient';
-import { websiteContent } from '@/lib/websiteKnowledgeBase';
+import { submitLead } from '@/lib/submitLead';
 import { processUserMessage } from '@/lib/chatBotLogic';
-import ReactMarkdown from 'react-markdown';
+
+const ReactMarkdown = lazy(() => import('react-markdown')); // only needed once the chat is open
 
 const AIChatWidget = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -124,21 +124,20 @@ const AIChatWidget = () => {
 
     const handleLeadSubmit = async (e) => {
         e.preventDefault();
+        try {
+            await submitLead({ kind: 'chat', name: leadData.name, email: leadData.email, message: 'Asked Buzz for a demo.' });
+        } catch (err) {
+            setMessages(prev => [...prev, { role: 'assistant', content: `That didn't go through: ${err.message} You can also [book a time directly](/book-demo).` }]);
+            return;
+        }
         setShowLeadForm(false);
-
-        // Save lead to DB
-        await supabase.from('contact_submissions').insert([{
-            name: leadData.name,
-            email: leadData.email,
-            message: 'Lead captured via AI Chat - Requested Demo'
-        }]);
 
         setMessages(prev => [...prev, {
             role: 'user',
             content: `My name is ${leadData.name} and email is ${leadData.email}`
         }, {
             role: 'assistant',
-            content: `Thanks ${leadData.name}! I've forwarded your details to our team. You can also [book a time directly here](/book-demo). Is there anything specific you'd like to discuss during the demo?`
+            content: `Thanks ${leadData.name}! Our team has your details and will reply within 24 hours. You can also [book a time directly here](/book-demo). Is there anything specific you'd like to discuss during the demo?`
         }]);
 
         setLeadData({ name: '', email: '' });
@@ -186,7 +185,7 @@ const AIChatWidget = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 20, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        className="fixed bottom-24 left-4 z-[999] w-[90vw] md:w-[400px] h-[600px] max-h-[75vh] bg-white dark:bg-[#121519] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-200 dark:border-white/[0.06] ring-1 ring-black/5"
+                        className="fixed bottom-24 left-4 z-[999] w-[calc(100vw-2rem)] md:w-[400px] h-[600px] max-h-[75vh] bg-white dark:bg-[#121519] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-200 dark:border-white/[0.06] ring-1 ring-black/5"
                     >
                         {/* Header */}
                         <div className="bg-[#001F3F] p-4 flex items-center justify-between text-white shrink-0 shadow-md relative overflow-hidden">
@@ -243,9 +242,7 @@ const AIChatWidget = () => {
                                             : "bg-white dark:bg-[#121519] text-gray-700 dark:text-gray-200 border border-gray-100 dark:border-white/[0.08] rounded-tl-none"
                                     )}>
                                         {msg.role === 'assistant' ? (
-                                            <ReactMarkdown components={MarkdownComponents}>
-                                                {msg.content}
-                                            </ReactMarkdown>
+                                            <Suspense fallback={<p>{msg.content}</p>}><ReactMarkdown components={MarkdownComponents}>{msg.content}</ReactMarkdown></Suspense>
                                         ) : (
                                             <p>{msg.content}</p>
                                         )}
@@ -278,22 +275,22 @@ const AIChatWidget = () => {
                                     <form onSubmit={handleLeadSubmit} className="space-y-3">
                                         <input
                                             type="text"
-                                            placeholder="Your Name"
+                                            placeholder="Your name" aria-label="Your name" autoComplete="name"
                                             required
-                                            className="w-full text-sm p-2 border rounded focus:border-[#001F3F] outline-none"
+                                            className="w-full text-sm p-2 border rounded bg-white dark:bg-[#0C0E11] text-foreground focus:border-[#FFD700] outline-none"
                                             value={leadData.name}
                                             onChange={e => setLeadData({ ...leadData, name: e.target.value })}
                                         />
                                         <input
                                             type="email"
-                                            placeholder="Your Email"
+                                            placeholder="Your email" aria-label="Your email" autoComplete="email"
                                             required
-                                            className="w-full text-sm p-2 border rounded focus:border-[#001F3F] outline-none"
+                                            className="w-full text-sm p-2 border rounded bg-white dark:bg-[#0C0E11] text-foreground focus:border-[#FFD700] outline-none"
                                             value={leadData.email}
                                             onChange={e => setLeadData({ ...leadData, email: e.target.value })}
                                         />
                                         <Button type="submit" size="sm" className="w-full bg-[#001F3F] hover:bg-[#003366] text-white">
-                                            Confirm Details
+                                            Send my details
                                         </Button>
                                     </form>
                                 </motion.div>
@@ -316,6 +313,7 @@ const AIChatWidget = () => {
                                         }
                                     }}
                                     placeholder="Ask about pricing, services, or support..."
+                                    aria-label="Message to Buzz"
                                     className="flex-1 bg-gray-50 dark:bg-[#0C0E11] border border-gray-200 dark:border-white/[0.06] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#FFD700]/50 transition-all resize-none max-h-24 min-h-[44px]"
                                     rows={1}
                                 />

@@ -34,7 +34,7 @@ const TextRotate = ({
   }
 
   return (
-    <span className="inline-block relative overflow-hidden align-bottom">
+    <span className="inline-block relative overflow-hidden align-bottom pb-[.18em] -mb-[.18em]">
       <AnimatePresence mode="wait">
         <motion.span
           key={words[index]}
@@ -46,7 +46,7 @@ const TextRotate = ({
             opacity: { duration: 0.25 },
             rotateX: { duration: 0.4 },
           }}
-          className={`inline-block ${className}`}
+          className={`inline-block pb-[.12em] ${className}`}
           style={{ perspective: '600px' }}
         >
           {words[index]}

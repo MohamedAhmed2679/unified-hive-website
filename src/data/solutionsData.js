@@ -244,9 +244,9 @@ export const microsoft365Solutions = [
             { step: 'Deploy & Monitor', description: 'Launch to production with monitoring and alerting' }
         ],
         business_outcomes: [
-            '70%+ reduction in manual tasks',
+            'Fewer manual, repetitive tasks',
             'Real-time data synchronization across systems',
-            '50% improvement in process efficiency',
+            'Faster, more consistent processes',
             'Elimination of human error in routine operations',
             'Faster approvals and reduced bottlenecks'
         ],
@@ -331,7 +331,7 @@ export const microsoft365Solutions = [
         ],
         business_outcomes: [
             'Single source of truth for business metrics',
-            '80%+ reduction in report generation time',
+            'Reports that refresh themselves instead of being built by hand',
             'Self-service analytics for business users',
             'AI-ready data infrastructure',
             'Data-driven decisions with real-time insights'
@@ -489,7 +489,7 @@ export const microsoft365Solutions = [
         features: [
             'No per-user or per-agent pricing — unlimited users at no extra cost',
             'You own your data and code — no vendor lock-in',
-            '100% customizable to how your business operates',
+            'Built around how your business operates',
             'Build locally, migrate seamlessly — zero disruption deployment',
             'Native Microsoft 365 integration (Teams, Outlook, SharePoint, Power BI)',
             'Scales from 5 employees to 5,000+'
@@ -542,7 +542,7 @@ export const itConsultingSolutions = [
             { step: 'Our Approach', description: 'We use the 6 Rs of migration to assess, plan, and execute a migration strategy that minimizes risk.' }
         ],
         business_outcomes: [
-            '40% TCO reduction',
+            'Lower total cost of ownership',
             'Improved scalability',
             'Enhanced security posture'
         ],
@@ -570,7 +570,7 @@ export const itConsultingSolutions = [
             { step: 'Our Approach', description: 'We implement a FinOps culture, tagging strategies, and automated cost controls.' }
         ],
         business_outcomes: [
-            '30-50% immediate savings',
+            'Quick savings from unused and oversized resources',
             'Predictable forecasting',
             'Unit economics visibility'
         ],
@@ -598,7 +598,7 @@ export const itConsultingSolutions = [
             { step: 'Our Approach', description: 'We deploy identity-centric security controls, micro-segmentation, and continuous monitoring to secure every access request.' }
         ],
         business_outcomes: [
-            'Reduced risk of data breaches by 80%',
+            'Lower risk of a data breach',
             'Simplified compliance audits',
             'Secure remote access for all employees'
         ],
@@ -625,9 +625,9 @@ export const itConsultingSolutions = [
             'Cloud cost monitoring and optimization strategies'
         ],
         business_outcomes: [
-            '50-70% reduction in deployment time',
-            '30-45% cloud infrastructure cost savings',
-            '99.9%+ application availability',
+            'Shorter, repeatable deployments',
+            'Lower cloud infrastructure costs',
+            'More reliable applications',
             'Automated scaling based on demand'
         ]
     },
@@ -646,8 +646,8 @@ export const itConsultingSolutions = [
             'Incident response automation and runbooks'
         ],
         business_outcomes: [
-            '60%+ reduction in MTTR',
-            '99.95%+ service availability',
+            'Faster recovery when something breaks',
+            'Availability tracked against agreed targets',
             'Proactive issue detection before user impact',
             'Complete visibility across microservices'
         ]
@@ -668,7 +668,7 @@ export const itConsultingSolutions = [
         ],
         business_outcomes: [
             'Sub-second page load times',
-            '30-50% increase in conversion rates',
+            'Clearer pages that turn more visitors into enquiries',
             'Perfect 100/100 Google Lighthouse scores',
             'Seamless mobile experience'
         ]

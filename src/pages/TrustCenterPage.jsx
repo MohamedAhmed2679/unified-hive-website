@@ -8,8 +8,8 @@ const TrustCenterPage = () => {
  return (
  <>
  <Helmet>
- <title>Trust Center | Unifiedhive</title>
- <meta name="description"content="Unifiedhive Trust Center: how we handle security, data privacy and support, and how we help clients prepare for SOC 2, ISO 27001 and HIPAA."/>
+ <title>Trust Center | Unified Hive</title>
+ <meta name="description"content="Unified Hive Trust Center: how we handle security, data privacy and support, and how we help clients prepare for SOC 2, ISO 27001 and HIPAA."/>
  </Helmet>
  
  <div className="pt-24 pb-16 bg-white dark:bg-[#121519]">

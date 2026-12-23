@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { useToast } from '@/components/ui/use-toast';
+import { Mail, Phone, MapPin } from 'lucide-react';
+import NewsletterSignup from '@/components/NewsletterSignup';
 
 // ─── Inline SVG Social Icons ───
 const LinkedInIcon = () => (
@@ -40,30 +39,16 @@ const socialLinks = [
   { name: "Instagram", icon: InstagramIcon, url: "https://www.instagram.com/unifiedhive" },
   { name: "TikTok", icon: TikTokIcon, url: "https://www.tiktok.com/@unifiedhive" },
   { name: "YouTube", icon: YouTubeIcon, url: "https://www.youtube.com/channel/UCuOzD6hbJpcaRqgswo37CzA" },
-  { name: "GitHub", icon: GitHubIcon, url: "https://github.com/Unifiedhive" },
+  { name: "GitHub", icon: GitHubIcon, url: "https://github.com/Unified Hive" },
   { name: "Reddit", icon: RedditIcon, url: "https://www.reddit.com/u/unifiedhive" },
 ];
 
+const LINKS = [
+  ['What we do', [['Services', '/services'], ['Solutions', '/solutions'], ['Free GoDaddy migration', '/services/godaddy-microsoft-365-migration'], ['Global help desk', '/global-help-desk'], ['Pricing', '/pricing-engage'], ['Get support', '/support']]],
+  ['Company', [['About', '/about'], ['Our products', '/products'], ['Product previews', '/showcase'], ['Blog', '/blog'], ['Updates', '/updates'], ['Contact', '/contact'], ['Book a demo', '/book-demo']]],
+];
+
 const Footer = () => {
-  const [email, setEmail] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
-
-  const handleNewsletterSubmit = (e) => {
-    e.preventDefault();
-    if (!email) return;
-    setIsSubmitting(true);
-    setTimeout(() => {
-        const subject = encodeURIComponent("Subscribe to Unified Hive Newsletter");
-        const body = encodeURIComponent(`Hello,\n\nI would like to subscribe to the Unified Hive newsletter. Please add my email address (${email}) to your mailing list.\n\nThank you!`);
-        window.location.href = `mailto:info@unifiedhive.com?subject=${subject}&body=${body}`;
-        
-        toast({ title: "Ready to Send", description: "Your email client has been opened. Please send the message to subscribe." });
-        setEmail('');
-        setIsSubmitting(false);
-    }, 500);
-  };
-
   return (
     <footer className="relative border-t border-white/[0.04] theme-transition" role="contentinfo">
       {/* Gradient glow line */}
@@ -73,15 +58,15 @@ const Footer = () => {
       <div className="absolute inset-0 bg-[#001F3F] dark:opacity-0 opacity-100" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16 relative z-10 text-white">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.05fr_1.3fr_1.05fr_1fr] gap-10 md:gap-12">
           {/* Brand */}
           <div className="flex flex-col">
             <div className="flex items-center space-x-2.5 mb-4">
-              <img src="https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/65a7b1a51649e52a56ad0d3c553b286e.png" alt="Unified Hive Logo" className="w-9 h-9 object-contain" width="36" height="36" />
+              <img src="/logo-96.webp" alt="Unified Hive Logo" className="w-9 h-9 object-contain" width="36" height="36" />
               <span className="text-lg font-bold font-heading tracking-tight">Unified Hive</span>
             </div>
-            <p className="text-sm text-gray-400 mb-6 leading-relaxed">Operational resilience through smart IT consulting</p>
-            <div className="flex flex-col space-y-3 mt-auto">
+            <p className="text-sm text-gray-300 mb-6 leading-relaxed">Build, Automate, Secure, Manage. All in One Hive.</p>
+            <div className="flex flex-col space-y-3 mt-2">
               <span className="text-xs font-semibold text-[#FFD700] uppercase tracking-[0.15em]">Join our digital hive 🐝</span>
               <div className="flex items-center space-x-3 flex-wrap gap-y-3">
                 {socialLinks.map((link) => (
@@ -90,7 +75,7 @@ const Footer = () => {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-gray-500 hover:text-[#FFD700] transition-all duration-300 hover:scale-110 tap-target"
+                    className="text-gray-400 hover:text-[#FFD700] transition-all duration-300 hover:scale-110 tap-target"
                     aria-label={`Follow us on ${link.name}`}
                     title={link.name}
                   >
@@ -102,29 +87,18 @@ const Footer = () => {
           </div>
 
           {/* Links */}
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#FFD700] mb-5 block">Quick Links</span>
-            <ul className="space-y-3">
-              {[
-                { name: "Services", path: "/services" },
-                { name: "Free GoDaddy Migration", path: "/services/godaddy-microsoft-365-migration" },
-                { name: "Solutions", path: "/solutions" },
-                { name: "About", path: "/about" },
-                { name: "Blog", path: "/blog" },
-                { name: "Updates", path: "/updates" },
-                { name: "Product Previews", path: "/showcase" },
-                { name: "Contact", path: "/contact" },
-                { name: "Our Products", path: "/products" },
-                { name: "Get Support", path: "/support" },
-                { name: "Global Help Desk", path: "/global-help-desk" },
-                { name: "Book a Demo", path: "/book-demo" }
-              ].map(link => (
-                <li key={link.name}>
-                  <Link to={link.path} className="text-sm text-gray-400 hover:text-white transition-colors duration-300">{link.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-6 lg:col-span-1">
+            {LINKS.map(([title, links]) => (
+              <div key={title}>
+                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#FFD700] mb-5 block">{title}</span>
+                <ul className="space-y-1">
+                  {links.map(([name, path]) => (
+                    <li key={path}><Link to={path} className="block py-1.5 text-sm text-gray-300 hover:text-white transition-colors">{name}</Link></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
 
           {/* Contact */}
           <div>
@@ -133,24 +107,24 @@ const Footer = () => {
               <li>
                 <a href="tel:+19035005770" className="flex items-start gap-3 hover:text-[#FFD700] transition-colors">
                   <Phone size={16} className="mt-0.5 text-[#06B6D4] flex-shrink-0" />
-                  <span className="text-gray-400">+1 903 500 5770</span>
+                  <span className="text-gray-300">+1 903 500 5770</span>
                 </a>
               </li>
               <li>
                 <a href="mailto:Info@unifiedhive.com" className="flex items-start gap-3 hover:text-[#FFD700] transition-colors">
                   <Mail size={16} className="mt-0.5 text-[#06B6D4] flex-shrink-0" />
-                  <span className="text-gray-400 break-all">Info@unifiedhive.com</span>
+                  <span className="text-gray-300 break-all">Info@unifiedhive.com</span>
                 </a>
               </li>
               <li>
                 <a href="mailto:support@unifiedhive.com" className="flex items-start gap-3 hover:text-[#FFD700] transition-colors">
                   <Mail size={16} className="mt-0.5 text-[#FFD700] flex-shrink-0" />
-                  <span className="text-gray-400 break-all">Support@unifiedhive.com</span>
+                  <span className="text-gray-300 break-all">Support@unifiedhive.com</span>
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin size={16} className="mt-0.5 text-[#06B6D4] flex-shrink-0" />
-                <span className="text-gray-400">700 A.D. Mosley Street, Ferris TX 75125, US</span>
+                <span className="text-gray-300">700 A.D. Mosley Street, Ferris TX 75125, US</span>
               </li>
             </ul>
           </div>
@@ -158,32 +132,18 @@ const Footer = () => {
           {/* Newsletter */}
           <div>
             <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#FFD700] mb-5 block">Newsletter</span>
-            <p className="text-sm text-gray-400 mb-4">Get the latest insights and updates</p>
-            <form onSubmit={handleNewsletterSubmit} className="space-y-3">
-              <input
-                id="footer-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email"
-                className="w-full px-4 py-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white placeholder-gray-500 focus:outline-none focus:border-[#06B6D4]/50 focus:ring-1 focus:ring-[#06B6D4]/20 transition-all duration-300 text-sm"
-                required
-                disabled={isSubmitting}
-              />
-              <Button type="submit" className="w-full btn-premium text-sm" disabled={isSubmitting}>
-                {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Subscribe"}
-              </Button>
-            </form>
+            <p className="text-sm text-gray-300 mb-4">One email a month: a Microsoft 365 tip, new guides and product updates.</p>
+            <NewsletterSignup variant="footer" source="footer" />
           </div>
         </div>
 
         <div className="border-t border-white/[0.06] mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-center md:text-left">
-            <p className="text-xs text-gray-500">© {new Date().getFullYear()} Unified Hive. All rights reserved.</p>
+            <p className="text-xs text-gray-400">© {new Date().getFullYear()} Unified Hive. All rights reserved.</p>
             <div className="flex space-x-6 text-xs">
-              <Link to="/privacy" className="text-gray-500 hover:text-white transition-colors">Privacy Policy</Link>
-              <Link to="/terms" className="text-gray-500 hover:text-white transition-colors">Terms of Service</Link>
-              <Link to="/cookies" className="text-gray-500 hover:text-white transition-colors">Cookie Policy</Link>
+              <Link to="/privacy" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</Link>
+              <Link to="/terms" className="text-gray-400 hover:text-white transition-colors">Terms of Service</Link>
+              <Link to="/cookies" className="text-gray-400 hover:text-white transition-colors">Cookie Policy</Link>
             </div>
           </div>
         </div>

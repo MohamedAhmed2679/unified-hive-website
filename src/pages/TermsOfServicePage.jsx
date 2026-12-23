@@ -6,8 +6,8 @@ const TermsOfServicePage = () => {
  return (
  <>
  <Helmet>
- <title>Terms of Service | Unifiedhive</title>
- <meta name="description" content="Terms and conditions governing the use of Unifiedhive's website and consulting services."/>
+ <title>Terms of Service | Unified Hive</title>
+ <meta name="description" content="Terms and conditions governing the use of Unified Hive's website and consulting services."/>
  </Helmet>
  <div className="pt-24 pb-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
  <AnimatedContent type="text">
@@ -17,13 +17,13 @@ const TermsOfServicePage = () => {
 
  <div className="space-y-8 text-gray-700 dark:text-gray-300">
  <AnimatedContent type="fade" delay={0.1}>
- <p className="leading-relaxed">These Terms of Service ("Terms") govern your access to and use of the website www.unifiedhive.com (the "Site") and the services provided by Unifiedhive ("we," "our," or "us"). By accessing the Site, you agree to be bound by these Terms.</p>
+ <p className="leading-relaxed">These Terms of Service ("Terms") govern your access to and use of the website www.unifiedhive.com (the "Site") and the services provided by Unified Hive ("we," "our," or "us"). By accessing the Site, you agree to be bound by these Terms.</p>
  </AnimatedContent>
 
  <AnimatedContent type="fade" delay={0.15}>
  <section>
  <h2 className="text-xl font-semibold text-[#001F3F] dark:text-white mb-3 font-heading">1. Services</h2>
- <p>Unifiedhive provides enterprise IT consulting services, including but not limited to Zero Trust security architecture, DevOps automation, cloud infrastructure, and IT operations consulting. Specific service terms are outlined in individual Statements of Work (SOWs) or service agreements executed between Unifiedhive and the client.</p>
+ <p>Unified Hive provides enterprise IT consulting services, including but not limited to Zero Trust security architecture, DevOps automation, cloud infrastructure, and IT operations consulting. Specific service terms are outlined in individual Statements of Work (SOWs) or service agreements executed between Unified Hive and the client.</p>
  </section>
  </AnimatedContent>
 
@@ -44,7 +44,7 @@ const TermsOfServicePage = () => {
  <AnimatedContent type="fade" delay={0.25}>
  <section>
  <h2 className="text-xl font-semibold text-[#001F3F] dark:text-white mb-3 font-heading">3. Intellectual Property</h2>
- <p className="mb-2">All content on the Site — including text, graphics, logos, icons, images, software, and design elements — is the property of Unifiedhive or its content suppliers and is protected by intellectual property laws.</p>
+ <p className="mb-2">All content on the Site — including text, graphics, logos, icons, images, software, and design elements — is the property of Unified Hive or its content suppliers and is protected by intellectual property laws.</p>
  <p>You may not reproduce, distribute, modify, create derivative works of, publicly display, or exploit any content from the Site without prior written consent from Unifiedhive.</p>
  </section>
  </AnimatedContent>
@@ -82,15 +82,15 @@ const TermsOfServicePage = () => {
  <AnimatedContent type="fade" delay={0.4}>
  <section>
  <h2 className="text-xl font-semibold text-[#001F3F] dark:text-white mb-3 font-heading">6. Limitation of Liability</h2>
- <p className="mb-2">To the fullest extent permitted by applicable law, Unifiedhive shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or business opportunities, arising from your use of the Site or our services.</p>
- <p>Our total aggregate liability for any claims arising under these Terms shall not exceed the fees paid by you to Unifiedhive in the twelve (12) months preceding the claim.</p>
+ <p className="mb-2">To the fullest extent permitted by applicable law, Unified Hive shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or business opportunities, arising from your use of the Site or our services.</p>
+ <p>Our total aggregate liability for any claims arising under these Terms shall not exceed the fees paid by you to Unified Hive in the twelve (12) months preceding the claim.</p>
  </section>
  </AnimatedContent>
 
  <AnimatedContent type="fade" delay={0.45}>
  <section>
  <h2 className="text-xl font-semibold text-[#001F3F] dark:text-white mb-3 font-heading">7. Indemnification</h2>
- <p>You agree to indemnify and hold harmless Unifiedhive, its officers, directors, employees, and agents from any claims, liabilities, damages, losses, or expenses (including reasonable attorneys' fees) arising from your use of the Site or violation of these Terms.</p>
+ <p>You agree to indemnify and hold harmless Unified Hive, its officers, directors, employees, and agents from any claims, liabilities, damages, losses, or expenses (including reasonable attorneys' fees) arising from your use of the Site or violation of these Terms.</p>
  </section>
  </AnimatedContent>
 
@@ -127,7 +127,7 @@ const TermsOfServicePage = () => {
  <h2 className="text-xl font-semibold text-[#001F3F] dark:text-white mb-3 font-heading">12. Contact</h2>
  <p>For questions about these Terms:</p>
  <div className="mt-3 p-4 bg-gray-50 dark:bg-white/[0.03] rounded-lg border border-gray-200 dark:border-white/[0.06]">
- <p className="font-semibold text-[#001F3F] dark:text-white">Unifiedhive</p>
+ <p className="font-semibold text-[#001F3F] dark:text-white">Unified Hive</p>
  <p>Email: <a href="mailto:Info@unifiedhive.com" className="text-[#06B6D4] hover:text-[#001F3F] dark:hover:text-[#FFD700] underline">Info@unifiedhive.com</a></p>
  <p>Website: <a href="/contact" className="text-[#06B6D4] hover:text-[#001F3F] dark:hover:text-[#FFD700] underline">unifiedhive.com/contact</a></p>
  </div>

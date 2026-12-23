@@ -99,14 +99,14 @@ const GuideTemplate = () => {
 "@type":"Article",
 "headline": guide.title,
 "description": guide.description,
-"image":"https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/32e2f0ba808a982fc7905f7808be64c1.png",
+"image":"https://www.unifiedhive.com/og/default.jpg",
 "author": {
 "@type":"Organization",
-"name":"Unifiedhive"
+"name":"Unified Hive"
  },
 "publisher": {
 "@type":"Organization",
-"name":"Unifiedhive",
+"name":"Unified Hive",
 "logo": {
 "@type":"ImageObject",
 "url":"https://www.unifiedhive.com/logo-512.png"
@@ -156,11 +156,11 @@ const GuideTemplate = () => {
  return (
  <>
  <Helmet>
- <title>{guide.title} | Unifiedhive Resources</title>
+ <title>{guide.title} | Unified Hive Resources</title>
  <meta name="description"content={guide.description} />
- <meta property="og:title"content={`${guide.title} | Unifiedhive Resources`} />
+ <meta property="og:title"content={`${guide.title} | Unified Hive Resources`} />
  <meta property="og:description"content={guide.description} />
- <meta property="og:image"content="https://horizons-cdn.hostinger.com/3d5f6b13-c880-47b3-8cfb-48f3d18da893/32e2f0ba808a982fc7905f7808be64c1.png"/>
+ <meta property="og:image"content="https://www.unifiedhive.com/og/default.jpg"/>
  <script type="application/ld+json">
  {JSON.stringify(structuredData)}
  </script>

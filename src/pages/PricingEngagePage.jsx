@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet';
 import { Button } from '@/components/ui/button';
 import { ChevronDown, Loader2 } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
-import { supabase } from '@/lib/customSupabaseClient';
+import { submitLead } from '@/lib/submitLead';
 import { useLocation } from 'react-router-dom';
 
 const PricingEngagePage = () => {
@@ -30,27 +30,15 @@ const PricingEngagePage = () => {
  e.preventDefault();
  setIsSubmitting(true);
  try {
- const { error } = await supabase.from('contact_submissions').insert([{
- name: formData.name,
- email: formData.email,
- company: formData.company,
- message: `[Pricing Inquiry] Region: ${formData.region}, Plan: ${formData.plan}. Notes: ${formData.notes}`
- }]);
-
- if (error) throw error;
-
- await supabase.functions.invoke('send-email', {
- body: { type: 'contact', data: { ...formData, message: `[Pricing Inquiry] Region: ${formData.region}, Plan: ${formData.plan}. Notes: ${formData.notes}` } }
- });
+ const ref = await submitLead({ kind: 'pricing', name: formData.name, email: formData.email, company: formData.company, region: formData.region, plan: formData.plan, message: formData.notes });
 
  toast({
- title:"Inquiry Sent!",
- description:"Our sales team will contact you shortly.",
+ title:"We have your enquiry",
+ description:`We will reply within 24 hours. Reference: ${ref}`,
  });
  setFormData({ name: '', email: '', company: '', region: 'North America', plan: '', notes: '' });
  } catch (error) {
- console.error(error);
- toast({ variant:"destructive", title:"Error", description:"Failed to submit inquiry."});
+ toast({ variant:"destructive", title:"Not sent yet", description: error.message});
  } finally {
  setIsSubmitting(false);
  }
@@ -68,8 +56,8 @@ const PricingEngagePage = () => {
  return (
  <>
  <Helmet>
- <title>Pricing & Engagement | Unifiedhive</title>
- <meta name="description"content="Detailed pricing plans and engagement models for Unifiedhive IT consulting services."/>
+ <title>Pricing & Engagement | Unified Hive</title>
+ <meta name="description"content="Detailed pricing plans and engagement models for Unified Hive IT consulting services."/>
  </Helmet>
  
  <div className="pt-20">
@@ -140,25 +128,26 @@ const PricingEngagePage = () => {
  <form onSubmit={handleSubmit} className="space-y-4">
  <div className="grid md:grid-cols-2 gap-4">
  <div>
- <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name</label>
- <input required type="text"name="name"value={formData.name} onChange={handleInputChange} className="w-full p-3 border rounded-lg text-base"/>
+ <label htmlFor="price-name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name</label>
+ <input required type="text"id="price-name" name="name"value={formData.name} onChange={handleInputChange} className="w-full p-3 border rounded-lg text-base"/>
  </div>
  <div>
- <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
- <input required type="email"name="email"value={formData.email} onChange={handleInputChange} className="w-full p-3 border rounded-lg text-base"/>
+ <label htmlFor="price-email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+ <input required type="email"id="price-email" name="email"value={formData.email} onChange={handleInputChange} className="w-full p-3 border rounded-lg text-base"/>
  </div>
  </div>
  
  <div className="grid md:grid-cols-2 gap-4">
  <div>
- <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Company</label>
- <input type="text"name="company"value={formData.company} onChange={handleInputChange} className="w-full p-3 border rounded-lg text-base"/>
+ <label htmlFor="price-company" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Company</label>
+ <input type="text"id="price-company" name="company"value={formData.company} onChange={handleInputChange} className="w-full p-3 border rounded-lg text-base"/>
  </div>
  <div>
- <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Region</label>
- <select name="region"value={formData.region} onChange={handleInputChange} className="w-full p-3 border rounded-lg bg-white dark:bg-[#121519] text-base">
+ <label htmlFor="price-region" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Region</label>
+ <select id="price-region" name="region"value={formData.region} onChange={handleInputChange} className="w-full p-3 border rounded-lg bg-white dark:bg-[#121519] text-foreground text-base">
  <option>North America</option>
  <option>Europe</option>
+ <option>Middle East</option>
  <option>Asia Pacific</option>
  <option>Other</option>
  </select>
@@ -166,8 +155,8 @@ const PricingEngagePage = () => {
  </div>
 
  <div>
- <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Interested Plan</label>
- <select name="plan"value={formData.plan} onChange={handleInputChange} className="w-full p-3 border rounded-lg bg-white dark:bg-[#121519] text-base">
+ <label htmlFor="price-plan" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Interested Plan</label>
+ <select id="price-plan" name="plan"value={formData.plan} onChange={handleInputChange} className="w-full p-3 border rounded-lg bg-white dark:bg-[#121519] text-foreground text-base">
  <option value="">Select a plan...</option>
  <option value="Free Consulting">Free Consulting</option>
  <option value="Individuals">Individuals</option>
@@ -178,12 +167,12 @@ const PricingEngagePage = () => {
  </div>
 
  <div>
- <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Additional Notes</label>
- <textarea name="notes"value={formData.notes} onChange={handleInputChange} rows={3} className="w-full p-3 border rounded-lg text-base"></textarea>
+ <label htmlFor="price-notes" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Additional Notes</label>
+ <textarea id="price-notes" name="notes"value={formData.notes} onChange={handleInputChange} rows={3} className="w-full p-3 border rounded-lg text-base"></textarea>
  </div>
 
  <Button type="submit"className="w-full bg-[#FFD700] text-[#0C0E11] hover:bg-[#E5C100] font-bold py-4 min-h-[50px]"disabled={isSubmitting}>
- {isSubmitting ? <Loader2 className="animate-spin"/> :"Submit Inquiry"}
+ {isSubmitting ? <Loader2 className="animate-spin"/> :"Send enquiry"}
  </Button>
  </form>
  </div>

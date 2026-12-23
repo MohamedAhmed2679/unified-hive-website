@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { Mail, Check, Loader2 } from 'lucide-react';
 
 const TOPICS = ['Security', 'Devices', 'Copilot', 'Automation', 'Product updates'];
 
-/* Hive Brief newsletter sign-up. variant: "card" (sidebar / inline) or "band" (full-width section). */
+/* Hive Brief newsletter sign-up. variant: "card" (sidebar / inline), "band" (full-width section) or "footer" (bare form). */
 const NewsletterSignup = ({ variant = 'card', source = '' }) => {
+  const id = useId();
   const [email, setEmail] = useState('');
   const [topics, setTopics] = useState([]);
   const [hp, setHp] = useState('');
@@ -25,6 +26,18 @@ const NewsletterSignup = ({ variant = 'card', source = '' }) => {
   };
 
   const band = variant === 'band';
+  if (variant === 'footer') {
+    return state.status === 'done' ? <p className="flex items-start gap-2 text-sm font-semibold text-[#FFD700]" role="status"><Check size={16} className="mt-0.5 flex-none" aria-hidden="true" />{state.msg}</p> : (
+      <form onSubmit={submit} className="space-y-3" noValidate>
+        <label htmlFor={id} className="sr-only">Work email</label>
+        <input id={id} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com"
+          className="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-white/50 focus:border-[#FFD700] focus:outline-none focus:ring-2 focus:ring-[#FFD700]/40" />
+        <input type="text" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} className="hidden" aria-hidden="true" name="website" />
+        <button type="submit" disabled={state.status === 'sending'} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFD700] px-5 py-2.5 text-sm font-bold text-[#0C0E11] hover:bg-[#F0C800] disabled:opacity-60">{state.status === 'sending' && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}Subscribe</button>
+        {state.status === 'error' && <p className="text-sm text-red-300" role="alert">{state.msg}</p>}
+      </form>
+    );
+  }
   return (
     <div className={band ? 'relative overflow-hidden rounded-3xl bg-[#0C0E11] p-8 md:p-12 text-white' : 'rounded-2xl border border-[#FFD700]/30 bg-[#0C0E11] p-6 text-white'}>
       {band && <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(50% 80% at 90% 10%, rgba(255,215,0,.18), transparent 70%), radial-gradient(40% 70% at 0% 100%, rgba(6,182,212,.18), transparent 70%)' }} />}
@@ -38,11 +51,11 @@ const NewsletterSignup = ({ variant = 'card', source = '' }) => {
           <p className="mt-4 flex items-center gap-2 rounded-xl bg-[#FFD700]/10 p-4 text-sm font-semibold text-[#FFD700]" role="status"><Check size={18} aria-hidden="true" />{state.msg}</p>
         ) : (
           <form onSubmit={submit} className="mt-4 min-w-0 space-y-3" noValidate>
-            <label htmlFor={`nl-email-${variant}`} className="sr-only">Work email</label>
+            <label htmlFor={id} className="sr-only">Work email</label>
             <div className="flex flex-col gap-2 sm:flex-row">
               <div className="relative flex-1">
                 <Mail size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/40" aria-hidden="true" />
-                <input id={`nl-email-${variant}`} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com"
+                <input id={id} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com"
                   className="w-full rounded-xl border border-white/15 bg-white/5 py-3 pl-9 pr-3 text-sm text-white placeholder-white/40 focus:border-[#FFD700] focus:outline-none focus:ring-2 focus:ring-[#FFD700]/40" />
               </div>
               <button type="submit" disabled={state.status === 'sending'} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFD700] px-5 py-3 text-sm font-bold text-[#0C0E11] hover:bg-[#F0C800] disabled:opacity-60">
@@ -58,7 +71,7 @@ const NewsletterSignup = ({ variant = 'card', source = '' }) => {
               ))}
             </fieldset>
             {state.status === 'error' && <p className="text-sm text-red-300" role="alert">{state.msg}</p>}
-            <p className="text-xs text-white/40">By subscribing you agree to our <a href="/privacy" className="underline hover:text-white">privacy policy</a>.</p>
+            <p className="text-xs text-white/60">By subscribing you agree to our <a href="/privacy" className="underline hover:text-white">privacy policy</a>.</p>
           </form>
         )}
       </div>

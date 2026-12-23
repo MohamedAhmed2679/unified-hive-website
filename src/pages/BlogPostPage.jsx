@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Calendar, Clock } from 'lucide-react';
 import SeoHead from '@/components/seo/SeoHead';
@@ -9,13 +9,26 @@ import NotFoundPage from '@/pages/NotFoundPage';
 import VideoFeature, { GODADDY_VIDEO } from '@/components/VideoFeature';
 import NewsletterSignup from '@/components/NewsletterSignup';
 import {
-  findPost, articleSchema, faqSchema, breadcrumbSchema, formatDate, readMinutes,
-} from '@/content/seo';
+  cachedPost, hasPost, loadPost, articleSchema, faqSchema, breadcrumbSchema, formatDate, readMinutes,
+} from '@/content/seo/app';
 
 const BlogPostPage = () => {
   const { slug } = useParams();
-  const post = findPost(slug);
-  if (!post) return <NotFoundPage />;
+  const [post, setPost] = useState(() => cachedPost(slug));
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    if (!post && hasPost(slug)) loadPost(slug).then((p) => live && setPost(p)).catch(() => live && setFailed(true));
+    return () => { live = false; };
+  }, [slug, post]);
+  if (!hasPost(slug)) return <NotFoundPage />;
+  if (!post) {
+    return (
+      <div className="min-h-[80vh] pt-40 text-center text-muted-foreground" role="status">
+        {failed ? <>This article didn't load. <button type="button" className="font-semibold underline" onClick={() => window.location.reload()}>Try again</button></> : 'Loading article…'}
+      </div>
+    );
+  }
 
   return (
     <>

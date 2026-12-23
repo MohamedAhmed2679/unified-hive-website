@@ -5,22 +5,24 @@ import AnimatedContent from '@/components/AnimatedContent';
 import GoogleMap from '@/components/GoogleMap';
 import BookingEmbed from '@/components/BookingEmbed';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle, Loader2, AlertCircle } from 'lucide-react';
-import { useToast } from '@/components/ui/use-toast';
+import { submitLead } from '@/lib/submitLead';
+import { UHAnalytics } from '@/lib/analytics';
+import NewsletterSignup from '@/components/NewsletterSignup';
+import { useSearchParams } from 'react-router-dom';
 
 const ContactPage = () => {
+    const [params] = useSearchParams();
+    const plan = (params.get('plan') || '').replace(/[^\w &-]/g, '').slice(0, 40);
     const [formData, setFormData] = useState({
-        name: '', email: '', phone: '', company: '', message: '', consent: false
+        name: '', email: '', phone: '', company: '', message: plan ? `I'm interested in the ${plan} plan.\n\n` : '', consent: false
     });
     const [honeypot, setHoneypot] = useState('');
     const [errors, setErrors] = useState({});
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const formRef = useRef(null);
-    const { toast } = useToast();
+    const [ref, setRef] = useState('');
 
-    // Newsletter state
-    const [newsletterEmail, setNewsletterEmail] = useState('');
-    const [isNewsletterSubmitting, setIsNewsletterSubmitting] = useState(false);
 
     const validate = () => {
         const e = {};
@@ -34,9 +36,6 @@ const ContactPage = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        // Honeypot check
-        if (honeypot) return;
-
         const validationErrors = validate();
         if (Object.keys(validationErrors).length > 0) {
             setErrors(validationErrors);
@@ -46,50 +45,16 @@ const ContactPage = () => {
         setIsSubmitting(true);
 
         try {
-            const subject = encodeURIComponent(`Website Contact – ${formData.name}`);
-            const body = encodeURIComponent(
-                `Hello Unified Hive Team,\n\nI am looking to get in contact with you soon. Here is my information:\n\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'N/A'}\nCompany: ${formData.company || 'N/A'}\n\nMessage:\n${formData.message}`
-            );
-
-            // Send directly to the user's default email client
-            window.location.href = `mailto:info@unifiedhive.com?subject=${subject}&body=${body}`;
-
+            const id = await submitLead({ kind: 'contact', ...formData, website: honeypot });
+            setRef(id || '');
             setIsSubmitted(true);
-            toast({
-                title: "Message Sent Successfully!",
-                description: "We'll get back to you within 24 hours.",
-            });
-
-            setTimeout(() => {
-                setFormData({ name: '', email: '', phone: '', company: '', message: '', consent: false });
-                setIsSubmitted(false);
-            }, 5000);
-
+            setFormData({ name: '', email: '', phone: '', company: '', message: '', consent: false });
+            UHAnalytics.trackForm('contact');
         } catch (error) {
-            console.error('Error submitting form:', error);
-            toast({
-                variant: "destructive",
-                title: "Submission Failed",
-                description: "There was an error sending your message. Please try again or email us directly.",
-            });
+            setErrors({ ...error.errors, form: error.message });
         } finally {
             setIsSubmitting(false);
         }
-    };
-
-    const handleNewsletterSubmit = (e) => {
-        e.preventDefault();
-        if (!newsletterEmail) return;
-        setIsNewsletterSubmitting(true);
-        setTimeout(() => {
-            const subject = encodeURIComponent("Subscribe to Unified Hive Newsletter");
-            const body = encodeURIComponent(`Hello,\n\nI would like to subscribe to the Unified Hive newsletter. Please add my email address (${newsletterEmail}) to your mailing list.\n\nThank you!`);
-            window.location.href = `mailto:info@unifiedhive.com?subject=${subject}&body=${body}`;
-            
-            toast({ title: "Ready to Send", description: "Your email client has been opened. Please send the message to subscribe." });
-            setNewsletterEmail('');
-            setIsNewsletterSubmitting(false);
-        }, 500);
     };
 
     const handleInputChange = (e) => {
@@ -127,26 +92,26 @@ const ContactPage = () => {
                 <title>Contact Unified Hive | Microsoft 365 & IT Support Worldwide</title>
                 <meta name="description" content="Reach out to Unified Hive for expert IT consulting. Talk to us about Microsoft 365 migration, Intune, security, automation and help desk support. Remote-first, serving clients worldwide." />
                 <meta property="og:title" content="Contact Unified Hive | Microsoft 365 & IT Support Worldwide" />
-                <meta property="og:description" content="Our experts are ready to audit your security posture and engineer a resilient IT foundation." />
+                <meta property="og:description" content="Tell us about your Microsoft 365, security or support needs. We reply within 24 hours." />
                 <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
             </Helmet>
 
             <div className="pt-20">
                 {/* Hero */}
-                <section className="relative py-20 overflow-hidden">
+                <section className="relative py-14 overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-br from-[#0C0E11] via-[#121519] to-[#0C0E11] dark:opacity-100 opacity-0 pointer-events-none" />
                     <div className="absolute inset-0 bg-gradient-to-br from-white via-[#F8FAFC] to-white dark:opacity-0 opacity-100 pointer-events-none" />
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                         <AnimatedContent type="text">
-                            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 font-heading">Get In Touch</h1>
+                            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 font-heading">Talk to our team</h1>
                             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                                Ready to transform your IT operations? Our team is here to help. Reach out today.
+                                Tell us what you're running and what's getting in the way. You'll hear back within 24 hours.
                             </p>
                         </AnimatedContent>
                     </div>
                 </section>
 
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
                     <div className="grid lg:grid-cols-2 gap-12">
                         {/* Left Column — Contact Info */}
                         <AnimatedContent type="fade">
@@ -161,7 +126,7 @@ const ContactPage = () => {
                                     <div>
                                         <h3 className="font-semibold text-foreground mb-1 font-heading">Phone</h3>
                                         <p className="text-muted-foreground group-hover:text-[#FFD700] transition-colors">+1 903 500 5770</p>
-                                        <p className="text-sm text-muted-foreground">Mon-Fri, 9am-6pm EST</p>
+                                        <p className="text-sm text-muted-foreground">Mon-Fri, 9am-6pm US Eastern</p>
                                     </div>
                                 </a>
 
@@ -196,7 +161,7 @@ const ContactPage = () => {
                                     </div>
                                     <div>
                                         <h3 className="font-semibold text-foreground mb-1 font-heading">Support Hours</h3>
-                                        <p className="text-muted-foreground">Monday - Friday: 9:00 AM - 6:00 PM EST</p>
+                                        <p className="text-muted-foreground">Monday - Friday: 9:00 AM - 6:00 PM US Eastern</p>
                                         <p className="text-sm text-muted-foreground">Emergency support available 24/7</p>
                                     </div>
                                 </div>
@@ -206,24 +171,7 @@ const ContactPage = () => {
                             <GoogleMap height="280px" className="mb-10" />
 
                             {/* Newsletter */}
-                            <div className="glass-card p-8">
-                                <h3 className="text-xl font-bold mb-3 text-foreground font-heading">Subscribe to Our Newsletter</h3>
-                                <p className="text-sm text-muted-foreground mb-4">Get the latest insights and updates delivered to your inbox.</p>
-                                <form onSubmit={handleNewsletterSubmit} className="space-y-3">
-                                    <input
-                                        type="email"
-                                        value={newsletterEmail}
-                                        onChange={(e) => setNewsletterEmail(e.target.value)}
-                                        placeholder="Your email address"
-                                        className={inputClasses('')}
-                                        required
-                                        disabled={isNewsletterSubmitting}
-                                    />
-                                    <Button type="submit" className="w-full btn-premium" disabled={isNewsletterSubmitting}>
-                                        {isNewsletterSubmitting ? <Loader2 className="animate-spin w-5 h-5" /> : "Subscribe"}
-                                    </Button>
-                                </form>
-                            </div>
+                            <NewsletterSignup source="/contact" />
                         </AnimatedContent>
 
                         {/* Right Column — Form */}
@@ -236,10 +184,10 @@ const ContactPage = () => {
                                         <div className="bg-green-500/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border border-green-500/20">
                                             <CheckCircle size={48} className="text-green-500" />
                                         </div>
-                                        <h3 className="text-2xl font-bold text-foreground mb-4 font-heading">Message Sent Successfully!</h3>
-                                        <p className="text-muted-foreground">Thank you for contacting us. We'll get back to you within 24 hours.</p>
+                                        <h3 className="text-2xl font-bold text-foreground mb-4 font-heading">We have your message</h3>
+                                        <p className="text-muted-foreground">Someone from our team will reply within 24 hours.{ref && <> Your reference is <strong className="text-foreground">{ref}</strong>.</>}</p>
                                         <Button onClick={() => setIsSubmitted(false)} className="mt-6 btn-premium">
-                                            Send Another Message
+                                            Send another message
                                         </Button>
                                     </div>
                                 ) : (
@@ -261,7 +209,7 @@ const ContactPage = () => {
                                             <label htmlFor="contact-name" className="block text-sm font-semibold text-foreground mb-2 font-heading">
                                                 Full Name <span className="text-red-500">*</span>
                                             </label>
-                                            <input type="text" id="contact-name" name="name" value={formData.name} onChange={handleInputChange}
+                                            <input type="text" id="contact-name" name="name" autoComplete="name" aria-invalid={Boolean(errors.name)} value={formData.name} onChange={handleInputChange}
                                                 className={inputClasses('name')} placeholder="John Doe" required />
                                             {errors.name && <p className="text-red-500 text-xs mt-1 flex items-center gap-1"><AlertCircle size={12} />{errors.name}</p>}
                                         </div>
@@ -271,7 +219,7 @@ const ContactPage = () => {
                                             <label htmlFor="contact-email" className="block text-sm font-semibold text-foreground mb-2 font-heading">
                                                 Email Address <span className="text-red-500">*</span>
                                             </label>
-                                            <input type="email" id="contact-email" name="email" value={formData.email} onChange={handleInputChange}
+                                            <input type="email" id="contact-email" name="email" autoComplete="email" aria-invalid={Boolean(errors.email)} value={formData.email} onChange={handleInputChange}
                                                 className={inputClasses('email')} placeholder="john@company.com" required />
                                             {errors.email && <p className="text-red-500 text-xs mt-1 flex items-center gap-1"><AlertCircle size={12} />{errors.email}</p>}
                                         </div>
@@ -281,7 +229,7 @@ const ContactPage = () => {
                                             <label htmlFor="contact-phone" className="block text-sm font-semibold text-foreground mb-2 font-heading">
                                                 Phone
                                             </label>
-                                            <input type="tel" id="contact-phone" name="phone" value={formData.phone} onChange={handleInputChange}
+                                            <input type="tel" id="contact-phone" name="phone" autoComplete="tel" aria-invalid={Boolean(errors.phone)} value={formData.phone} onChange={handleInputChange}
                                                 className={inputClasses('phone')} placeholder="+1 (555) 000-0000" inputMode="tel" />
                                         </div>
 
@@ -290,7 +238,7 @@ const ContactPage = () => {
                                             <label htmlFor="contact-company" className="block text-sm font-semibold text-foreground mb-2 font-heading">
                                                 Company
                                             </label>
-                                            <input type="text" id="contact-company" name="company" value={formData.company} onChange={handleInputChange}
+                                            <input type="text" id="contact-company" name="company" autoComplete="organization" aria-invalid={Boolean(errors.company)} value={formData.company} onChange={handleInputChange}
                                                 className={inputClasses('company')} placeholder="Your Company" />
                                         </div>
 
@@ -318,6 +266,8 @@ const ContactPage = () => {
                                             {errors.consent && <p className="text-red-500 text-xs mt-1 flex items-center gap-1"><AlertCircle size={12} />{errors.consent}</p>}
                                         </div>
 
+                                        {errors.form && <p className="flex items-start gap-2 rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-300" role="alert"><AlertCircle size={16} className="mt-0.5 flex-none" aria-hidden="true" />{errors.form}</p>}
+
                                         <Button type="submit" className="w-full btn-premium py-4 text-base" disabled={isSubmitting}>
                                             {isSubmitting ? (
                                                 <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Sending...</>
@@ -327,7 +277,7 @@ const ContactPage = () => {
                                         </Button>
 
                                         <p className="text-xs text-muted-foreground text-center">
-                                            Your message will be sent to info@unifiedhive.com. We typically respond within 24 hours.
+                                            Goes straight to our team. We reply within 24 hours.
                                         </p>
                                     </form>
                                 )}

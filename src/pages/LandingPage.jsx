@@ -8,7 +8,7 @@ import RichText, { FaqList } from '@/components/seo/RichText';
 import NotFoundPage from '@/pages/NotFoundPage';
 import {
   findLandingPage, linkCard, serviceSchema, faqSchema, breadcrumbSchema,
-} from '@/content/seo';
+} from '@/content/seo/app';
 
 export const RelatedLinks = ({ paths = [], heading = 'Related reading' }) => {
   const cards = paths.map(linkCard).filter(Boolean);
